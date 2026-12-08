@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#b9d78a" />
+  <meta name="description" content="Brainrot Run — un runner 3D original où tu bondis de créature en créature." />
+  <title>Brainrot Run — 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game-canvas" aria-label="Jeu 3D Brainrot Run"></canvas>
+
+    <div class="hud" id="hud" aria-live="polite">
+      <div class="hud-top">
+        <div class="stat-pill"><span class="stat-label">DISTANCE</span><strong id="distance">0 m</strong></div>
+        <div class="stat-pill stat-center"><span class="stat-label">CRÉATURE</span><strong id="mount-name">Bûche Beat</strong></div>
+        <div class="stat-pill"><span class="stat-label">CAPTURÉS</span><strong id="captured">1</strong></div>
+      </div>
+      <div class="danger-wrap" id="danger-wrap">
+        <div class="danger-copy"><span id="danger-label">CALME</span><span id="danger-time">7.5 s</span></div>
+        <div class="danger-track"><div class="danger-fill" id="danger-fill"></div></div>
+      </div>
+      <div class="message" id="message">Maintiens pour chevaucher · relâche pour bondir</div><div class="hud-actions"><button id="sound-button" class="icon-button">♫ SON</button><button id="pause-button" class="icon-button">Ⅱ PAUSE</button></div>
+    </div>
+
+    <section class="panel start-panel" id="start-panel">
+      <div class="eyebrow">RUNNER 3D ORIGINAL</div>
+      <h1>BRAINROT<br><span>RUN</span></h1>
+      <p>La ruée des créatures improbables.</p><div class="feature-chips"><span>✦ 3D LOW-POLY</span><span>♫ MUSIQUE ORIGINALE</span><span>⚡ RUN INFINI</span></div>
+      <div class="howto">
+        <div><b>1</b><span>Maintiens et glisse pour diriger.</span></div>
+        <div><b>2</b><span>Relâche pour bondir.</span></div>
+        <div><b>3</b><span>Retouche pour attraper un autre Brainrot.</span></div>
+      </div>
+      <button id="start-button" class="primary-button">JOUER</button>
+      <small>Évite les obstacles et change de monture avant qu'elle ne s'énerve !<br>Le son démarre quand tu appuies sur JOUER.</small>
+    </section>
+
+    <section class="panel pause-panel hidden" id="pause-panel"><div class="eyebrow">PETITE PAUSE</div><h2>ON<br><span>REPART ?</span></h2><button id="resume-button" class="primary-button">CONTINUER</button><button id="quit-button" class="secondary-button">QUITTER LA PARTIE</button></section><section class="panel end-panel hidden" id="end-panel">
+      <div class="eyebrow">FIN DE LA RUÉE</div>
+      <h2>RUN<br><span>TERMINÉ</span></h2>
+      <div class="result-line"><span>Distance</span><strong id="final-distance">0 m</strong></div>
+      <div class="result-line"><span>Brainrots capturés</span><strong id="final-captured">1</strong></div>
+      <button id="retry-button" class="primary-button">REJOUER</button>
+    </section>
+
+    <div class="tap-hint" id="tap-hint">MAINTIENS POUR CHEVAUCHER</div>
+    <div class="touch-zones" aria-hidden="true"><span>◀</span><span>▶</span></div>
+    <div class="loading" id="loading">Chargement du monde 3D…</div>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
