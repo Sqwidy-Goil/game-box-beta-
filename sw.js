@@ -1,4 +1,4 @@
-const VERSION = 'brainrot-rodeo-v1';
+const VERSION = 'brainrot-rodeo-v2';
 const CORE = [
   './', './index.html', './style.css', './manifest.webmanifest',
   './src/main.js', './src/characters.js', './src/audio.js',

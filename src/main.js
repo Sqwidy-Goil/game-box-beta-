@@ -383,12 +383,20 @@ const ring = new THREE.Mesh(
 ring.rotation.x = -Math.PI / 2;
 ring.visible = false;
 scene.add(ring);
-const ropeGeo = new THREE.BufferGeometry();
-ropeGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9 * 3), 3));
-const rope = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: 0xffc93c, transparent: true, opacity: 0.9 }));
+const rope = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.045, 0.045, 1, 6),
+  new THREE.MeshBasicMaterial({ color: 0xffc93c })
+);
 rope.visible = false;
 rope.frustumCulled = false;
 scene.add(rope);
+const airBlob = new THREE.Mesh(
+  new THREE.CircleGeometry(0.6, 16),
+  new THREE.MeshBasicMaterial({ color: 0x1a1006, transparent: true, opacity: 0.25, depthWrite: false })
+);
+airBlob.rotation.x = -Math.PI / 2;
+airBlob.visible = false;
+scene.add(airBlob);
 
 const player = { x: 0, y: 0, z: 0, vy: 0, vz: 0, targetX: 0 };
 let mount = null;
@@ -689,6 +697,8 @@ function findTarget() {
   return best;
 }
 
+const _ropeDir = new THREE.Vector3();
+const _ropeUp = new THREE.Vector3(0, 1, 0);
 function updateRope() {
   if (G.sub === 'air' && G.lassoHold && G.target) {
     const t = G.target;
@@ -697,21 +707,28 @@ function updateRope() {
     const pulse = 1 + Math.sin(G.time * 10) * 0.1;
     ring.scale.set(pulse, pulse, 1);
     rope.visible = true;
-    const arr = ropeGeo.attributes.position.array;
     const sx = player.x + 0.25, sy = player.y + 0.5, sz = player.z;
     const ex = t.x, ey = t.group.position.y + t.species.ride * 0.7, ez = t.z;
-    for (let i = 0; i < 9; i++) {
-      const k = i / 8;
-      arr[i * 3] = sx + (ex - sx) * k;
-      arr[i * 3 + 1] = sy + (ey - sy) * k + Math.sin(k * Math.PI) * 0.8;
-      arr[i * 3 + 2] = sz + (ez - sz) * k;
-    }
-    ropeGeo.attributes.position.needsUpdate = true;
+    const mx = (sx + ex) / 2, my = (sy + ey) / 2 + 0.5, mz = (sz + ez) / 2;
+    const dir = _ropeDir.set(ex - sx, ey - sy, ez - sz);
+    const len = dir.length();
+    rope.position.set(mx, my, mz);
+    rope.scale.set(1, len, 1);
+    rope.quaternion.setFromUnitVectors(_ropeUp, dir.normalize());
     rider.parts.armR.rotation.z = -2.4;
   } else {
     ring.visible = false;
     rope.visible = false;
     rider.parts.armR.rotation.z = -0.6;
+  }
+  if (G.sub === 'air' || G.sub === 'mount') {
+    airBlob.visible = true;
+    airBlob.position.set(player.x, 0.045, player.z);
+    const k = clamp(1 - player.y * 0.09, 0.35, 1);
+    airBlob.scale.setScalar(clamp(1.25 - player.y * 0.1, 0.5, 1.25));
+    airBlob.material.opacity = 0.26 * k;
+  } else {
+    airBlob.visible = false;
   }
 }
 
@@ -839,7 +856,8 @@ function updatePlay(dt) {
 
   for (const o of obstacles) {
     if (o.z > player.z + 25) {
-      o.z = player.z - rand(120, 215);
+      const span = Math.max(70, 120 - G.dist * 0.05);
+      o.z = player.z - rand(span, span + 95);
       o.x = rand(-8, 8);
       o.g.position.set(o.x, 0, o.z);
     }
@@ -898,8 +916,8 @@ function updateMenu(dt) {
 function updateCamera(dt) {
   if (G.mode === 'menu') return;
   const tx = player.x * 0.55;
-  const ty = player.y + 6.2;
-  const tz = player.z + 10.5;
+  const ty = player.y + 4.9;
+  const tz = player.z + 8.6;
   const k = Math.min(1, dt * 6);
   camera.position.x += (tx - camera.position.x) * k;
   camera.position.y += (ty - camera.position.y) * k;
@@ -909,7 +927,16 @@ function updateCamera(dt) {
     camera.position.x += rand(-1, 1) * G.shake * 0.35;
     camera.position.y += rand(-1, 1) * G.shake * 0.35;
   }
-  camera.lookAt(player.x * 0.7, player.y + 1.1, player.z - 7);
+  camera.lookAt(player.x * 0.7, player.y + 1.0, player.z - 6.5);
+  const roll = clamp((player.targetX - player.x) * -0.02, -0.06, 0.06);
+  camera.rotateZ(roll);
+  const baseFov = camera.aspect < 0.75 ? 72 : 66;
+  const kick = G.mode === 'play' ? clamp((G.speed - 10) / 12, 0, 1) * 5 : 0;
+  const targetFov = baseFov + kick;
+  if (Math.abs(camera.fov - targetFov) > 0.05) {
+    camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 4);
+    camera.updateProjectionMatrix();
+  }
 }
 
 function updateWorld(dt) {
