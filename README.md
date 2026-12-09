@@ -1,34 +1,39 @@
-# Brainrot Run — prototype 3D
+# Rodeo Brainrot — Savane Italienne (Bêta)
 
-Petit runner 3D original, conçu pour Safari sur iPhone et pour les navigateurs de bureau.
+Jeu web 3D inspiré de **Rodeo Stampede**, avec les **Italian Brainrot** comme montures,
+dans une savane au coucher du soleil. Jouable en vertical sur iPhone et au clavier/souris sur desktop.
 
 ## Jouer
 
-- **Sur iPhone/iPad :** maintiens le doigt sur le jeu et glisse à gauche/droite pour diriger. Relâche pour bondir, puis retouche l'écran pour attraper une autre créature.
-- **Sur ordinateur :** clique/maintiens et déplace la souris pour diriger. Relâche pour bondir, puis reclique pour attraper. Les flèches ou A/D permettent aussi de diriger ; Espace permet de bondir/attraper.
-- Évite les arbres, rochers, cristaux et barrières.
-- Change de Brainrot avant que la jauge de colère de ta monture soit pleine.
-- Utilise les boutons **SON** et **PAUSE** pendant une partie. La musique est une composition chiptune originale générée directement dans le navigateur, avec effets de saut, capture, alerte et collision.
+En ligne : GitHub Pages du dépôt.
+Sur iPhone : ouvrir dans Safari → Partager → « Sur l'écran d'accueil » (mode app plein écran, PWA offline).
 
-## Mise en ligne sur GitHub Pages
+## Contrôles
 
-1. Crée un dépôt GitHub.
-2. Ajoute **tous** les fichiers de ce dossier à la racine du dépôt (`index.html`, `style.css`, `main.js`, `models.js`).
-3. Dans **Settings → Pages**, choisis la branche principale et le dossier `/ (root)`.
-4. Ouvre l'adresse GitHub Pages fournie.
+- **Maintenir + glisser** : diriger la monture
+- **Relâcher** : sauter
+- **Maintenir en l'air** : le lasso vise l'animal doré à portée
+- **Relâcher en l'air** : enfourcher la cible
+- Desktop : flèches / A-D pour diriger, Espace = maintenir/relâcher, Échap = pause
 
-Le prototype charge Three.js depuis jsDelivr : une connexion Internet est nécessaire au premier chargement et pendant le jeu.
+## Mécaniques (bêta)
 
-## Fichiers
+- 6 montures brainrot (Tralalero Tralala, Bombardiro Crocodilo, Tung Tung Tung Sahur,
+  Cappuccino Assassino, Ballerina Cappuccina, Brr Brr Patapim), chacune avec vitesse,
+  portée de lasso et jauge de colère propres.
+- Colère pleine = éjection : il faut attraper une nouvelle monture en l'air.
+- Obstacles (rochers, termitières, buissons), pièces, score = distance + pièces × 25,
+  record sauvegardé localement.
+- Son procédural (WebAudio) : ambiance savane, galops, lasso, furie, crash — bouton mute en haut.
 
-- `index.html` : structure et HUD minimal.
-- `style.css` : présentation responsive mobile.
-- `main.js` : boucle de jeu, caméra, déplacements, collisions, commandes tactiles/clavier.
-- `models.js` : modèles 3D procéduraux des quatre Brainrots et des obstacles.
-- `audio.js` : musique originale et effets sonores synthétisés avec Web Audio.
+## Technique
 
-Les personnages et décors sont assemblés en géométrie 3D dans le code. Aucune image de personnage ni aucun modèle du jeu Rodeo Stampede n'est réutilisé.
+- Three.js r169 (vendorisé, aucune dépendance CDN), modèles 3D procéduraux low-poly.
+- Une seule boucle RAF, pools d'objets recyclés, ombres ciblées, DPR plafonné à 2.
+- PWA : manifest + service worker (cache offline), icônes Apple.
+- La version « application signée iPhone » nécessitera un wrapper Capacitor/Xcode
+  et un compte Apple Developer (non inclus dans cette bêta web).
 
-## Limites de cette première version
+## Développement
 
-C'est un prototype jouable : il n'inclut pas encore de zoo, boutique, progression sauvegardée ni IPA natif. La musique et les effets sonores sont désormais inclus. Un IPA demanderait un projet iOS natif et une compilation/signature séparées ; GitHub Pages est la voie directe pour tester cette version sur iPhone.
+Servir le dossier avec n'importe quel serveur statique, ex. `npx serve .`.

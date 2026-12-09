@@ -1,0 +1,17 @@
+{
+  "name": "Rodeo Brainrot — Savane Italienne",
+  "short_name": "Brainrot Rodeo",
+  "description": "Chevauche les Italian Brainrot à travers la savane en 3D. Bêta.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#241a12",
+  "theme_color": "#241a12",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

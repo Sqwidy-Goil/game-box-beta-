@@ -1,56 +1,129 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#b9d78a" />
-  <meta name="description" content="Brainrot Run — un runner 3D original où tu bondis de créature en créature." />
-  <title>Brainrot Run — 3D</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Rodeo Brainrot — Savane Italienne (Bêta)</title>
+<meta name="description" content="Chevauche les Italian Brainrot à travers la savane en 3D. Saute, lance ton lasso, change de monture avant la furie. Bêta jouable sur iPhone et navigateur.">
+<meta name="theme-color" content="#241a12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brainrot Rodeo">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="64x64" href="./icons/icon-64.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
 </head>
 <body>
-  <main id="game-shell">
-    <canvas id="game-canvas" aria-label="Jeu 3D Brainrot Run"></canvas>
+<div id="game"></div>
+<div id="vignette"></div>
 
-    <div class="hud" id="hud" aria-live="polite">
-      <div class="hud-top">
-        <div class="stat-pill"><span class="stat-label">DISTANCE</span><strong id="distance">0 m</strong></div>
-        <div class="stat-pill stat-center"><span class="stat-label">CRÉATURE</span><strong id="mount-name">Bûche Beat</strong></div>
-        <div class="stat-pill"><span class="stat-label">CAPTURÉS</span><strong id="captured">1</strong></div>
-      </div>
-      <div class="danger-wrap" id="danger-wrap">
-        <div class="danger-copy"><span id="danger-label">CALME</span><span id="danger-time">7.5 s</span></div>
-        <div class="danger-track"><div class="danger-fill" id="danger-fill"></div></div>
-      </div>
-      <div class="message" id="message">Maintiens pour chevaucher · relâche pour bondir</div><div class="hud-actions"><button id="sound-button" class="icon-button">♫ SON</button><button id="pause-button" class="icon-button">Ⅱ PAUSE</button></div>
+<button id="muteBtn" aria-label="Couper le son">
+  <svg id="soundOn" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+  <svg id="soundOff" viewBox="0 0 24 24" width="22" height="22" style="display:none"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm18.6 3l2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z"/></svg>
+</button>
+
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <div id="dist">0 m</div>
+    <div id="best">Record 0</div>
+  </div>
+  <div class="hud-right">
+    <div class="coin-pill">
+      <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="#ffc93c" stroke="#a8720a" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#a8720a" stroke-width="1.6"/></svg>
+      <span id="coins">0</span>
     </div>
+    <button id="pauseBtn" aria-label="Pause">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+  </div>
+</div>
 
-    <section class="panel start-panel" id="start-panel">
-      <div class="eyebrow">RUNNER 3D ORIGINAL</div>
-      <h1>BRAINROT<br><span>RUN</span></h1>
-      <p>La ruée des créatures improbables.</p><div class="feature-chips"><span>✦ 3D LOW-POLY</span><span>♫ MUSIQUE ORIGINALE</span><span>⚡ RUN INFINI</span></div>
-      <div class="howto">
-        <div><b>1</b><span>Maintiens et glisse pour diriger.</span></div>
-        <div><b>2</b><span>Relâche pour bondir.</span></div>
-        <div><b>3</b><span>Retouche pour attraper un autre Brainrot.</span></div>
-      </div>
-      <button id="start-button" class="primary-button">JOUER</button>
-      <small>Évite les obstacles et change de monture avant qu'elle ne s'énerve !<br>Le son démarre quand tu appuies sur JOUER.</small>
-    </section>
+<div id="mountCard" class="hidden">
+  <span id="mountDot"></span>
+  <div class="mount-info">
+    <div id="mountName">Tralalero Tralala</div>
+    <div id="mountTag">Requin à baskets</div>
+  </div>
+  <div class="rage-wrap">
+    <div class="rage-top"><span id="rageLabel">Colère</span></div>
+    <div class="rage-bar"><div id="rageFill"></div></div>
+  </div>
+</div>
 
-    <section class="panel pause-panel hidden" id="pause-panel"><div class="eyebrow">PETITE PAUSE</div><h2>ON<br><span>REPART ?</span></h2><button id="resume-button" class="primary-button">CONTINUER</button><button id="quit-button" class="secondary-button">QUITTER LA PARTIE</button></section><section class="panel end-panel hidden" id="end-panel">
-      <div class="eyebrow">FIN DE LA RUÉE</div>
-      <h2>RUN<br><span>TERMINÉ</span></h2>
-      <div class="result-line"><span>Distance</span><strong id="final-distance">0 m</strong></div>
-      <div class="result-line"><span>Brainrots capturés</span><strong id="final-captured">1</strong></div>
-      <button id="retry-button" class="primary-button">REJOUER</button>
-    </section>
+<div id="toast"></div>
 
-    <div class="tap-hint" id="tap-hint">MAINTIENS POUR CHEVAUCHER</div>
-    <div class="touch-zones" aria-hidden="true"><span>◀</span><span>▶</span></div>
-    <div class="loading" id="loading">Chargement du monde 3D…</div>
-  </main>
+<div id="hint" class="hidden">
+  <span><b>Maintiens</b> = diriger</span>
+  <span><b>Relâche</b> = sauter</span>
+  <span><b>Maintiens en l'air</b> = lasso</span>
+</div>
 
-  <script type="module" src="main.js"></script>
+<div id="menu">
+  <div class="menu-inner">
+    <div class="brand-stripe"><i></i><i></i><i></i></div>
+    <h1 class="title">RODEO<br><span>BRAINROT</span></h1>
+    <p class="subtitle">Savane Italienne · Bêta 3D</p>
+    <div id="roster"></div>
+    <div class="howto">
+      <div class="step"><b>1</b><span>Maintiens et glisse pour <em>diriger</em> ta monture</span></div>
+      <div class="step"><b>2</b><span>Relâche pour <em>sauter</em> vers l'avant</span></div>
+      <div class="step"><b>3</b><span>Maintiens en l'air : le lasso vise l'animal <em>doré</em>. Relâche pour l'enfourcher !</span></div>
+    </div>
+    <button id="playBtn" class="big-btn">GIOCA !</button>
+    <p class="menu-best">Record : <span id="menuBest">0</span></p>
+    <p class="foot">Bêta v0.1 — ajoute à l'écran d'accueil sur iPhone pour le mode app.<br>Attention : la jauge de colère se remplit… change de monture avant la furie !</p>
+  </div>
+</div>
+
+<div id="over" class="hidden">
+  <div class="panel">
+    <h2 id="overTitle">PERCUTÉ !</h2>
+    <div class="score-label">SCORE</div>
+    <div id="overScore">0</div>
+    <span id="recordBadge">NOUVEAU RECORD !</span>
+    <div class="stats">
+      <div><b id="overDist">0 m</b><span>Distance</span></div>
+      <div><b id="overCoins">0</b><span>Pièces</span></div>
+      <div><b id="overRides">0</b><span>Montures</span></div>
+    </div>
+    <p class="over-best">Record : <span id="overBest">0</span></p>
+    <button id="retryBtn" class="big-btn">REJOUER</button>
+    <button id="menuBtn" class="ghost-btn">Menu</button>
+  </div>
+</div>
+
+<div id="pauseScr" class="hidden">
+  <div class="panel">
+    <h2 class="pause-title">PAUSE</h2>
+    <button id="resumeBtn" class="big-btn">REPRENDRE</button>
+    <button id="restartBtn" class="ghost-btn">Recommencer</button>
+    <button id="quitBtn" class="ghost-btn">Menu</button>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="lasso-spin"></div>
+  <div class="load-title">RODEO BRAINROT</div>
+  <div class="load-sub">Préparation de la savane…</div>
+</div>
+
+<div id="fatal">
+  <div class="panel">
+    <h2>Oups !</h2>
+    <p>Ton navigateur ne supporte pas WebGL, nécessaire pour la 3D.<br>Essaie Safari (iPhone) ou Chrome à jour.</p>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>
