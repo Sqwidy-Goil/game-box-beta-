@@ -22,9 +22,10 @@ const sph = (r, c, x, y, z, e) => mesh(new THREE.SphereGeometry(r, 12, 9), c, x,
 const cone = (r, h, c, x, y, z, s = 10, e) => mesh(new THREE.ConeGeometry(r, h, s), c, x, y, z, e);
 
 function eyes(g, x, y, z, spread, r = 0.09) {
+  const rr = r * 1.45;
   for (const s of [-1, 1]) {
-    g.add(sph(r, 0xffffff, x + s * spread, y, z));
-    g.add(sph(r * 0.5, 0x14100c, x + s * spread, y, z - r * 0.72));
+    g.add(sph(rr, 0xffffff, x + s * spread, y, z));
+    g.add(sph(rr * 0.55, 0x14100c, x + s * spread, y, z - rr * 0.72));
   }
 }
 
@@ -43,12 +44,12 @@ function sneaker(p, len = 0.34) {
 }
 
 export const SPECIES = [
-  { id: 'tralalero', name: 'Tralalero Tralala', tag: 'Requin à baskets', color: 0x2f8fe6, css: '#37a0f2', speed: 13, rage: 9, lasso: 5.6, ride: 1.32, freq: 11 },
-  { id: 'bombardiro', name: 'Bombardiro Crocodilo', tag: 'Croco-bombardier', color: 0x57a63a, css: '#6fc24b', speed: 15, rage: 7, lasso: 5.0, ride: 1.62, freq: 6, fly: true },
-  { id: 'tung', name: 'Tung Tung Tung Sahur', tag: 'Bûchette à batte', color: 0x9c6b3f, css: '#c08a52', speed: 9.5, rage: 13, lasso: 6.2, ride: 1.86, freq: 8 },
-  { id: 'cappuccino', name: 'Cappuccino Assassino', tag: 'Café ninja', color: 0x6f4e37, css: '#a97c50', speed: 12, rage: 8, lasso: 5.2, ride: 1.42, freq: 13 },
-  { id: 'ballerina', name: 'Ballerina Cappuccina', tag: 'Danseuse caféinée', color: 0xff7bac, css: '#ff8fb8', speed: 11, rage: 10, lasso: 5.6, ride: 1.72, freq: 10 },
-  { id: 'patapim', name: 'Brr Brr Patapim', tag: 'Arbre à gros nez', color: 0x7a5230, css: '#9a6b3f', speed: 8.5, rage: 15, lasso: 6.6, ride: 1.98, freq: 7 },
+  { id: 'tralalero', name: 'Tralalero Tralala', tag: 'Requin à baskets', color: 0x2f8fe6, css: '#37a0f2', speed: 13, rage: 14, lasso: 6.6, ride: 1.32, freq: 11 },
+  { id: 'bombardiro', name: 'Bombardiro Crocodilo', tag: 'Croco-bombardier', color: 0x57a63a, css: '#6fc24b', speed: 15, rage: 11, lasso: 6.0, ride: 1.62, freq: 6, fly: true },
+  { id: 'tung', name: 'Tung Tung Tung Sahur', tag: 'Bûchette à batte', color: 0x9c6b3f, css: '#c08a52', speed: 9.5, rage: 18, lasso: 7.2, ride: 1.86, freq: 8 },
+  { id: 'cappuccino', name: 'Cappuccino Assassino', tag: 'Café ninja', color: 0x6f4e37, css: '#a97c50', speed: 12, rage: 12, lasso: 6.2, ride: 1.42, freq: 13 },
+  { id: 'ballerina', name: 'Ballerina Cappuccina', tag: 'Danseuse caféinée', color: 0xff7bac, css: '#ff8fb8', speed: 11, rage: 15, lasso: 6.6, ride: 1.72, freq: 10 },
+  { id: 'patapim', name: 'Brr Brr Patapim', tag: 'Arbre à gros nez', color: 0x7a5230, css: '#9a6b3f', speed: 8.5, rage: 20, lasso: 7.6, ride: 1.98, freq: 7 },
 ];
 
 function buildTralalero() {

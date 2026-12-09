@@ -36,18 +36,18 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
+renderer.toneMappingExposure = 1.12;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 $('game').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xf0c48a, 55, 205);
+scene.fog = new THREE.Fog(0xf7d9a4, 70, 230);
 const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 600);
 camera.position.set(0, 6, 11);
 
-const hemi = new THREE.HemisphereLight(0xffe8c0, 0x8a6a3a, 1.0);
+const hemi = new THREE.HemisphereLight(0xcfe8ff, 0x9a7a40, 1.15);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffdca8, 2.3);
+const sun = new THREE.DirectionalLight(0xfff2c8, 2.6);
 sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.camera.left = -20; sun.shadow.camera.right = 20;
@@ -93,9 +93,9 @@ const skyGeo = new THREE.SphereGeometry(420, 20, 14);
 const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: {
-    top: { value: new THREE.Color(0x3f8fc4) },
-    mid: { value: new THREE.Color(0x9fd0e0) },
-    hor: { value: new THREE.Color(0xffd9a0) },
+    top: { value: new THREE.Color(0x2f9fd8) },
+    mid: { value: new THREE.Color(0x7fc8e8) },
+    hor: { value: new THREE.Color(0xffe3ae) },
   },
   vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
   fragmentShader: `varying vec3 vP; uniform vec3 top; uniform vec3 mid; uniform vec3 hor;
@@ -107,7 +107,7 @@ const skyMat = new THREE.ShaderMaterial({
 const sky = new THREE.Mesh(skyGeo, skyMat);
 scene.add(sky);
 const sunSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunTex, fog: false, depthWrite: false, transparent: true }));
-sunSprite.scale.set(90, 90, 1);
+sunSprite.scale.set(110, 110, 1);
 scene.add(sunSprite);
 
 function makeGroundGeo() {
@@ -115,19 +115,19 @@ function makeGroundGeo() {
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
   const colors = new Float32Array(pos.count * 3);
-  const grassA = new THREE.Color(0xd9b45b), grassB = new THREE.Color(0x9a9a40);
-  const dirtA = new THREE.Color(0xb07a42), dirtB = new THREE.Color(0x96633a);
+  const grassA = new THREE.Color(0xa8c04a), grassB = new THREE.Color(0x7fa03a);
+  const dirtA = new THREE.Color(0xc98d4e), dirtB = new THREE.Color(0xb0763c);
   const c = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i);
     const n = n2(x, z) * 0.5 + 0.5;
-    const path = 1 - clamp((Math.abs(x) - 5.5 + n * 2.5) / 4, 0, 1);
+    const path = 1 - clamp((Math.abs(x) - 6.2 + n * 2.5) / 4, 0, 1);
     c.copy(grassA).lerp(grassB, n);
     const d = dirtA.clone().lerp(dirtB, n2(x * 2.3, z * 1.7) * 0.5 + 0.5);
     c.lerp(d, path);
     colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
     const outside = clamp((Math.abs(x) - 10) / 8, 0, 1);
-    pos.setY(i, outside * (n2(x * 0.5, z * 0.3) * 0.5 + 0.5) * 1.4);
+    pos.setY(i, outside * (Math.round((n2(x * 0.5, z * 0.3) * 0.5 + 0.5) * 3) / 3) * 1.6);
   }
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   geo.computeVertexNormals();
@@ -166,7 +166,7 @@ const tuftGeo = mergeGeos([0, 1, 2].map(i => {
   g.rotateZ((i - 1) * 0.22);
   return g;
 }));
-const GRASS_N = 620;
+const GRASS_N = 820;
 const grass = new THREE.InstancedMesh(tuftGeo, new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }), GRASS_N);
 grass.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
 const grassData = [];
@@ -180,31 +180,58 @@ for (let i = 0; i < GRASS_N; i++) {
   dummy.scale.setScalar(d.s);
   dummy.updateMatrix();
   grass.setMatrixAt(i, dummy.matrix);
-  gc.setHSL(0.13 + Math.random() * 0.06, 0.5, 0.32 + Math.random() * 0.18);
+  gc.setHSL(0.17 + Math.random() * 0.07, 0.55, 0.34 + Math.random() * 0.16);
   grass.setColorAt(i, gc);
 }
 grass.instanceColor.needsUpdate = true;
 scene.add(grass);
 
+const FLOWER_N = 150;
+const flowers = new THREE.InstancedMesh(
+  new THREE.SphereGeometry(0.1, 6, 5),
+  new THREE.MeshStandardMaterial({ roughness: 0.7, flatShading: true }),
+  FLOWER_N
+);
+flowers.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+const flowerData = [];
+const FLOWER_COLORS = [0xff2e88, 0xffc93c, 0xfff3dc, 0xe63946, 0x37a0f2];
+for (let i = 0; i < FLOWER_N; i++) {
+  const d = { x: (Math.random() < 0.5 ? -1 : 1) * rand(8.5, 45), z: rand(-200, 25), s: rand(0.7, 1.5) };
+  flowerData.push(d);
+  dummy.position.set(d.x, 0.14, d.z);
+  dummy.rotation.set(0, 0, 0);
+  dummy.scale.setScalar(d.s);
+  dummy.updateMatrix();
+  flowers.setMatrixAt(i, dummy.matrix);
+  gc.setHex(pick(FLOWER_COLORS));
+  flowers.setColorAt(i, gc);
+}
+flowers.instanceColor.needsUpdate = true;
+scene.add(flowers);
+
 function buildAcacia() {
   const g = new THREE.Group();
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.32, 2.8, 7), mat(0x6a4a2a));
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.32, 2.8, 7), mat(0x8a6a3a));
   trunk.position.y = 1.4;
   trunk.rotation.z = rand(-0.12, 0.12);
   g.add(trunk);
   for (const s of [-1, 1]) {
-    const br = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 1.6, 6), mat(0x6a4a2a));
+    const br = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.12, 1.6, 6), mat(0x8a6a3a));
     br.position.set(s * 0.7, 2.9, 0);
     br.rotation.z = s * 0.8;
     g.add(br);
   }
-  for (const [x, y, z, r] of [[0, 3.7, 0, 2.4], [-1.4, 3.4, 0.4, 1.5], [1.5, 3.5, -0.3, 1.6]]) {
-    const c = new THREE.Mesh(new THREE.SphereGeometry(r, 9, 6), mat(0x5d7a2e));
+  for (const [x, y, z, r] of [[0, 3.7, 0, 2.7], [-1.5, 3.4, 0.4, 1.6], [1.6, 3.5, -0.3, 1.7]]) {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(r, 9, 6), mat(0x6fa03c));
     c.position.set(x, y, z);
-    c.scale.y = 0.32;
+    c.scale.y = 0.3;
     g.add(c);
   }
-  const blob = new THREE.Mesh(new THREE.CircleGeometry(2.4, 14), new THREE.MeshBasicMaterial({ color: 0x1a1006, transparent: true, opacity: 0.14, depthWrite: false }));
+  const top = new THREE.Mesh(new THREE.SphereGeometry(1.9, 9, 6), mat(0x8ab84a));
+  top.position.set(0.2, 4.05, 0);
+  top.scale.y = 0.26;
+  g.add(top);
+  const blob = new THREE.Mesh(new THREE.CircleGeometry(2.6, 14), new THREE.MeshBasicMaterial({ color: 0x1a1006, transparent: true, opacity: 0.14, depthWrite: false }));
   blob.rotation.x = -Math.PI / 2; blob.position.y = 0.02;
   g.add(blob);
   return g;
@@ -223,7 +250,7 @@ for (let i = 0; i < 22; i++) {
 
 const hills = [];
 for (let i = 0; i < 9; i++) {
-  const h = new THREE.Mesh(new THREE.ConeGeometry(rand(26, 48), rand(9, 20), 7), mat(0xb08a55));
+  const h = new THREE.Mesh(new THREE.ConeGeometry(rand(26, 48), rand(9, 20), 7), mat(0xa9b060));
   const side = i % 2 ? -1 : 1;
   h.position.set(side * rand(70, 120), -1, -i * 20 - rand(0, 25));
   h.rotation.y = rand(0, 3);
@@ -233,8 +260,8 @@ for (let i = 0; i < 9; i++) {
 
 const clouds = [];
 for (let i = 0; i < 8; i++) {
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, transparent: true, opacity: rand(0.5, 0.85), fog: false, depthWrite: false }));
-  s.scale.set(rand(28, 50), rand(10, 18), 1);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudTex, transparent: true, opacity: rand(0.65, 0.95), fog: false, depthWrite: false }));
+  s.scale.set(rand(30, 54), rand(11, 19), 1);
   s.position.set(rand(-120, 120), rand(34, 60), rand(-240, 20));
   scene.add(s);
   clouds.push(s);
@@ -347,19 +374,19 @@ for (let i = 0; i < 18; i++) {
   a.species = sp;
   a.phase = rand(0, 6);
   a.baseY = sp.fly ? 1.05 : 0;
-  a.x = 0; a.z = 0; a.speed = sp.speed * 0.8; a.angry = false; a.cool = 0;
+  a.x = 0; a.z = 0; a.speed = sp.speed * 0.55; a.angry = false; a.cool = 0;
   a.group.visible = false;
   scene.add(a.group);
   wildPool.push(a);
 }
-function spawnWild(zMin = 90, zMax = 185) {
+function spawnWild(zMin = 35, zMax = 95) {
   const a = wildPool.find(w => !activeWilds.includes(w) && w !== mount);
   if (!a) return null;
   a.z = player.z - rand(zMin, zMax);
   a.x = rand(-7.5, 7.5);
   a.angry = false;
   a.cool = 0;
-  a.speed = a.species.speed * 0.8 * rand(0.92, 1.08);
+  a.speed = a.species.speed * 0.55 * rand(0.92, 1.08);
   a.group.visible = true;
   a.group.rotation.set(0, 0, 0);
   activeWilds.push(a);
@@ -404,7 +431,7 @@ const G = {
   mode: 'menu', paused: false, sub: 'ride',
   dist: 0, coins: 0, rides: 0,
   best: parseInt(localStorage.getItem('brainrot-best') || '0', 10),
-  speed: 10, rage: 0, lastLasso: 5.6,
+  speed: 10, rage: 0, rageGrace: 2, lastLasso: 6.6,
   holding: false, lassoHold: false, target: null,
   crashT: 0, crashSpin: 0, tween: null,
   shake: 0, time: 0, stride: 0, hintT: 0,
@@ -420,7 +447,7 @@ function releaseMount(angry) {
   mount.group.traverse(o => { if (o.isMesh) o.castShadow = false; });
   mount.angry = angry;
   mount.cool = 0.9;
-  mount.speed = mount.species.speed * (angry ? 1.5 : 0.85);
+  mount.speed = mount.species.speed * (angry ? 1.5 : 0.6);
   if (activeWilds.length < 16) activeWilds.push(mount);
   else mount.group.visible = false;
   mount = null;
@@ -428,7 +455,7 @@ function releaseMount(angry) {
 
 function resetGame() {
   player.x = 0; player.y = 0; player.z = 0; player.vy = 0; player.vz = 0; player.targetX = 0;
-  G.dist = 0; G.coins = 0; G.rides = 0; G.rage = 0; G.speed = 10;
+  G.dist = 0; G.coins = 0; G.rides = 0; G.rage = 0; G.speed = 10; G.rageGrace = 2;
   G.sub = 'ride'; G.holding = false; G.lassoHold = false; G.target = null;
   G.tween = null; G.shake = 0; G.crashT = 0; G.hintT = 6;
   for (const w of activeWilds) w.group.visible = false;
@@ -439,9 +466,9 @@ function resetGame() {
   start.group.visible = true;
   start.group.rotation.set(0, 0, 0);
   setMount(start);
-  for (let i = 0; i < 12; i++) spawnWild(45, 190);
+  for (let i = 0; i < 10; i++) spawnWild(30, 110);
   for (const o of obstacles) {
-    o.z = -rand(50, 215); o.x = rand(-8, 8);
+    o.z = -rand(70, 215); o.x = rand(-8, 8);
     o.g.position.set(o.x, 0, o.z);
   }
   for (const c of coins) {
@@ -473,10 +500,10 @@ function updateMountCard() {
 function doJump() {
   if (G.sub !== 'ride' || !mount) return;
   G.sub = 'air';
-  G.lastLasso = mount.species.lasso * Math.max(0.65, 1 - 0.04 * G.rides);
+  G.lastLasso = mount.species.lasso * Math.max(0.75, 1 - 0.03 * G.rides);
   player.y = mount.group.position.y + mount.species.ride;
-  player.vy = 9.2;
-  player.vz = -(G.speed * 1.22 + 3);
+  player.vy = 9.6;
+  player.vz = -(G.speed * 1.25 + 4);
   releaseMount(false);
   G.holding = false;
   audio.jump();
@@ -485,7 +512,7 @@ function doJump() {
 
 function buck() {
   G.sub = 'air';
-  G.lastLasso = mount.species.lasso * Math.max(0.65, 1 - 0.04 * G.rides);
+  G.lastLasso = mount.species.lasso * Math.max(0.75, 1 - 0.03 * G.rides);
   player.y = mount.group.position.y + mount.species.ride;
   player.vy = 10.5;
   player.vz = -(G.speed * 1.3 + 4);
@@ -509,6 +536,7 @@ function startMount(w) {
   ring.visible = false; rope.visible = false;
   setMount(w);
   G.rage = 0;
+  G.rageGrace = 0.8;
   G.rides++;
   updateMountCard();
   audio.mount(1 + SPECIES.indexOf(w.species) * 0.08);
@@ -690,7 +718,7 @@ function findTarget() {
   for (const w of activeWilds) {
     if (w.cool > 0) continue;
     const dz = w.z - player.z;
-    if (dz > 3 || dz < -17) continue;
+    if (dz > 3.5 || dz < -20) continue;
     const d = Math.hypot(w.x - player.x, dz);
     if (d < G.lastLasso && d < bestD) { bestD = d; best = w; }
   }
@@ -767,7 +795,8 @@ function updatePlay(dt) {
     mount.group.rotation.z = (player.targetX - player.x) * -0.06;
     player.y = mount.group.position.y + mount.species.ride;
     G.dist += G.speed * dt;
-    G.rage += dt / mount.species.rage;
+    if (G.rageGrace > 0) G.rageGrace -= dt;
+    else G.rage += dt / mount.species.rage;
     G.stride -= dt * G.speed * 0.5;
     if (G.stride <= 0) {
       G.stride = 1;
@@ -791,7 +820,7 @@ function updatePlay(dt) {
     G.dist += Math.abs(player.vz) * dt;
     G.target = G.lassoHold ? findTarget() : null;
     for (const w of activeWilds) {
-      if (w.cool <= 0 && Math.hypot(w.x - player.x, w.z - player.z) < 1.5 && player.y < w.group.position.y + w.species.ride + 1.0 && player.y > 0.2) {
+      if (w.cool <= 0 && Math.hypot(w.x - player.x, w.z - player.z) < 1.9 && player.y < w.group.position.y + w.species.ride + 1.0 && player.y > 0.2) {
         startMount(w);
         break;
       }
@@ -801,7 +830,7 @@ function updatePlay(dt) {
     const tw = G.tween;
     tw.t += dt / 0.22;
     const w = tw.w;
-    w.z -= w.species.speed * 0.8 * dt;
+    w.z -= w.species.speed * 0.55 * dt;
     animateAnimal(w, G.time, true);
     w.group.position.x = w.x; w.group.position.z = w.z;
     const k = Math.min(1, tw.t);
@@ -846,17 +875,17 @@ function updatePlay(dt) {
         activeWilds.splice(i, 1);
         spawnWild();
       } else {
-        w.z = player.z - rand(100, 190);
+        w.z = player.z - rand(40, 110);
         w.x = rand(-7.5, 7.5);
         w.angry = false;
-        w.speed = w.species.speed * 0.8 * rand(0.92, 1.08);
+        w.speed = w.species.speed * 0.55 * rand(0.92, 1.08);
       }
     }
   }
 
   for (const o of obstacles) {
     if (o.z > player.z + 25) {
-      const span = Math.max(70, 120 - G.dist * 0.05);
+      const span = Math.max(80, 130 - G.dist * 0.04);
       o.z = player.z - rand(span, span + 95);
       o.x = rand(-8, 8);
       o.g.position.set(o.x, 0, o.z);
@@ -959,6 +988,21 @@ function updateWorld(dt) {
     }
   }
   if (grassDirty) grass.instanceMatrix.needsUpdate = true;
+  let flowerDirty = false;
+  for (let i = 0; i < FLOWER_N; i++) {
+    const d = flowerData[i];
+    if (d.z > pz + 25) {
+      d.z = pz - rand(30, 200);
+      d.x = (Math.random() < 0.5 ? -1 : 1) * rand(8.5, 45);
+      dummy.position.set(d.x, 0.14, d.z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(d.s);
+      dummy.updateMatrix();
+      flowers.setMatrixAt(i, dummy.matrix);
+      flowerDirty = true;
+    }
+  }
+  if (flowerDirty) flowers.instanceMatrix.needsUpdate = true;
   for (const t of trees) {
     if (t.position.z > pz + 30) {
       t.position.z = pz - rand(150, 230);
@@ -985,7 +1029,7 @@ function updateWorld(dt) {
     u.w2.rotation.y = -flap;
   }
   sky.position.z = pz;
-  sunSprite.position.set(38, 46, pz - 230);
+  sunSprite.position.set(38, 52, pz - 230);
   sun.position.set(player.x + 24, 34, pz - 14);
   sun.target.position.set(player.x, 0, pz - 6);
   updateDust(dt);
@@ -1027,9 +1071,14 @@ window.addEventListener('br-cmd', e => {
       mode: G.mode, sub: G.sub, dist: Math.floor(G.dist), coins: G.coins, rides: G.rides,
       rage: +G.rage.toFixed(2), mount: mount && mount.species.id, paused: G.paused, best: G.best,
       wilds: activeWilds.length, y: +player.y.toFixed(2), target: G.target && G.target.species.id,
+      wildList: activeWilds.map(w => ({ id: w.species.id, dz: +(w.z - player.z).toFixed(1), dx: +(w.x - player.x).toFixed(1), cool: +w.cool.toFixed(2) })),
     } }));
   } else if (d.cmd === 'pause') setPaused(true);
   else if (d.cmd === 'resume') setPaused(false);
+  else if (d.cmd === 'steer') player.targetX = clamp(d.x, -8.2, 8.2);
+  else if (d.cmd === 'jump') doJump();
+  else if (d.cmd === 'lasso' && G.sub === 'air') { G.lassoHold = true; audio.lasso(); }
+  else if (d.cmd === 'release' && G.sub === 'air' && G.lassoHold) { G.lassoHold = false; if (G.target) startMount(G.target); }
   else if (d.cmd === 'crash' && G.mode === 'play' && G.sub !== 'crash') crash();
 });
 function loop() {

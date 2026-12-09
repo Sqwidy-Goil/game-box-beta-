@@ -3,6 +3,7 @@ let master = null;
 let ambGain = null;
 let started = false;
 let birdTimer = 0;
+let music = null;
 
 export const audio = {
   muted: localStorage.getItem('brainrot-muted') === '1',
@@ -17,12 +18,23 @@ export const audio = {
     master.connect(ctx.destination);
     started = true;
     this.startAmbience();
+    this.startMusic();
+  },
+
+  startMusic() {
+    if (music) return;
+    music = new Audio('assets/savana-sprint.m4a');
+    music.loop = true;
+    music.volume = 0.5;
+    music.muted = this.muted;
+    music.play().catch(() => {});
   },
 
   setMuted(m) {
     this.muted = m;
     localStorage.setItem('brainrot-muted', m ? '1' : '0');
     if (master) master.gain.linearRampToValueAtTime(m ? 0 : 0.9, ctx.currentTime + 0.15);
+    if (music) music.muted = m;
   },
 
   startAmbience() {
@@ -132,3 +144,9 @@ export const audio = {
     [523, 659, 784, 1046].forEach((f, i) => this.tone('triangle', f, f, 0.18, 0.12, t + i * 0.11));
   },
 };
+
+document.addEventListener('visibilitychange', () => {
+  if (!music) return;
+  if (document.hidden) music.pause();
+  else if (!audio.muted) music.play().catch(() => {});
+});
