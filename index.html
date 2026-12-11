@@ -1396,6 +1396,7 @@
       <p>🎮 <b>Contrôles :</b> maintiens + glisse pour diriger, relâche pour sauter, maintiens en l'air pour attraper. ⌨️ Espace, ← →, P pause, M son.</p>
       <button type="button" class="newsReopen" id="newsReopenBtn">🆕 Relire les nouveautés</button>
       <ul class="changelog">
+        <li><b>v44</b> 🗺️ Bug avant les grandes barrières de mètres corrigé : plus de barrière invisible, plus de grand trou sombre rayé sous la map, plus de ligne pâle au bord. Les murs du canyon sont visibles et continus des deux côtés, partout, y compris à 1 000 m et 1 500 m. Intro inchangée, sauvegarde intacte.</li>
         <li><b>v43</b> 🐙 Intro = la vidéo de goil (touche pour passer). ✂️ En course : Menu + pièces + Pause seulement, aucun pop-up ni texte de boost. 🗺️ Bug de terrain corrigé (parcelles transparentes, ligne jaune) : murs/plateau/falaises continus le long de la courbe. 👤 Fantômes et bots supprimés, tu cours seul. Sauvegarde intacte.</li>
         <li><b>v42</b> 🧭 Navigation limpide : 8 grosses cases (Jouer, Zoo 3D, Collection, Boutique, Missions, 🔑 Code, Stats, Réglages), en-tête « ← Retour · titre · 🏠 Accueil » toujours au même endroit, boutons plus grands partout. 🔑 Nouvel onglet Code… un brainrot ADMIN s'y cache peut-être 👑. 🪙 La monnaie devient la pièce Brainrot au B barré, partout à la place de l'emoji. Sauvegarde intacte. 🐙 Intro sqwidy game studio au lancement : fond blanc, la pieuvre remet les mots en ordre (touche pour passer).</li>
         <li><b>v41</b> 🏝️ Zoo 3D tactile refait (glisser ↕ visiter, ↔ tourner, pincer/double-taper zoomer, toucher un enclos = la caméra y va, gros boutons en bas, bug de pincement corrigé), 🎚️ sensibilité comme le vrai jeu (aucun glissement perdu), ⚡ vitesses relevées façon Rodeo Stampede, ✂️ HUD et textes épurés. Sauvegarde intacte.</li>
@@ -1404,7 +1405,7 @@
         <li><b>v5 → v37</b> 🐴 Le jeu a grandi : 12 brainrot, capacités, paliers, modes, missions, boutique, fantômes, aventure, bébés, habitats… (détail retiré, le jeu reste).</li>
         <li><b>v38</b> 💀 On peut VRAIMENT mourir comme dans le vrai jeu : crash obstacle/mur/brainrot, sol touché sans lasso, prédateurs (Bombardiro, Cappuccino, Tralalero) qui te MANGENT si tu sautes trop tard, falaises sans mur dès 1 000 m, roches de lave en feu, rochers géants centraux — avec revive en brainrot dollars (50, puis x2). 🗺️ La map tourne dès 25 m, la piste rétrécit/s'élargit, et la monnaie devient les 💵 brainrot dollars (solde gardé 1:1, zoo qui rapporte plus).</li>
       </ul>
-      <p class="aboutVer">Bêta v43.0 · Merci de jouer, goil ! 🐴</p>
+      <p class="aboutVer">Bêta v44.0 · Merci de jouer, goil ! 🐴</p>
     </details>
     <details class="resetBox" id="resetBox">
       <summary>🗑️ Réinitialiser la sauvegarde</summary>
@@ -1487,7 +1488,7 @@
     <button type="button" id="codePlayBtn">👑 Jouer avec Marius</button>
   </div>
   </div>
-  <p class="version" id="versionLine">Bêta v43.0</p>
+  <p class="version" id="versionLine">Bêta v44.0</p>
  </div>
 </div>
 
@@ -1518,7 +1519,7 @@
   <div class="zooGrid" id="zooGrid"></div>
   <details class="badgesBox" id="zooBadges" style="margin-top:18px;max-width:460px"></details>
   <div class="menuNav" style="margin-top:18px"><button class="navBtn" id="zooBack">← Retour</button></div>
-  <p class="version">Bêta v43.0</p>
+  <p class="version">Bêta v44.0</p>
  </div>
 </div>
 
@@ -1543,7 +1544,7 @@
       <button type="button" class="viewerBtn" id="viewerCloseBtn">← Retour</button>
     </div>
   </div>
-  <p class="version">Bêta v43.0</p>
+  <p class="version">Bêta v44.0</p>
  </div>
 </div>
 
@@ -2873,7 +2874,7 @@ function applyMusicTrack(){
     stopSynthMusic();
   }
   var vl = $("versionLine");
-  if(vl) vl.textContent = "Bêta v43.0";
+  if(vl) vl.textContent = "Bêta v44.0";
 }
 function startMusic(){
   musicWanted = true; musicPaused = false;
@@ -5313,10 +5314,14 @@ function laneHalfAt(s){
   return Math.max(5.3, Math.min(9.4, w));
 }
 function cliffSideAt(s){
-  if(s < 1000) return 0;
-  var cyc = Math.floor((s - 1000) / 430), ph = (s - 1000) % 430;
-  if(ph > 105) return 0;
-  return (cyc % 2 === 0) ? 1 : -1;
+  // v44 : plus de falaise/vide. Avant, des troncons sans mur des
+  // 1 000 m (1000-1105 a droite, 1430-1535 a gauche, ...) tombaient
+  // juste avant les grandes barrieres de metres : barriere invisible
+  // qui bloquait le joueur, grand trou sombre raye sous la map,
+  // ligne pale au bord, decor et poteaux de portail flottant sur le
+  // vide (captures de goil a 1 000 m et 1 500 m). Le canyon garde
+  // maintenant ses murs visibles et continus des deux cotes, partout.
+  return 0;
 }
 var cliffPlanes = [];   // v43 : ancien systeme supprime (voir cliffK)
 // v43 — CAUSE DU BUG DE TERRAIN TROUVEE : la falaise etait un plan
@@ -5328,16 +5333,10 @@ var cliffPlanes = [];   // v43 : ancien systeme supprime (voir cliffK)
 // recouvrait le vide. Tout le terrain suit maintenant la courbe en
 // continu (rubans + profils recalcules chaque frame, sections de 4 m).
 function cliffK(s, side){
-  // 0 = mur normal, 1 = falaise ouverte, transitions douces sur 14 m.
-  if(s < 1000) return 0;
-  var ph = (s - 1000) % 430;
-  if(ph > 105) return 0;
-  var zoneSide = (Math.floor((s - 1000) / 430) % 2 === 0) ? 1 : -1;
-  if(side !== zoneSide) return 0;
-  var a = Math.max(0, Math.min(1, ph / 18));
-  var b = Math.max(0, Math.min(1, (105 - ph) / 18));
-  var k = Math.min(a, b);
-  return k * k * (3 - 2 * k);
+  // v44 : toujours 0 = mur normal, jamais de falaise ouverte (voir
+  // cliffSideAt). Tous les rubans (sol, murs, plateau) restent donc
+  // pleins et coherents, y compris avant les barrieres de metres.
+  return 0;
 }
 function ensureCliffPlanes(){}   // v43 : plus de plan droit ni de ligne jaune
 function updateCliffPlanes(){}
@@ -5445,9 +5444,9 @@ function updateProfileRibbons(){
 }
 var groundMat = new THREE.MeshLambertMaterial({ map: texFor(0, "ground") });
 var groundRibbon = makeRibbon(
-  function(s){ return -(laneHalfAt(s) + 7.6 - cliffK(s,-1) * 7.55); },
-  function(s){ return  (laneHalfAt(s) + 7.6 - cliffK(s, 1) * 7.55); },
-  0, 21, groundMat, { sections:68, step:4 });   // v43 : sol sous les murs, arrete net au bord de la falaise (le plateau couvre au-dela)
+  function(s){ return -(laneHalfAt(s) + 7.6); },
+  function(s){ return  (laneHalfAt(s) + 7.6); },
+  0, 21, groundMat, { sections:68, step:4 });   // v44 : sol plein sous les murs des deux cotes, aucun bord de vide
 var patchMat = new THREE.MeshLambertMaterial({ color: BIOMES[0].patch });
 var patches = [];
 for(var pi=0; pi<30; pi++){
@@ -5537,16 +5536,12 @@ function makeWallSide(side){
 for(var wmi2=0; wmi2<wallMats.length; wmi2++) wallMats[wmi2].side = THREE.DoubleSide;
 var WALL_PROFILE = [[2.4,-0.3],[2.4,0.78],[2.9,0.78],[2.9,1.56],[3.35,1.56],[3.35,2.34],
   [3.8,2.34],[3.8,3.12],[4.25,3.12],[4.25,3.9],[4.7,3.9],[4.7,4.68],[5.15,4.68],[5.15,5.18],[7.2,5.18]];
-function wallPoint(p, L, k){ return [L + p[0] + k*18, p[1] - k*8.5]; }
+function wallPoint(p, L, k){ return [L + p[0], p[1]]; }   // v44 : le mur ne s'enfonce ni ne recule plus jamais
 makeProfileRibbon(-1, WALL_PROFILE, wallMats[0], wallPoint);
 makeProfileRibbon( 1, WALL_PROFILE, wallMats[0], wallPoint);
-// Faces de falaise : bord de piste (descente vers le vide) + face lointaine sous le plateau recule.
-function cliffFacePoint(p, L, k){ return [L + p[0], p[1]]; }
-makeProfileRibbon(-1, [[0.02,-0.02],[0.02,-2.62],[9,-2.62]], wallMats[1], cliffFacePoint);
-makeProfileRibbon( 1, [[0.02,-0.02],[0.02,-2.62],[9,-2.62]], wallMats[1], cliffFacePoint);
-function farCliffPoint(p, L, k){ return [L + 4.4 + 55*k, -2.62 + k*(p[1] + 2.62)]; }
-makeProfileRibbon(-1, [[0,5.26],[0,-2.62]], wallMats[1], farCliffPoint);
-makeProfileRibbon( 1, [[0,5.26],[0,-2.62]], wallMats[1], farCliffPoint);
+// v44 : faces de falaise supprimees. Leur segment horizontal a
+// y=-2,62 etait coplanaire avec le fond du vide : c'est ce
+// z-fighting qui dessinait les rayures buggees sous le bord de la map.
 
 // ---------- PLATEAU AU SOMMET DES MURS (v6 : surface unique) ----------
 // Le haut du mur se prolonge vers les côtés en UNE seule surface texturée :
@@ -5560,20 +5555,12 @@ var plateauMat = new THREE.MeshLambertMaterial({ map: texFor(0, "plateau") });
 // v11 : le plateau suit la courbe en ruban (bord intérieur à 12,8, aligné
 // sur la face du rebord du mur, jusqu'à 212,8 = horizon des deux côtés).
 var plateauRibbons = [
-  makeRibbon(-212.8, function(s){ return -(laneHalfAt(s) + 4.4 + 55*cliffK(s,-1)); }, 5.26, 10.5, plateauMat, { sections:68, step:4 }),
-  makeRibbon(function(s){ return laneHalfAt(s) + 4.4 + 55*cliffK(s,1); }, 212.8, 5.26, 10.5, plateauMat, { sections:68, step:4 })
+  makeRibbon(-212.8, function(s){ return -(laneHalfAt(s) + 4.4); }, 5.26, 10.5, plateauMat, { sections:68, step:4 }),
+  makeRibbon(function(s){ return laneHalfAt(s) + 4.4; }, 212.8, 5.26, 10.5, plateauMat, { sections:68, step:4 })
 ];
-// v43 : fond du vide + bord de falaise fin, tous deux COURBES (sections
-// de 4 m, alignes sur la piste). Le bord est pale et fin : fini la
-// grosse ligne jaune droite qui traversait la map.
-var abyssMat = new THREE.MeshLambertMaterial({ color:0x14213d, side:THREE.DoubleSide });
-makeRibbon(function(s){ return -(laneHalfAt(s)+62); }, function(s){ return -(laneHalfAt(s)+0.02); }, -2.62, 10.5, abyssMat, { sections:68, step:4 });
-makeRibbon(function(s){ return laneHalfAt(s)+0.02; }, function(s){ return laneHalfAt(s)+62; }, -2.62, 10.5, abyssMat, { sections:68, step:4 });
-var cliffEdgeMat = new THREE.MeshBasicMaterial({ color:0xe9dcbc, side:THREE.DoubleSide });
-makeRibbon(function(s){ return -(laneHalfAt(s)+0.38); }, function(s){ return -(laneHalfAt(s)-0.12); },
-  function(s){ return 0.04 - (1-cliffK(s,-1))*30; }, 10.5, cliffEdgeMat, { sections:68, step:4 });
-makeRibbon(function(s){ return laneHalfAt(s)-0.12; }, function(s){ return laneHalfAt(s)+0.38; },
-  function(s){ return 0.04 - (1-cliffK(s,1))*30; }, 10.5, cliffEdgeMat, { sections:68, step:4 });
+// v44 : fond du vide sombre et ligne pale de bord de falaise
+// supprimes pour de bon : plus de trou noir, plus de couture
+// jaune/pale le long de la piste, plus rien de bugge sous la map.
 // v7 : couches de fondu — la texture du nouveau biome apparaît en
 // transparence par-dessus l'ancienne (sol + plateau), ~2,6 s de crossfade.
 var groundFadeMat = new THREE.MeshLambertMaterial({ transparent:true, opacity:0, depthWrite:false });
@@ -9113,7 +9100,7 @@ function drawScoreCard(){
     x.lineWidth = 4; x.strokeStyle = tamedGold[SPECIES[i].id] ? "#ffd21f" : "rgba(255,255,255,0.75)"; x.stroke();
   }
   x.fillStyle = "#5a3d16"; x.font = "900 40px 'Trebuchet MS', sans-serif";
-  x.fillText("Qui ira plus loin ? 🐴 · Bêta v43.0", 540, 1245);
+  x.fillText("Qui ira plus loin ? 🐴 · Bêta v44.0", 540, 1245);
   x.font = "700 34px 'Trebuchet MS', sans-serif"; x.fillStyle = "rgba(90,61,22,0.8)";
   x.fillText(fmtHistDate(c.date), 540, 1300);
   return cv;
@@ -9230,7 +9217,7 @@ function capturePhotoCanvas(maxDim){
   var title = "🐴 RODEO BRAINROT · " + riderName + " · " + d + " m";   // v34
   var sub = modeInfo(runMode).icon + " " + modeInfo(runMode).label + " · 🌍 " +
             (curBiomeIdx === 12 ? "Brainrot City" : B.name) + " · ⭐ " + runScore() + " pts · 💵 " + coins +
-            " · 🪢 " + runMounts + " monture" + (runMounts > 1 ? "s" : "") + " · Bêta v43.0";
+            " · 🪢 " + runMounts + " monture" + (runMounts > 1 ? "s" : "") + " · Bêta v44.0";
   function fitFont(txt, base, weight){
     var size = base;
     x.font = weight + " " + size + "px 'Trebuchet MS', sans-serif";
@@ -9789,12 +9776,10 @@ function markZooVisited(){
 // incluse au code de sauvegarde et effacée par la réinitiali-
 // sation) ; fermable au ✕ ou au bouton, relisible depuis
 // À propos (réglages) sans réécrire la clé.
-var NEWS_VERSION = "v43", NEWS_SEEN_KEY = "rodeoBrainrotNewsSeen";
+var NEWS_VERSION = "v44", NEWS_SEEN_KEY = "rodeoBrainrotNewsSeen";
 var NEWS_DAY_ITEMS = [
-  ["🐙 Ton intro vidéo", "l'animation du début est remplacée par TA vidéo sqwidy game studio. Touche l'écran pour la passer."],
-  ["✂️ Course épurée", "pendant la course, il ne reste que le bouton Menu, tes pièces et le bouton Pause en haut. Plus aucun texte pop-up, plus de phrases de boost à gauche : juste le jeu et les points de colère."],
-  ["🗺️ Terrain réparé", "le bug des parcelles où on voyait à travers les murs et de la grosse ligne jaune est corrigé : murs, plateau et falaises suivent maintenant la piste en continu, sans couture."],
-  ["👤 Tu cours seul", "les fantômes et les bots rivaux sont supprimés : plus personne ne te suit en course."],
+  ["🗺️ Bug des barrières corrigé", "avant les grandes barrières de mètres (1 000 m, 1 500 m…), il y avait un côté invisible qui bloquait le joueur, avec un grand trou sombre rayé sous la map et une ligne pâle au bord. C'est réparé : les murs du canyon sont visibles et continus des deux côtés, partout."],
+  ["🐙 Intro inchangée", "l'animation du début reste exactement comme tu l'aimes, on n'y a pas touché."],
   ["💾 Sauvegarde intacte", "record, pièces, Marius, zoo 3D, navigation : tout est gardé comme avant."]
 ];
 function newsSeenVersion(){
@@ -9808,8 +9793,8 @@ function renderNewsDay(force){
   var box = $("newsDayBox"); if(!box) return;
   if(!force && newsSeenVersion() === NEWS_VERSION){ box.innerHTML = ""; box.style.display = "none"; return; }
   var html = '<div class="newsDay"><button type="button" class="ndClose" id="newsDayClose" aria-label="Fermer les nouveautés du jour">✕</button>' +
-    "<h3>🆕 V43 : INTRO VIDÉO + COURSE ÉPURÉE !</h3>" +
-    '<div class="ndSub">Salut <b>' + escHtml(riderName) + '</b> ! Ton intro vidéo au démarrage, une course sans aucun texte qui gêne, le terrain réparé et plus de fantômes.</div>' +
+    "<h3>🆕 V44 : BUG DES BARRIÈRES CORRIGÉ !</h3>" +
+    '<div class="ndSub">Salut <b>' + escHtml(riderName) + '</b> ! Le terrain avant les grandes barrières de mètres est réparé : murs visibles des deux côtés, plus de trou buggé sous la map.</div>' +
     '<ul class="ndList">';
   for(var i=0;i<NEWS_DAY_ITEMS.length;i++)
     html += '<li class="ndItem"><b>' + NEWS_DAY_ITEMS[i][0] + ' :</b> ' + NEWS_DAY_ITEMS[i][1] + '</li>';
@@ -12407,16 +12392,11 @@ function tick(){
       if(bucking) st *= 0.22;
       player.vx = st * 13.5 * (mount.sp.agility || 1);   // v41 : traversee laterale au rythme du vrai jeu
       player.x += player.vx * dt + weatherGustPush() * dt;   // v20 : rafale de montagne, douce et annoncée
-      var laneNow = laneHalfAt(distance), cliffSide = cliffSideAt(distance);
-      if(!isZenRun() && mount.sp.id !== "marius" && cliffSide !== 0 && cliffSide * player.x > laneNow + 0.45){
-        dieCause("cliff", "🕳️ FALAISE !", "Tu es tombé dans le vide… reste loin du bord jaune !"); return;
-      }
+      var laneNow = laneHalfAt(distance);   // v44 : plus de mort par falaise, le mur visible bloque des deux cotes
       if(!isZenRun() && mount.sp.id !== "marius" && mountGrace <= 0 && Math.abs(player.x) >= laneNow - 0.02 && Math.abs(steer) > 0.93 && mountSpeed > 18.5 && Math.abs(player.vx) > 11){
         dieCause("crash", "💥 CRASH !", "Tu as foncé droit dans le mur du canyon !"); return;
       }
-      if(cliffSide > 0) player.x = Math.max(-laneNow, Math.min(laneNow + 1.6, player.x));
-      else if(cliffSide < 0) player.x = Math.max(-laneNow - 1.6, Math.min(laneNow, player.x));
-      else player.x = Math.max(-laneNow, Math.min(laneNow, player.x));
+      player.x = Math.max(-laneNow, Math.min(laneNow, player.x));   // v44 : bloque par le mur visible, jamais par du vide invisible
       // v16 Zen : contre le mur du canyon, la direction se relâche en
       // douceur — jamais coincé contre la paroi dans un virage.
       if(isZenRun() && ((player.x >= LANE && steerTarget > 0.6) || (player.x <= -LANE && steerTarget < -0.6)))
@@ -12590,10 +12570,7 @@ function tick(){
       var stA = airSteer;
       player.x += (stA * 12 + airDrift + weatherGustPush()*0.5) * dt;   // visée en l'air réactive ; v20 rafale = moitié en l'air
       airDrift *= Math.pow(0.4, dt);
-      var laneAir = laneHalfAt(distance);
-      if(!isZenRun() && cliffSideAt(distance) !== 0 && cliffSideAt(distance) * player.x > laneAir + 1.1 && player.y < 1.2){
-        dieCause("cliff", "🕳️ FALAISE !", "Atterrissage dans le vide…"); return;
-      }
+      var laneAir = laneHalfAt(distance);   // v44 : plus d'atterrissage dans le vide, sol et murs partout
       player.x = Math.max(-laneAir-0.6, Math.min(laneAir+0.6, player.x));
       if(holding){
         lassoMagnetism(dt);
@@ -13045,7 +13022,7 @@ function tick(){
     }
     ppg.position.x = ppg.userData.u + bendX(-ppg.position.z);
     ppg.rotation.y = ppg.userData.rot + trackYaw(ppg.position.z);
-    ppg.visible = !(Math.abs(ppg.userData.u) < 68 && cliffK(-ppg.position.z, ppg.userData.u < 0 ? -1 : 1) > 0.25);   // v43 : pas de decor flottant sur le vide
+    ppg.visible = true;   // v44 : plateau plein partout, le decor est toujours pose sur le sol
   }
   for(var fp2=0; fp2<farProps.length; fp2++){
     var fpg = farProps[fp2];
@@ -13056,19 +13033,19 @@ function tick(){
       fpg.scale.set(nfsc, nfsc, nfsc);
     }
     fpg.position.x = fpg.userData.u + bendX(-fpg.position.z);
-    fpg.visible = !(Math.abs(fpg.userData.u) < 68 && cliffK(-fpg.position.z, fpg.userData.u < 0 ? -1 : 1) > 0.25);   // v43
+    fpg.visible = true;   // v44 : idem, plus de vide sous le decor lointain
   }
   for(var pi2=0; pi2<patches.length; pi2++){
     var pp = patches[pi2];
     if(pp.position.z > player.z + 15){ pp.position.z -= 240; pp.userData.u = (Math.random()-0.5)*34; }
     pp.position.x = pp.userData.u + bendX(-pp.position.z);
-    pp.visible = !(cliffK(-pp.position.z, pp.userData.u < 0 ? -1 : 1) > 0.45 && Math.abs(pp.userData.u) > laneHalfAt(-pp.position.z) + 0.2);   // v43
+    pp.visible = true;   // v44 : sol plein, aucune parcelle au-dessus d'un trou
   }
   for(var pb2=0; pb2<pebbles.length; pb2++){
     var pbb = pebbles[pb2];
     if(pbb.position.z > player.z + 15){ pbb.position.z -= 240; pbb.userData.u = (Math.random()-0.5)*36; }
     pbb.position.x = pbb.userData.u + bendX(-pbb.position.z);
-    pbb.visible = !(cliffK(-pbb.position.z, pbb.userData.u < 0 ? -1 : 1) > 0.45 && Math.abs(pbb.userData.u) > laneHalfAt(-pbb.position.z) + 0.2);   // v43
+    pbb.visible = true;   // v44 : idem
   }
 
   if(viewerOpen) updateViewer(rawDt);   // v21 : le visionneur remplace le rendu du jeu (menu intact derrière)
