@@ -1405,6 +1405,7 @@
       <p>🎮 <b>Contrôles :</b> maintiens + glisse pour diriger, relâche pour sauter, maintiens en l'air pour attraper. ⌨️ Espace, ← →, P pause, M son.</p>
       <button type="button" class="newsReopen" id="newsReopenBtn">🆕 Relire les nouveautés</button>
       <ul class="changelog">
+        <li><b>v46</b> 🎨 TOUS les brainrot refaits un par un d’après les images de référence : Lirili éléphant-cactus à fleur et sandales, Giraffa pastèque à casque bulle et bottes, Cappuccino gobelet ninja masqué, Trippi Troppi vrai poisson vert à dents, Spijuniro pigeon en trench orange avec appareil photo, Boneca pneu creux… 💀 Option pour revivre enlevée : mort = écran de fin direct. Sauvegarde intacte.</li>
         <li><b>v45</b> 🦈 Modèles refaits style miniature (facettes, gros œil carré, baskets énormes), 4 nouveaux brainrot (Trippi Troppi, Bobrito Bandito, Spijuniro Golubiro, Bombombini Gusini), animations partout, caméra décalée à droite comme le vrai jeu, piste qui se sépare en deux parfois, intro réparée, miniature officielle.</li>
         <li><b>v44</b> 🗺️ Bug avant les grandes barrières de mètres corrigé : plus de barrière invisible, plus de grand trou sombre rayé sous la map, plus de ligne pâle au bord. Les murs du canyon sont visibles et continus des deux côtés, partout, y compris à 1 000 m et 1 500 m. Intro inchangée, sauvegarde intacte.</li>
         <li><b>v43</b> 🐙 Intro = la vidéo de goil (touche pour passer). ✂️ En course : Menu + pièces + Pause seulement, aucun pop-up ni texte de boost. 🗺️ Bug de terrain corrigé (parcelles transparentes, ligne jaune) : murs/plateau/falaises continus le long de la courbe. 👤 Fantômes et bots supprimés, tu cours seul. Sauvegarde intacte.</li>
@@ -1413,9 +1414,9 @@
         <li><b>v40</b> 🎨 Plein de nouvelles textures 3D par biome (briques de la Grande Muraille, veines de lave, glace fissurée, fleurs, coquillages, empreintes jurassiques, marbre de l'Olympe, lianes…) sur la piste, le plateau et les bordures. Interface façon vrai jeu : distance au centre en haut, 💵 en pastille, ❤️ d'apprivoisement au-dessus du brainrot.</li>
         <li><b>v39</b> 🏝️ ZOO 3D dans un autre espace : ton île volante comme le Sky Zoo du vrai jeu ! Allée centrale, 12 enclos-base façon Steal a Brainrot (sol du biome, clôture, abri, plaque verte, étiquette nom + 💵/h), brainrot qui se baladent, silhouettes ❓ verrouillées, visiteurs qui marchent, laser rouge à l'entrée, canon 🎪 pour lancer la partie. Glisse pour visiter, pince pour zoomer, touche un enclos pour récolter/améliorer/chevaucher.</li>
         <li><b>v5 → v37</b> 🐴 Le jeu a grandi : 12 brainrot, capacités, paliers, modes, missions, boutique, fantômes, aventure, bébés, habitats… (détail retiré, le jeu reste).</li>
-        <li><b>v38</b> 💀 On peut VRAIMENT mourir comme dans le vrai jeu : crash obstacle/mur/brainrot, sol touché sans lasso, prédateurs (Bombardiro, Cappuccino, Tralalero) qui te MANGENT si tu sautes trop tard, falaises sans mur dès 1 000 m, roches de lave en feu, rochers géants centraux — avec revive en brainrot dollars (50, puis x2). 🗺️ La map tourne dès 25 m, la piste rétrécit/s'élargit, et la monnaie devient les 💵 brainrot dollars (solde gardé 1:1, zoo qui rapporte plus).</li>
+        <li><b>v38</b> 💀 On peut VRAIMENT mourir comme dans le vrai jeu : crash obstacle/mur/brainrot, sol touché sans lasso, prédateurs (Bombardiro, Cappuccino, Tralalero) qui te MANGENT si tu sautes trop tard, falaises sans mur dès 1 000 m, roches de lave en feu, rochers géants centraux. 🗺️ La map tourne dès 25 m, la piste rétrécit/s'élargit, et la monnaie devient les 💵 brainrot dollars (solde gardé 1:1, zoo qui rapporte plus).</li>
       </ul>
-      <p class="aboutVer">Bêta v45.0 · Merci de jouer, goil ! 🐴</p>
+      <p class="aboutVer">Bêta v46.0 · Merci de jouer, goil ! 🐴</p>
     </details>
     <details class="resetBox" id="resetBox">
       <summary>🗑️ Réinitialiser la sauvegarde</summary>
@@ -1498,7 +1499,7 @@
     <button type="button" id="codePlayBtn">👑 Jouer avec Marius</button>
   </div>
   </div>
-  <p class="version" id="versionLine">Bêta v45.0</p>
+  <p class="version" id="versionLine">Bêta v46.0</p>
  </div>
 </div>
 
@@ -1529,7 +1530,7 @@
   <div class="zooGrid" id="zooGrid"></div>
   <details class="badgesBox" id="zooBadges" style="margin-top:18px;max-width:460px"></details>
   <div class="menuNav" style="margin-top:18px"><button class="navBtn" id="zooBack">← Retour</button></div>
-  <p class="version">Bêta v45.0</p>
+  <p class="version">Bêta v46.0</p>
  </div>
 </div>
 
@@ -1554,7 +1555,7 @@
       <button type="button" class="viewerBtn" id="viewerCloseBtn">← Retour</button>
     </div>
   </div>
-  <p class="version">Bêta v45.0</p>
+  <p class="version">Bêta v46.0</p>
  </div>
 </div>
 
@@ -1607,15 +1608,6 @@
  </div>
 </div>
 
-<div class="overlay hidden" id="reviveScreen" style="background:rgba(10,6,20,.55);z-index:40">
- <div class="ovInner" style="margin-top:22vh">
-  <h2 style="color:#fff;font-size:44px;margin:0;text-shadow:0 4px 0 rgba(0,0,0,.4)">💀 OH NON !</h2>
-  <p id="reviveCause" style="color:#ffd23e;font-weight:900;font-size:18px"></p>
-  <div id="reviveCount" style="color:#fff;font-weight:900;font-size:64px;line-height:1">5</div>
-  <button class="bigBtn" id="reviveBtn">💵 REVIVRE</button>
-  <div class="menuNav"><button class="navBtn" id="reviveNoBtn">Non merci</button></div>
- </div>
-</div>
 <audio id="music" loop preload="metadata"></audio>
 
 <script src="assets/three.min.js"></script>
@@ -2884,7 +2876,7 @@ function applyMusicTrack(){
     stopSynthMusic();
   }
   var vl = $("versionLine");
-  if(vl) vl.textContent = "Bêta v45.0";
+  if(vl) vl.textContent = "Bêta v46.0";
 }
 function startMusic(){
   musicWanted = true; musicPaused = false;
@@ -4193,7 +4185,11 @@ function buildAnimalMesh(sp, gold, accent){
     legs.push(l1, l2);
     box(l1, c(0x6e451f), 0.34, 0.13, 0.48, 0, -0.74, -0.08, gold);   // pieds plats
     box(l2, c(0x6e451f), 0.34, 0.13, 0.48, 0, -0.74, -0.08, gold);
-    box(g, c(0xa06a35), 0.95, 1.55, 0.6, 0, 1.57, 0, gold);          // corps-bûche
+    var logBody = cyl(g, 0xa06a35, 0.56, 0.6, 1.62, 0, 1.57, 0); logBody.scale.set(1, 1, 0.82); // v46 corps-bûche CYLINDRIQUE
+    var logTop = cyl(g, 0xc79a5e, 0.5, 0.56, 0.14, 0, 2.42, 0); logTop.scale.set(1, 1, 0.82);   // tranche + anneaux
+    var logRing = cyl(g, 0x8a5a2b, 0.34, 0.34, 0.05, 0, 2.5, 0); logRing.scale.set(1, 1, 0.82);
+    [l1, l2].forEach(function(lp){ for(var ti3=-1; ti3<=1; ti3++)
+      box(lp, c(0x6e451f), 0.11, 0.11, 0.18, ti3*0.13, -0.76, -0.38, gold); }); // orteils pieds nus
     box(g, c(0x8a5a2b), 0.99, 0.2, 0.64, 0, 2.3, 0, gold);            // haut de la bûche
     box(g, c(0xc79a5e), 0.7, 0.14, 0.5, 0, 2.44, 0, gold);           // tranche du dessus
     // rainures du bois (grain) sur le devant et les côtés
@@ -4203,17 +4199,26 @@ function buildAnimalMesh(sp, gold, accent){
     box(g, c(0x7d5026), 0.03, 1.2, 0.1, -0.49, 1.55, 0.1, gold);
     box(g, c(0x7d5026), 0.03, 1.2, 0.1, 0.49, 1.55, -0.12, gold);
     // ÉNORMES yeux blancs qui ne clignent pas + pupilles
-    box(g, c(0xffffff), 0.27, 0.3, 0.07, -0.22, 1.98, -0.33, gold);
-    box(g, c(0xffffff), 0.27, 0.3, 0.07,  0.22, 1.98, -0.33, gold);
-    box(g, c(0x141414), 0.11, 0.13, 0.04, -0.22, 1.96, -0.38, gold);
-    box(g, c(0x141414), 0.11, 0.13, 0.04,  0.22, 1.96, -0.38, gold);
-    box(g, c(0x5d3a17), 0.26, 0.07, 0.04, 0, 1.62, -0.33, gold);     // petite bouche
+    // v46 : yeux ronds (disques plus bas), anciens yeux carres retires
+    // v46 : GRAND sourire + nez + joues, comme la reference
+    var smL = box(g, c(0x4a2c10), 0.3, 0.07, 0.05, -0.17, 1.58, -0.47, gold); smL.rotation.z = 0.5;
+    var smR = box(g, c(0x4a2c10), 0.3, 0.07, 0.05,  0.17, 1.58, -0.47, gold); smR.rotation.z = -0.5;
+    box(g, c(0x4a2c10), 0.24, 0.07, 0.05, 0, 1.5, -0.49, gold);
+    box(g, c(0x8a5a2b), 0.16, 0.22, 0.14, 0, 1.8, -0.5, gold);      // nez
+    box(g, c(0xd88a4e), 0.16, 0.1, 0.04, -0.36, 1.66, -0.42, gold); // joues
+    box(g, c(0xd88a4e), 0.16, 0.1, 0.04,  0.36, 1.66, -0.42, gold);
+    // yeux ronds enormes par-dessus (disques)
+    [-0.22, 0.22].forEach(function(ex){
+      var ew = cyl(g, 0xffffff, 0.19, 0.19, 0.08, ex, 2.02, -0.46); ew.rotation.x = Math.PI/2;
+      var ep = cyl(g, 0x141414, 0.09, 0.09, 0.05, ex, 2.0, -0.52); ep.rotation.x = Math.PI/2;
+      box(g, c(0xffffff), 0.05, 0.05, 0.03, ex + 0.04, 2.07, -0.55, gold);
+    });
     // bras gauche fin
     box(g, c(0x8a5a2b), 0.17, 0.75, 0.17, -0.58, 1.62, 0, gold);
     // bras droit articulé qui brandit la batte
     var armP = piv(g, 0.58, 1.95, 0);
     box(armP, c(0x8a5a2b), 0.17, 0.7, 0.17, 0.05, -0.3, 0, gold);
-    box(armP, c(0xd8b06a), 0.15, 1.05, 0.15, 0.12, 0.55, -0.05, gold); // batte
+    var bat = cone(armP, 0xd8b06a, 0.17, 1.2, 0.12, 0.62, -0.05); bat.rotation.x = Math.PI; // v46 batte effilee
     box(armP, c(0xb98d4e), 0.19, 0.16, 0.19, 0.12, 0.06, -0.05, gold); // manche
     armP.rotation.z = -0.5;
     parts.arm = armP; parts.kind = "tung";
@@ -4263,50 +4268,78 @@ function buildAnimalMesh(sp, gold, accent){
     var tailM = cone(tail, 0x4a6f9e, 0.42, 0.85, 0, 0.05, 0.35); tailM.rotation.x = Math.PI/2;
     var caudal = cone(tail, 0x3d618c, 0.55, 1.05, 0, 0.28, 0.85); caudal.scale.set(0.22, 1, 0.8); caudal.rotation.x = 0.35;
     var caudal2 = cone(tail, 0x3d618c, 0.38, 0.7, 0, -0.32, 0.8); caudal2.scale.set(0.22, 1, 0.8); caudal2.rotation.x = Math.PI - 0.3;
+    for(var tt=0; tt<5; tt++){ var tooth = cone(g, 0xffffff, 0.07, 0.2, -0.36 + tt*0.18, 1.08, -1.92 + Math.abs(tt-2)*0.05); tooth.rotation.x = Math.PI; }
+    box(g, c(0x33506e), 0.07, 0.07, 0.05, -0.16, 1.52, -2.02, gold);  // naseaux
+    box(g, c(0x33506e), 0.07, 0.07, 0.05,  0.16, 1.52, -2.02, gold);
     parts.tail = tail; parts.kind = "tralala";
   } else if(sp.id==="lirili"){
-    // --- Lirili Larila : tête d'éléphant sur corps de cactus, sandales géantes ---
-    var e1 = leg(g, c(0x4d9b4d), -0.55, 0.55, 0.36, 0.9, 0.36, gold);
-    var e2 = leg(g, c(0x4d9b4d),  0.55, 0.55, 0.36, 0.9, 0.36, gold);
-    var e3 = leg(g, c(0x4d9b4d), -0.55, -0.55, 0.36, 0.9, 0.36, gold);
-    var e4 = leg(g, c(0x4d9b4d),  0.55, -0.55, 0.36, 0.9, 0.36, gold);
+    // --- v46 Lirili Larila REFAIT d'apres reference : elephant-cactus
+    // fusionne (corps cactus vert rond, GRANDES oreilles a interieur
+    // rose/tan, trompe au centre, ENORMES yeux noirs brillants, fleur
+    // rose sur la tete, joues roses, epines, ENORMES sandales marron
+    // avec orteils). 4 pattes trapues pour galoper. ---
+    var e1 = leg(g, c(0x6fae4e), -0.52, 0.5, 0.38, 0.9, 0.38, gold);
+    var e2 = leg(g, c(0x6fae4e),  0.52, 0.5, 0.38, 0.9, 0.38, gold);
+    var e3 = leg(g, c(0x6fae4e), -0.52, -0.5, 0.38, 0.9, 0.38, gold);
+    var e4 = leg(g, c(0x6fae4e),  0.52, -0.5, 0.38, 0.9, 0.38, gold);
     legs.push(e1, e2, e3, e4);
     [e1, e2, e3, e4].forEach(function(lp){
-      box(lp, c(0xd8b06a), 0.62, 0.14, 0.85, 0, -0.84, -0.14, gold);  // sandale géante
-      box(lp, c(0xb98d4e), 0.4, 0.1, 0.14, 0, -0.74, -0.3, gold);     // bride
+      box(lp, c(0xa9743f), 0.66, 0.16, 0.92, 0, -0.85, -0.16, gold);  // ENORME sandale marron
+      box(lp, c(0x8a5a2b), 0.5, 0.14, 0.2, 0, -0.72, -0.34, gold);    // bride
+      box(lp, c(0x8a5a2b), 0.16, 0.16, 0.5, 0, -0.7, -0.05, gold);    // bride centrale
+      for(var et=-1; et<=1; et++) box(lp, c(0x9fd47a), 0.15, 0.13, 0.2, et*0.19, -0.78, -0.58, gold); // orteils verts
     });
-    box(g, c(0x55aa55), 1.7, 1.65, 2.2, 0, 1.78, 0, gold);            // corps cactus
-    box(g, c(0x4d9b4d), 1.74, 0.18, 2.24, 0, 1.1, 0, gold);           // côtes du cactus
-    box(g, c(0x4d9b4d), 1.74, 0.18, 2.24, 0, 2.3, 0, gold);
-    // épines
-    var spineSpots = [[-0.6,2.5,0.5],[0.5,2.6,-0.5],[0.1,2.45,0.9],[-0.45,1.9,-0.9],[0.65,1.8,0.75],[-0.2,2.7,-0.2],[0.88,2.2,0.2],[-0.88,2.1,-0.3]];
-    for(var sI=0; sI<spineSpots.length; sI++)
-      box(g, c(0xf2ecd8), 0.09, 0.16, 0.09, spineSpots[sI][0], spineSpots[sI][1], spineSpots[sI][2], gold);
-    // bras de cactus articulés
-    var armL = piv(g, -0.9, 2.1, 0.2);
-    box(armL, c(0x4d9b4d), 0.34, 0.8, 0.34, -0.15, 0.25, 0, gold);
-    box(armL, c(0x55aa55), 0.34, 0.3, 0.34, -0.15, -0.12, 0, gold);
-    var armR = piv(g, 0.9, 2.1, -0.3);
-    box(armR, c(0x4d9b4d), 0.34, 0.7, 0.34, 0.15, 0.2, 0, gold);
-    box(armR, c(0x55aa55), 0.34, 0.3, 0.34, 0.15, -0.12, 0, gold);
+    // corps cactus rond facette + cotes verticales + epines
+    var cactus = cyl(g, 0x74b84e, 0.95, 1.05, 1.85, 0, 1.82, 0.1);
+    cactus.scale.set(1, 1, 1.12);
+    for(var rib=0; rib<6; rib++){
+      var ra = rib/6*Math.PI*2 + 0.3;
+      var ribM = box(g, c(0x5d9b3e), 0.16, 1.7, 0.16, Math.cos(ra)*1.0, 1.82, 0.1 + Math.sin(ra)*1.12, gold);
+      ribM.rotation.y = -ra;
+    }
+    var spineSpots = [[-0.7,2.55,0.6],[0.65,2.6,-0.4],[0.15,2.7,0.85],[-0.95,2.0,-0.3],[0.98,1.9,0.5],[-0.4,1.35,-0.95],[0.55,1.3,0.95]];
+    for(var sI=0; sI<spineSpots.length; sI++){
+      var spn = cone(g, 0xf7e8a0, 0.07, 0.22, spineSpots[sI][0], spineSpots[sI][1], spineSpots[sI][2]);
+      spn.rotation.z = spineSpots[sI][0] > 0 ? -0.7 : 0.7;
+    }
+    // petits bras de cactus articules
+    var armL = piv(g, -1.0, 2.05, -0.25);
+    var armLm = cyl(armL, 0x6fae4e, 0.2, 0.24, 0.75, -0.18, 0.18, 0); armLm.rotation.z = 0.5;
+    var armR = piv(g, 1.0, 2.05, -0.25);
+    var armRm = cyl(armR, 0x6fae4e, 0.2, 0.24, 0.75, 0.18, 0.18, 0); armRm.rotation.z = -0.5;
     parts.armL = armL; parts.armR = armR;
-    // tête d'éléphant articulée
-    var head = piv(g, 0, 2.05, -1.35);
-    box(head, c(0x9aa0a8), 1.25, 1.1, 1.0, 0, 0, -0.2, gold);
-    var earL = piv(head, -0.62, 0.15, -0.15);
-    box(earL, c(0x878d96), 0.16, 0.85, 0.75, -0.1, -0.1, 0, gold);    // grande oreille
-    var earR = piv(head, 0.62, 0.15, -0.15);
-    box(earR, c(0x878d96), 0.16, 0.85, 0.75, 0.1, -0.1, 0, gold);
+    // tete fusionnee devant : oreilles enormes, yeux, trompe, fleur
+    var head = piv(g, 0, 2.12, -0.95);
+    var skull = cyl(head, 0x84c45e, 0.78, 0.85, 1.05, 0, 0.05, -0.1); skull.rotation.x = Math.PI/2;
+    var earL = piv(head, -0.72, 0.28, 0.05);
+    var earLm = cyl(earL, 0x9fd47a, 0.62, 0.62, 0.16, -0.3, -0.05, 0); earLm.rotation.z = Math.PI/2; earLm.scale.set(1, 1, 1.15);
+    var earLi = cyl(earL, 0xf2c9a8, 0.46, 0.46, 0.08, -0.4, -0.05, -0.02); earLi.rotation.z = Math.PI/2; earLi.scale.set(1, 1, 1.15);
+    var earR = piv(head, 0.72, 0.28, 0.05);
+    var earRm = cyl(earR, 0x9fd47a, 0.62, 0.62, 0.16, 0.3, -0.05, 0); earRm.rotation.z = Math.PI/2; earRm.scale.set(1, 1, 1.15);
+    var earRi = cyl(earR, 0xf2c9a8, 0.46, 0.46, 0.08, 0.4, -0.05, -0.02); earRi.rotation.z = Math.PI/2; earRi.scale.set(1, 1, 1.15);
     parts.earL = earL; parts.earR = earR;
-    var trunk = piv(head, 0, -0.15, -0.72);
-    box(trunk, c(0x9aa0a8), 0.34, 0.85, 0.34, 0, -0.4, -0.05, gold);  // trompe segment 1
-    var trunk2 = piv(trunk, 0, -0.8, -0.08);
-    box(trunk2, c(0x878d96), 0.27, 0.6, 0.27, 0, -0.26, 0.06, gold); // trompe segment 2
+    // ENORMES yeux noirs brillants + joues roses
+    [-0.38, 0.38].forEach(function(ex){
+      var ew = cyl(head, 0x1a1a22, 0.21, 0.21, 0.1, ex, 0.28, -0.62); ew.rotation.x = Math.PI/2;
+      box(head, c(0xffffff), 0.09, 0.09, 0.05, ex - 0.06, 0.37, -0.69, gold);
+      box(head, c(0xffffff), 0.05, 0.05, 0.05, ex + 0.07, 0.2, -0.69, gold);
+      box(head, c(0xffa8c0), 0.22, 0.13, 0.06, ex*1.55, -0.08, -0.58, gold); // joue rose
+    });
+    // trompe au centre, articulee, bout recourbe
+    var trunk = piv(head, 0, -0.05, -0.62);
+    var tr1 = cyl(trunk, 0x84c45e, 0.2, 0.26, 0.8, 0, -0.38, -0.08); tr1.rotation.x = 0.18;
+    var trunk2 = piv(trunk, 0, -0.76, -0.2);
+    var tr2 = cyl(trunk2, 0x74b84e, 0.14, 0.19, 0.55, 0, -0.22, 0.06); tr2.rotation.x = -0.55;
+    box(trunk2, c(0xffc9d8), 0.2, 0.12, 0.2, 0, -0.42, 0.2, gold);   // bout rose
     parts.trunk = trunk; parts.trunk2 = trunk2;
-    box(head, c(0xffffff), 0.11, 0.5, 0.11, -0.38, -0.45, -0.62, gold); // défenses
-    box(head, c(0xffffff), 0.11, 0.5, 0.11,  0.38, -0.45, -0.62, gold);
-    box(head, c(0x141414), 0.11, 0.11, 0.05, -0.3, 0.22, -0.72, gold);  // yeux
-    box(head, c(0x141414), 0.11, 0.11, 0.05,  0.3, 0.22, -0.72, gold);
+    // fleur rose sur la tete (signature)
+    var flower = piv(head, 0.28, 0.82, -0.25);
+    for(var fp=0; fp<5; fp++){
+      var fa = fp/5*Math.PI*2;
+      var petal = cone(flower, 0xff9fc0, 0.15, 0.34, Math.cos(fa)*0.2, 0.02, Math.sin(fa)*0.2);
+      petal.rotation.z = Math.cos(fa)*1.15; petal.rotation.x = -Math.sin(fa)*1.15;
+    }
+    box(flower, c(0xffd23e), 0.18, 0.14, 0.18, 0, 0.08, 0, gold);    // coeur de la fleur
     parts.head = head; parts.kind = "lirili";
   } else if(sp.id==="bomba"){
     // --- Bombardiro Crocodilo : tête de croco + bombardier, hélices jumelles ---
@@ -4321,12 +4354,12 @@ function buildAnimalMesh(sp, gold, accent){
     var wings = piv(g, 0, 1.5, -0.15);
     box(wings, c(0x5d6b3e), 3.3, 0.14, 0.85, 0, 0, 0, gold);
     var propL = piv(wings, -1.25, 0, -0.55);
-    box(propL, c(0x3a3f45), 0.14, 1.2, 0.12, 0, 0, 0, gold);
-    box(propL, c(0x3a3f45), 1.2, 0.14, 0.12, 0, 0, 0, gold);
+    box(propL, c(0x3a3f45), 0.14, 0.98, 0.12, 0, 0, 0, gold);
+    box(propL, c(0x3a3f45), 0.98, 0.14, 0.12, 0, 0, 0, gold);
     box(propL, c(0x222222), 0.24, 0.24, 0.2, 0, 0, 0, gold);
     var propR = piv(wings, 1.25, 0, -0.55);
-    box(propR, c(0x3a3f45), 0.14, 1.2, 0.12, 0, 0, 0, gold);
-    box(propR, c(0x3a3f45), 1.2, 0.14, 0.12, 0, 0, 0, gold);
+    box(propR, c(0x3a3f45), 0.14, 0.98, 0.12, 0, 0, 0, gold);
+    box(propR, c(0x3a3f45), 0.98, 0.14, 0.12, 0, 0, 0, gold);
     box(propR, c(0x222222), 0.24, 0.24, 0.2, 0, 0, 0, gold);
     // disques translucides : le flou des hélices en rotation
     var discMat = new THREE.MeshBasicMaterial({ color:0x222831, transparent:true, opacity:0.20, side:THREE.DoubleSide, depthWrite:false });
@@ -4359,83 +4392,135 @@ function buildAnimalMesh(sp, gold, accent){
       box(g, c(0xffffff), 0.09, 0.13, 0.09,  0.3, 0.86, -2.5 + dI2*0.32, gold);
     }
     box(g, c(0xc23b2a), 0.5, 0.4, 0.5, 0, 1.65, 1.1, gold);           // bombe sur le dos
+    // v46 : etoiles rouges + cocardes sur les ailes, ventre clair, naseaux
+    [-1.05, 1.05].forEach(function(wx){
+      box(wings, c(0xc23b2a), 0.42, 0.06, 0.14, wx, 0.1, 0, gold);
+      box(wings, c(0xc23b2a), 0.14, 0.06, 0.42, wx, 0.1, 0, gold);
+      var rd = cyl(wings, 0xffffff, 0.2, 0.2, 0.05, wx*0.62, 0.1, 0.22); rd.rotation.x = 0;
+    });
+    box(g, c(0xd8e0c8), 0.62, 0.26, 2.0, 0, 0.7, 0.1, gold);           // ventre clair
+    box(g, c(0x2f4a1e), 0.09, 0.09, 0.06, -0.2, 1.28, -2.68, gold);   // naseaux
+    box(g, c(0x2f4a1e), 0.09, 0.09, 0.06,  0.2, 1.28, -2.68, gold);
     parts.kind = "bomba";
   } else if(sp.id==="giraffa"){
-    // --- Giraffa Pastèque : girafe + coque de pastèque ---
-    var g1 = leg(g, c(0xf2c14e), -0.4, 0.45, 0.24, 1.5, 0.24, gold);
-    var g2 = leg(g, c(0xf2c14e),  0.4, 0.45, 0.24, 1.5, 0.24, gold);
-    var g3 = leg(g, c(0xf2c14e), -0.4, -0.45, 0.24, 1.5, 0.24, gold);
-    var g4 = leg(g, c(0xf2c14e),  0.4, -0.45, 0.24, 1.5, 0.24, gold);
+    // --- v46 Giraffa Celeste REFAIT d'apres reference : corps-pasteque
+    // SPHERIQUE a rayures vert fonce, face coupee rouge a pepins devant,
+    // cou+tete de girafe a taches sortant du dessus, CASQUE BULLE
+    // d'astronaute transparent, 4 pattes a taches en ENORMES bottes
+    // marron. ---
+    var g1 = leg(g, c(0xf2c14e), -0.42, 0.48, 0.26, 1.5, 0.26, gold);
+    var g2 = leg(g, c(0xf2c14e),  0.42, 0.48, 0.26, 1.5, 0.26, gold);
+    var g3 = leg(g, c(0xf2c14e), -0.42, -0.48, 0.26, 1.5, 0.26, gold);
+    var g4 = leg(g, c(0xf2c14e),  0.42, -0.48, 0.26, 1.5, 0.26, gold);
     legs.push(g1, g2, g3, g4);
-    [g1, g2, g3, g4].forEach(function(lp){ box(lp, c(0x8a5a2b), 0.28, 0.14, 0.28, 0, -1.42, 0, gold); });
-    box(g, c(0x3f9e4d), 1.3, 1.2, 1.95, 0, 2.15, 0, gold);            // coque verte (écorce)
-    box(g, c(0x2e7d3a), 1.34, 0.3, 1.99, 0, 1.75, 0, gold);           // bande d'écorce foncée
-    box(g, c(0xe8452c), 1.16, 0.8, 1.75, -0.09, 2.2, 0, gold);        // chair rouge visible
-    box(g, c(0xe8452c), 1.16, 0.8, 1.75, 0.09, 2.2, 0, gold);
-    box(g, c(0xff7a68), 0.5, 0.5, 1.2, 0, 2.75, 0, gold);             // cœur rose sur le dessus
-    var seedSpots = [[-0.6,2.3,-0.6],[0.6,2.05,-0.4],[-0.6,1.95,0.5],[0.6,2.4,0.65],[0,2.5,-0.9],[0,2.0,0.92]];
-    for(var sdI=0; sdI<seedSpots.length; sdI++)
-      box(g, c(0x222222), 0.05, 0.1, 0.1, seedSpots[sdI][0], seedSpots[sdI][1], seedSpots[sdI][2], gold); // pépins
-    // long cou articulé + tête
-    var neck = piv(g, 0, 2.55, -0.8);
-    box(neck, c(0xf2c14e), 0.36, 1.75, 0.36, 0, 0.85, -0.1, gold);
-    box(neck, c(0xd8a03c), 0.2, 0.3, 0.2, -0.2, 0.6, -0.15, gold);    // taches du cou
-    box(neck, c(0xd8a03c), 0.2, 0.26, 0.2, 0.2, 1.25, -0.05, gold);
-    var gHead = piv(neck, 0, 1.75, -0.2);
-    box(gHead, c(0xf2c14e), 0.6, 0.55, 0.95, 0, 0.1, -0.15, gold);
-    box(gHead, c(0xf7d774), 0.5, 0.4, 0.4, 0, 0.0, -0.65, gold);      // museau
-    box(gHead, c(0xd8a03c), 0.13, 0.32, 0.13, -0.17, 0.55, -0.1, gold); // ossicones
-    box(gHead, c(0xd8a03c), 0.13, 0.32, 0.13,  0.17, 0.55, -0.1, gold);
-    box(gHead, c(0x8a5a2b), 0.17, 0.12, 0.17, -0.17, 0.74, -0.1, gold);
-    box(gHead, c(0x8a5a2b), 0.17, 0.12, 0.17,  0.17, 0.74, -0.1, gold);
-    box(gHead, c(0xf2c14e), 0.3, 0.14, 0.14, -0.38, 0.3, 0.05, gold); // oreilles
-    box(gHead, c(0xf2c14e), 0.3, 0.14, 0.14,  0.38, 0.3, 0.05, gold);
-    box(gHead, c(0x141414), 0.09, 0.12, 0.05, -0.22, 0.22, -0.6, gold);
-    box(gHead, c(0x141414), 0.09, 0.12, 0.05,  0.22, 0.22, -0.6, gold);
-    box(gHead, c(0x141414), 0.07, 0.07, 0.04, -0.12, -0.02, -0.86, gold); // naseaux
-    box(gHead, c(0x141414), 0.07, 0.07, 0.04,  0.12, -0.02, -0.86, gold);
+    [g1, g2, g3, g4].forEach(function(lp){
+      box(lp, c(0xd8a03c), 0.28, 0.3, 0.28, 0, -0.55, 0, gold);       // taches des pattes
+      box(lp, c(0xa85a24), 0.46, 0.5, 0.62, 0, -1.28, -0.1, gold);    // ENORME botte marron
+      box(lp, c(0x8a451a), 0.5, 0.18, 0.66, 0, -1.02, -0.1, gold);    // revers de botte
+      box(lp, c(0x4a2c10), 0.5, 0.12, 0.7, 0, -1.52, -0.12, gold);    // semelle
+      box(lp, c(0x5d3d20), 0.48, 0.1, 0.2, 0, -1.18, -0.34, gold);    // lacets
+    });
+    // pasteque spherique facettee + rayures
+    var melon = new THREE.Mesh(new THREE.SphereGeometry(1.08, 10, 8), gold ? GOLD_MAT : mat(0x3f9e4d));
+    melon.position.set(0, 2.2, 0.05); melon.scale.set(1, 0.98, 1.05); melon.castShadow = true; g.add(melon);
+    for(var ms=0; ms<5; ms++){
+      var ma = (ms-2)*0.55;
+      var stripe = box(g, c(0x1f6b2e), 0.2, 1.9, 0.14, Math.sin(ma)*1.02, 2.2, 0.05 + Math.cos(ma)*0.35 - 0.62, gold);
+      stripe.rotation.y = ma; stripe.rotation.z = Math.sin(ma)*0.35;
+      var stripeB = box(g, c(0x1f6b2e), 0.2, 1.9, 0.14, Math.sin(ma)*1.02, 2.2, 0.05 - Math.cos(ma)*0.35 + 0.62, gold);
+      stripeB.rotation.y = ma; stripeB.rotation.z = Math.sin(ma)*0.35;
+    }
+    // face coupee rouge devant + pepins noirs
+    var cutFace = cyl(g, 0xe83a4e, 0.82, 0.82, 0.22, 0, 2.25, -1.0); cutFace.rotation.x = Math.PI/2;
+    var cutRim = cyl(g, 0xf7f2d8, 0.92, 0.92, 0.14, 0, 2.25, -0.92); cutRim.rotation.x = Math.PI/2;
+    var seedSpots = [[-0.45,2.6],[0.1,2.72],[0.5,2.5],[-0.55,2.15],[0.55,2.05],[-0.25,1.85],[0.3,1.8],[0,2.3]];
+    for(var sdI=0; sdI<seedSpots.length; sdI++){
+      var seed = cone(g, 0x222222, 0.06, 0.14, seedSpots[sdI][0], seedSpots[sdI][1], -1.05);
+      seed.rotation.x = Math.PI;
+    }
+    // cou a taches + tete de girafe + casque bulle
+    var neck = piv(g, 0, 2.95, -0.35);
+    var neckM = cyl(neck, 0xf2c14e, 0.24, 0.32, 1.25, 0, 0.55, -0.08); neckM.rotation.x = 0.16;
+    box(neck, c(0xb96a1e), 0.2, 0.26, 0.2, -0.2, 0.35, -0.22, gold);  // taches
+    box(neck, c(0xb96a1e), 0.18, 0.22, 0.18, 0.22, 0.78, -0.18, gold);
+    var gHead = piv(neck, 0, 1.28, -0.28);
+    box(gHead, c(0xf2c14e), 0.58, 0.56, 0.85, 0, 0.08, -0.12, gold);
+    box(gHead, c(0xf7d774), 0.46, 0.38, 0.42, 0, -0.05, -0.62, gold); // museau clair
+    box(gHead, c(0xb96a1e), 0.18, 0.2, 0.1, -0.24, 0.28, -0.42, gold);// tache du front
+    [-0.17, 0.17].forEach(function(ox){
+      var oss = cyl(gHead, 0xd8a03c, 0.07, 0.09, 0.34, ox, 0.55, -0.08);
+      box(gHead, c(0x8a451a), 0.16, 0.14, 0.16, ox, 0.76, -0.08, gold); // bout des ossicones
+      var earG = cone(gHead, 0xf2c14e, 0.16, 0.42, ox*2.4, 0.34, 0.08); earG.rotation.z = ox > 0 ? -1.25 : 1.25;
+    });
+    box(gHead, c(0x141414), 0.12, 0.15, 0.06, -0.24, 0.2, -0.55, gold); // yeux
+    box(gHead, c(0x141414), 0.12, 0.15, 0.06,  0.24, 0.2, -0.55, gold);
+    box(gHead, c(0xffffff), 0.05, 0.05, 0.03, -0.27, 0.26, -0.59, gold);
+    box(gHead, c(0xffffff), 0.05, 0.05, 0.03,  0.21, 0.26, -0.59, gold);
+    box(gHead, c(0x8a451a), 0.08, 0.08, 0.05, -0.12, -0.08, -0.85, gold); // naseaux
+    box(gHead, c(0x8a451a), 0.08, 0.08, 0.05,  0.12, -0.08, -0.85, gold);
+    // CASQUE BULLE transparent + anneau du col
+    var bubble = new THREE.Mesh(new THREE.SphereGeometry(0.72, 12, 9),
+      gold ? GOLD_MAT : new THREE.MeshLambertMaterial({ color:0xbfeaff, transparent:true, opacity:0.28, depthWrite:false }));
+    bubble.position.set(0, 0.22, -0.18); gHead.add(bubble);
+    var collar = cyl(gHead, 0xc0c6cc, 0.52, 0.58, 0.22, 0, -0.42, -0.05);
+    box(gHead, c(0xff5e3c), 0.16, 0.12, 0.1, 0.42, -0.42, -0.35, gold); // bouton du casque
     parts.neck = neck; parts.head = gHead;
-    var tailG = piv(g, 0, 2.5, 0.95);
+    var tailG = piv(g, 0, 2.7, 1.05);
     box(tailG, c(0xf2c14e), 0.13, 0.75, 0.13, 0, -0.35, 0.05, gold);
-    box(tailG, c(0x8a5a2b), 0.2, 0.25, 0.2, 0, -0.78, 0.08, gold);
+    box(tailG, c(0x8a451a), 0.22, 0.28, 0.22, 0, -0.8, 0.08, gold);
     parts.tail = tailG; parts.gallop = true; parts.kind = "giraffa";
   } else if(sp.id==="cappu"){
-    // --- Cappuccino Assassino : tasse ninja, deux katanas ---
-    var c1 = leg(g, c(0x333333), -0.3, 0.15, 0.2, 0.7, 0.2, gold);
-    var c2 = leg(g, c(0x333333),  0.3, 0.15, 0.2, 0.7, 0.2, gold);
+    // --- v46 Cappuccino Assassino REFAIT d'apres reference : gobelet
+    // a emporter BLANC effile, couvercle NOIR, bandeau ninja a plaque
+    // metal, MASQUE noir sur le bas du visage, ENORMES yeux furieux
+    // sous sourcils fronces, deux katanas, sandales. ---
+    var c1 = leg(g, c(0x22222c), -0.3, 0.12, 0.2, 0.7, 0.2, gold);
+    var c2 = leg(g, c(0x22222c),  0.3, 0.12, 0.2, 0.7, 0.2, gold);
     legs.push(c1, c2);
-    box(c1, c(0x222222), 0.26, 0.12, 0.4, 0, -0.64, -0.06, gold);
-    box(c2, c(0x222222), 0.26, 0.12, 0.4, 0, -0.64, -0.06, gold);
-    box(g, c(0xf5f0e6), 1.15, 1.15, 1.15, 0, 1.3, 0, gold);           // tasse blanche
-    box(g, c(0xe8e0d0), 1.19, 0.2, 1.19, 0, 0.85, 0, gold);           // bord de la tasse
-    box(g, c(0xf5f0e6), 0.18, 0.5, 0.5, 0.68, 1.35, 0, gold);         // anse
-    box(g, c(0x8a5a2b), 1.2, 0.3, 1.2, 0, 1.98, 0, gold);             // café
-    box(g, c(0xfff6dd), 0.55, 0.14, 0.55, 0.1, 2.16, 0.05, gold);     // mousse
-    box(g, c(0xfff6dd), 0.3, 0.12, 0.3, -0.25, 2.14, -0.2, gold);
-    box(g, c(0x222222), 1.18, 0.24, 1.18, 0, 1.66, 0, gold);          // bandeau ninja
-    box(g, c(0xc0c6cc), 0.34, 0.16, 0.05, 0, 1.66, -0.6, gold);       // plaque du bandeau
-    var knot = piv(g, 0.45, 1.66, 0.55);
-    box(knot, c(0x222222), 0.14, 0.5, 0.1, 0.08, -0.25, 0.08, gold);  // pans du bandeau
-    box(knot, c(0x222222), 0.14, 0.4, 0.1, -0.1, -0.2, 0.1, gold);
+    [c1, c2].forEach(function(lp){
+      box(lp, c(0xd8b06a), 0.34, 0.12, 0.52, 0, -0.66, -0.08, gold);  // sandale
+      box(lp, c(0x8a5a2b), 0.26, 0.1, 0.14, 0, -0.56, -0.22, gold);   // bride
+    });
+    var cup = cyl(g, 0xf7f2e8, 0.68, 0.5, 1.35, 0, 1.32, 0);          // gobelet effile
+    cup.scale.set(1, 1, 0.94);
+    var cupBase = cyl(g, 0xe8e0d0, 0.52, 0.46, 0.18, 0, 0.68, 0);
+    var sleeve = cyl(g, 0xc98d5f, 0.62, 0.57, 0.42, 0, 1.02, 0);      // manchon carton
+    sleeve.scale.set(1.02, 1, 0.96);
+    var lid = cyl(g, 0x1c1c22, 0.72, 0.68, 0.3, 0, 2.12, 0);          // couvercle noir
+    var lidTop = cyl(g, 0x2a2a33, 0.5, 0.62, 0.18, 0, 2.34, 0);
+    box(g, c(0x1c1c22), 0.3, 0.14, 0.24, 0, 2.48, -0.12, gold);       // embout du couvercle
+    // bandeau ninja + plaque metal + pans au vent
+    var band = cyl(g, 0x22222c, 0.7, 0.68, 0.3, 0, 1.86, 0); band.scale.set(1.02, 1, 0.96);
+    box(g, c(0xc0c6cc), 0.52, 0.24, 0.08, 0, 1.86, -0.66, gold);      // plaque metal
+    var spiral = cyl(g, 0x5d748e, 0.09, 0.09, 0.05, 0, 1.86, -0.72); spiral.rotation.x = Math.PI/2;
+    var knot = piv(g, 0.55, 1.86, 0.45);
+    var knotL = box(knot, c(0x22222c), 0.18, 0.62, 0.08, 0.18, -0.22, 0.12, gold); knotL.rotation.z = -0.5;
+    var knotR = box(knot, c(0x22222c), 0.18, 0.5, 0.08, 0.3, -0.4, 0.05, gold); knotR.rotation.z = -0.95;
     parts.knot = knot;
-    // visage déterminé : yeux + sourcils froncés
-    box(g, c(0xffffff), 0.15, 0.15, 0.05, -0.22, 1.42, -0.6, gold);
-    box(g, c(0xffffff), 0.15, 0.15, 0.05,  0.22, 1.42, -0.6, gold);
-    box(g, c(0x141414), 0.08, 0.08, 0.03, -0.22, 1.42, -0.63, gold);
-    box(g, c(0x141414), 0.08, 0.08, 0.03,  0.22, 1.42, -0.63, gold);
-    var browL = box(g, c(0x141414), 0.24, 0.06, 0.04, -0.22, 1.56, -0.6, gold); browL.rotation.z = -0.35;
-    var browR = box(g, c(0x141414), 0.24, 0.06, 0.04,  0.22, 1.56, -0.6, gold); browR.rotation.z = 0.35;
-    // deux bras articulés, chacun avec un katana
-    var armL2 = piv(g, -0.62, 1.5, 0);
-    box(armL2, c(0x333333), 0.18, 0.55, 0.18, -0.05, -0.25, 0, gold);
-    box(armL2, c(0xc0c6cc), 0.07, 0.95, 0.16, -0.12, -0.85, -0.1, gold); // lame
-    box(armL2, c(0x141414), 0.12, 0.26, 0.2, -0.1, -0.42, -0.05, gold); // garde
-    var armR2 = piv(g, 0.62, 1.5, 0);
-    box(armR2, c(0x333333), 0.18, 0.55, 0.18, 0.05, -0.25, 0, gold);
-    box(armR2, c(0xc0c6cc), 0.07, 0.95, 0.16, 0.12, -0.85, -0.1, gold);
-    box(armR2, c(0x141414), 0.12, 0.26, 0.2, 0.1, -0.42, -0.05, gold);
-    armL2.rotation.z = 0.55; armR2.rotation.z = -0.55;
-    parts.armL = armL2; parts.armR = armR2; parts.kind = "cappu";
+    // MASQUE noir sur le bas du visage
+    var mask = cyl(g, 0x1c1c22, 0.6, 0.55, 0.44, 0, 1.28, 0); mask.scale.set(1.02, 1, 0.96);
+    // ENORMES yeux furieux + sourcils tres fronces
+    [-0.26, 0.26].forEach(function(ex){
+      var ew = cyl(g, 0xffffff, 0.2, 0.2, 0.09, ex, 1.62, -0.6); ew.rotation.x = Math.PI/2;
+      var ep = cyl(g, 0x141414, 0.1, 0.1, 0.06, ex, 1.6, -0.66); ep.rotation.x = Math.PI/2;
+      box(g, c(0xffffff), 0.05, 0.05, 0.03, ex - 0.04, 1.68, -0.7, gold);
+    });
+    var browL = box(g, c(0x141414), 0.42, 0.1, 0.06, -0.27, 1.82, -0.63, gold); browL.rotation.z = -0.55;
+    var browR = box(g, c(0x141414), 0.42, 0.1, 0.06,  0.27, 1.82, -0.63, gold); browR.rotation.z = 0.55;
+    // bras noirs articules + katanas a garde doree
+    function katanaArm(side){
+      var arm = piv(g, side*0.66, 1.5, 0);
+      box(arm, c(0x22222c), 0.19, 0.6, 0.19, side*0.06, -0.28, 0, gold);
+      box(arm, c(0x33333f), 0.24, 0.24, 0.24, side*0.1, -0.62, -0.04, gold); // main gantee
+      var blade = box(arm, c(0xdfe9f2), 0.06, 1.15, 0.17, side*0.16, -1.25, -0.14, gold);
+      blade.rotation.x = 0.22;
+      var tip = cone(arm, 0xdfe9f2, 0.09, 0.3, side*0.16, -1.92, -0.27); tip.rotation.x = Math.PI + 0.22; tip.scale.set(0.5, 1, 1.6);
+      box(arm, c(0xffd21f), 0.2, 0.09, 0.3, side*0.13, -0.72, -0.08, gold);  // garde doree
+      box(arm, c(0x141414), 0.13, 0.34, 0.16, side*0.11, -0.52, -0.05, gold); // manche
+      arm.rotation.z = side * 0.55;
+      return arm;
+    }
+    parts.armL = katanaArm(-1); parts.armR = katanaArm(1); parts.kind = "cappu";
   } else if(sp.id==="ballerina"){
     // --- Ballerina Cappuccina : tutu rose, tête-tasse, pointes ---
     var b1 = leg(g, c(0xf2b8c6), -0.28, 0.12, 0.19, 0.8, 0.19, gold);
@@ -4444,10 +4529,10 @@ function buildAnimalMesh(sp, gold, accent){
     box(b1, c(0xff6fa5), 0.24, 0.14, 0.44, 0, -0.74, -0.1, gold);     // pointe
     box(b2, c(0xff6fa5), 0.24, 0.14, 0.44, 0, -0.74, -0.1, gold);
     box(g, c(0xff8fb8), 0.72, 0.62, 0.6, 0, 1.15, 0, gold);           // justaucorps
-    var tutu = piv(g, 0, 1.02, 0);
-    box(tutu, c(0xff9fc0), 1.55, 0.3, 1.55, 0, 0, 0, gold);           // tutu (tourne)
-    box(tutu, c(0xffb8d2), 1.3, 0.22, 1.3, 0, 0.2, 0, gold);
-    box(tutu, c(0xff6fa5), 1.7, 0.14, 1.7, 0, -0.16, 0, gold);
+    var tutu = piv(g, 0, 1.02, 0);                                     // v46 tutu EVASE en cones
+    var tutu1 = cyl(tutu, 0xff6fa5, 0.42, 1.05, 0.34, 0, -0.08, 0);
+    var tutu2 = cyl(tutu, 0xff9fc0, 0.4, 0.88, 0.3, 0, 0.12, 0);
+    var tutu3 = cyl(tutu, 0xffc2da, 0.38, 0.68, 0.26, 0, 0.3, 0);
     parts.tutu = tutu;
     // bras de ballet articulés (port de bras gracieux)
     var armL3 = piv(g, -0.42, 1.42, 0);
@@ -4462,7 +4547,14 @@ function buildAnimalMesh(sp, gold, accent){
     box(g, c(0xf5f0e6), 0.16, 0.42, 0.42, 0.6, 2.0, 0, gold);         // anse
     box(g, c(0xc98d5f), 1.09, 0.28, 1.09, 0, 2.6, 0, gold);           // café
     box(g, c(0xffffff), 0.5, 0.16, 0.5, 0, 2.8, 0, gold);             // mousse
-    box(g, c(0xff6fa5), 0.3, 0.14, 0.3, 0, 2.95, 0, gold);             // chignon / fleur
+    var bun = cyl(g, 0x6e451f, 0.24, 0.28, 0.3, 0, 2.98, 0.18);       // v46 chignon brun
+    box(g, c(0xff6fa5), 0.34, 0.12, 0.34, 0, 2.84, 0.18, gold);       // ruban du chignon
+    var latte = cyl(g, 0xfff6dd, 0.34, 0.34, 0.07, 0, 2.76, -0.05);   // latte art
+    var heart = cone(g, 0xc98d5f, 0.16, 0.3, 0, 2.82, -0.08); heart.rotation.x = Math.PI/2 + 0.5; heart.scale.set(1, 1, 0.4);
+    box(g, c(0x141414), 0.2, 0.05, 0.04, -0.2, 2.24, -0.55, gold);    // cils
+    box(g, c(0x141414), 0.2, 0.05, 0.04,  0.2, 2.24, -0.55, gold);
+    var handleB = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.07, 6, 14), gold ? GOLD_MAT : mat(0xf5f0e6));
+    handleB.position.set(-0.62, 2.05, 0); handleB.rotation.y = Math.PI/2; handleB.castShadow = true; g.add(handleB); // anse de la tasse
     box(g, c(0x141414), 0.12, 0.15, 0.05, -0.2, 2.1, -0.54, gold);    // yeux fermés gracieux
     box(g, c(0x141414), 0.12, 0.15, 0.05,  0.2, 2.1, -0.54, gold);
     box(g, c(0xff9fc0), 0.14, 0.08, 0.04, -0.32, 1.92, -0.54, gold);  // joues roses
@@ -4471,8 +4563,8 @@ function buildAnimalMesh(sp, gold, accent){
     parts.kind = "ballerina";
   } else if(sp.id==="chimpa"){
     // --- Chimpanzini Bananini : chimpanzé dans une peau de banane ---
-    var m1 = leg(g, c(0x7a5230), -0.32, 0.22, 0.22, 0.72, 0.22, gold);
-    var m2 = leg(g, c(0x7a5230),  0.32, 0.22, 0.22, 0.72, 0.22, gold);
+    var m1 = leg(g, c(0x4d8a35), -0.32, 0.22, 0.22, 0.72, 0.22, gold);
+    var m2 = leg(g, c(0x4d8a35),  0.32, 0.22, 0.22, 0.72, 0.22, gold);
     legs.push(m1, m2);
     box(m1, c(0x5d3d20), 0.3, 0.12, 0.44, 0, -0.66, -0.08, gold);
     box(m2, c(0x5d3d20), 0.3, 0.12, 0.44, 0, -0.66, -0.08, gold);
@@ -4489,18 +4581,27 @@ function buildAnimalMesh(sp, gold, accent){
       peels.push(pp);
     }
     parts.peels = peels;
+    // v46 : GRANDS pans de peau de banane recourbes + torse vert qui sort de la banane
+    var torsoG = cyl(g, 0x5d9b3e, 0.42, 0.55, 0.85, 0, 2.05, -0.05);
+    [[-0.82,2.3],[0.82,-2.3],[-0.42,2.75],[0.42,-2.75]].forEach(function(pd){
+      var petalB = cone(g, 0xffd93e, 0.34, 1.35, pd[0], 1.75, 0.28);
+      petalB.rotation.z = pd[1]; petalB.scale.set(1, 1, 0.42);
+      var petalIn = cone(g, 0xfff3b0, 0.24, 1.1, pd[0]*0.92, 1.8, 0.16);
+      petalIn.rotation.z = pd[1]; petalIn.scale.set(1, 1, 0.3);
+    });
+    var bananaTip = cone(g, 0xf2c41c, 0.2, 0.85, 0.55, 0.95, 0.62); bananaTip.rotation.z = -1.9; // bout de banane recourbe
     // tête de chimpanzé : museau beige, grandes oreilles, air inquiet
     var cHead = piv(g, 0, 1.95, -0.42);
-    box(cHead, c(0x8a5f36), 0.82, 0.78, 0.62, 0, 0, -0.1, gold);
-    box(cHead, c(0xe8c39a), 0.58, 0.44, 0.24, 0, -0.14, -0.48, gold); // museau
-    box(cHead, c(0xe8c39a), 0.5, 0.2, 0.1, 0, 0.18, -0.44, gold);     // front beige
+    box(cHead, c(0x5d9b3e), 0.82, 0.78, 0.62, 0, 0, -0.1, gold);
+    box(cHead, c(0xe8a88a), 0.58, 0.44, 0.24, 0, -0.14, -0.48, gold); // museau
+    box(cHead, c(0xe8a88a), 0.5, 0.2, 0.1, 0, 0.18, -0.44, gold);     // front beige
     box(cHead, c(0x5d3d20), 0.16, 0.08, 0.05, 0, -0.08, -0.62, gold); // nez
     box(cHead, c(0x5d3d20), 0.2, 0.05, 0.04, 0, -0.3, -0.6, gold);    // bouche inquiète
     var earL4 = piv(cHead, -0.44, 0.12, -0.1);
-    box(earL4, c(0x8a5f36), 0.16, 0.34, 0.34, -0.08, 0, 0, gold);
+    box(earL4, c(0x5d9b3e), 0.16, 0.34, 0.34, -0.08, 0, 0, gold);
     box(earL4, c(0xe8c39a), 0.08, 0.22, 0.22, -0.15, 0, 0, gold);
     var earR4 = piv(cHead, 0.44, 0.12, -0.1);
-    box(earR4, c(0x8a5f36), 0.16, 0.34, 0.34, 0.08, 0, 0, gold);
+    box(earR4, c(0x5d9b3e), 0.16, 0.34, 0.34, 0.08, 0, 0, gold);
     box(earR4, c(0xe8c39a), 0.08, 0.22, 0.22, 0.15, 0, 0, gold);
     parts.earL = earL4; parts.earR = earR4;
     box(cHead, c(0x141414), 0.11, 0.13, 0.05, -0.18, 0.12, -0.44, gold); // yeux
@@ -4510,10 +4611,10 @@ function buildAnimalMesh(sp, gold, accent){
     parts.head = cHead;
     // bras de singe articulés (mains marron)
     var armL4 = piv(g, -0.58, 1.85, 0.05);
-    box(armL4, c(0x7a5230), 0.2, 0.8, 0.2, -0.06, -0.38, 0, gold);
+    box(armL4, c(0x4d8a35), 0.2, 0.8, 0.2, -0.06, -0.38, 0, gold);
     box(armL4, c(0x5d3d20), 0.24, 0.2, 0.24, -0.08, -0.82, 0, gold);
     var armR4 = piv(g, 0.58, 1.85, 0.05);
-    box(armR4, c(0x7a5230), 0.2, 0.8, 0.2, 0.06, -0.38, 0, gold);
+    box(armR4, c(0x4d8a35), 0.2, 0.8, 0.2, 0.06, -0.38, 0, gold);
     box(armR4, c(0x5d3d20), 0.24, 0.2, 0.24, 0.08, -0.82, 0, gold);
     parts.armL = armL4; parts.armR = armR4; parts.kind = "chimpa";
   } else if(sp.id==="patapim"){
@@ -4527,7 +4628,10 @@ function buildAnimalMesh(sp, gold, accent){
     box(p1, c(0xe8c39a), 0.13, 0.13, 0.2,  0.15, -0.9, -0.66, gold);
     box(p2, c(0xe8c39a), 0.13, 0.13, 0.2, -0.15, -0.9, -0.66, gold);
     box(p2, c(0xe8c39a), 0.13, 0.13, 0.2,  0.15, -0.9, -0.66, gold);
-    box(g, c(0x8a5f36), 0.95, 1.5, 0.8, 0, 1.75, 0.05, gold);         // tronc
+    var mossBody = cyl(g, 0x5d7a35, 0.52, 0.66, 1.55, 0, 1.72, 0.05); mossBody.scale.set(1, 1, 0.85); // v46 corps mousse/racines
+    box(g, c(0x4da34d), 0.5, 0.4, 0.2, -0.3, 1.35, -0.42, gold);     // plaques de mousse
+    box(g, c(0x3f8f3e), 0.44, 0.36, 0.2, 0.34, 1.62, -0.4, gold);
+    box(g, c(0x6e451f), 0.55, 0.7, 0.16, 0, 1.78, -0.48, gold);      // barbe de racines
     box(g, c(0x6e451f), 0.12, 1.25, 0.05, -0.3, 1.7, -0.37, gold);    // écorce
     box(g, c(0x6e451f), 0.1, 1.1, 0.05, 0.32, 1.78, -0.37, gold);
     // bras-branches articulés avec feuilles au bout
@@ -4558,16 +4662,18 @@ function buildAnimalMesh(sp, gold, accent){
     box(canopy, c(0x55b45e), 0.85, 0.55, 0.8, 0.3, 1.12, -0.1, gold);
     box(canopy, c(0xff8ab0), 0.18, 0.18, 0.18, -0.7, 0.62, -0.6, gold); // fleurs
     box(canopy, c(0xffd23e), 0.18, 0.18, 0.18, 0.75, 0.55, 0.55, gold);
+    var leafHat = cone(canopy, 0x2f7d34, 0.85, 1.25, 0.05, 1.25, 0); leafHat.rotation.z = -0.18; // v46 chapeau de feuilles pointu
+    var leafHat2 = cone(canopy, 0x55b45e, 0.5, 0.8, 0.3, 1.75, -0.05); leafHat2.rotation.z = -0.45;
     parts.canopy = canopy; parts.kind = "patapim";
   } else if(sp.id==="boneca"){
     // --- Boneca Ambalabu : tête de grenouille, corps-pneu, jambes humaines ---
     var bn1 = leg(g, c(0xe8b88a), -0.3, 0.12, 0.24, 0.85, 0.24, gold);
     var bn2 = leg(g, c(0xe8b88a),  0.3, 0.12, 0.24, 0.85, 0.24, gold);
     legs.push(bn1, bn2);
-    box(bn1, c(0x2f6fd0), 0.32, 0.18, 0.52, 0, -0.78, -0.1, gold);    // chaussures
-    box(bn2, c(0xd84f35), 0.32, 0.18, 0.52, 0, -0.78, -0.1, gold);
-    box(bn1, c(0xffffff), 0.34, 0.08, 0.54, 0, -0.86, -0.1, gold);
-    box(bn2, c(0xffffff), 0.34, 0.08, 0.54, 0, -0.86, -0.1, gold);
+    [bn1, bn2].forEach(function(lp){                                  // v46 pieds humains nus + orteils
+      box(lp, c(0xe8b88a), 0.34, 0.14, 0.58, 0, -0.8, -0.14, gold);
+      for(var bt=-1; bt<=1; bt++) box(lp, c(0xe8b88a), 0.1, 0.1, 0.16, bt*0.12, -0.82, -0.48, gold);
+    });
     // le pneu : anneau noir bien visible de derrière + crampons + moyeu
     var tire = piv(g, 0, 1.55, 0.05);
     var tireMesh = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.34, 8, 18), gold ? GOLD_MAT : mat(0x23262b));
@@ -4577,8 +4683,7 @@ function buildAnimalMesh(sp, gold, accent){
       var tread = box(tire, c(0x34383f), 0.34, 0.2, 0.72, Math.cos(ta)*1.02, Math.sin(ta)*1.02, 0, gold);
       tread.rotation.z = ta + Math.PI/2;
     }
-    box(tire, c(0xc0c6cc), 0.55, 0.55, 0.5, 0, 0, 0, gold);            // moyeu
-    box(tire, c(0x8a929c), 0.2, 0.2, 0.56, 0, 0, 0, gold);
+    // v46 : pneu CREUX comme la reference (pas de moyeu, on voit a travers)
     parts.tire = tire;
     // bras de grenouille articulés
     var fArmL = piv(g, -0.85, 1.85, -0.1);
@@ -4604,6 +4709,9 @@ function buildAnimalMesh(sp, gold, accent){
     box(eyeR, c(0x4da34d), 0.16, 0.3, 0.16, 0, 0.12, 0, gold);
     box(eyeR, c(0xffffff), 0.3, 0.3, 0.3, 0, 0.38, 0, gold);
     box(eyeR, c(0x141414), 0.13, 0.13, 0.06, 0, 0.4, -0.16, gold);
+    box(fHead, c(0x2f7d34), 0.2, 0.12, 0.2, -0.36, 0.34, 0.22, gold); // taches de grenouille
+    box(fHead, c(0x2f7d34), 0.16, 0.1, 0.16, 0.3, 0.36, 0.3, gold);
+    box(fHead, c(0x8fd45e), 0.7, 0.16, 0.5, 0, 0.3, -0.18, gold);     // dessus jaune-vert
     parts.head = fHead; parts.eyeL = eyeL; parts.eyeR = eyeR; parts.kind = "boneca";
   } else if(sp.id==="frigo"){
     // --- Frigo Camelo : chameau au corps de réfrigérateur, bottes ---
@@ -4628,7 +4736,7 @@ function buildAnimalMesh(sp, gold, accent){
     box(g, c(0x54b6ff), 0.5, 0.36, 0.05, -0.3, 1.55, 1.07, gold);     // dessin scotché sur la porte
     box(g, c(0xffffff), 0.42, 0.28, 0.06, -0.3, 1.55, 1.08, gold);
     // cou + tête de chameau articulés à l'avant
-    var cNeck = piv(g, 0, 2.5, -0.95);
+    var cNeck = piv(g, -0.5, 2.5, -0.95);
     box(cNeck, c(0xd8a878), 0.42, 1.0, 0.42, 0, 0.28, -0.22, gold);
     var cHead2 = piv(cNeck, 0, 0.82, -0.45);
     box(cHead2, c(0xe0b184), 0.62, 0.6, 0.95, 0, 0.05, -0.25, gold);
@@ -4646,6 +4754,17 @@ function buildAnimalMesh(sp, gold, accent){
     var cTail = piv(g, 0, 2.45, 1.05);
     box(cTail, c(0xd8a878), 0.13, 0.7, 0.13, 0, -0.32, 0.06, gold);
     box(cTail, c(0x8a5f36), 0.2, 0.26, 0.2, 0, -0.72, 0.1, gold);
+    // v46 : contour de porte + joint, criniere du chameau, bouts de bottes
+    box(g, c(0xc8d2da), 1.3, 0.07, 0.05, 0, 2.72, -0.87, gold);
+    box(g, c(0xc8d2da), 0.07, 1.7, 0.05, -0.68, 1.9, -0.87, gold);
+    box(g, c(0xc8d2da), 0.07, 1.7, 0.05,  0.68, 1.9, -0.87, gold);
+    box(g, c(0x8a5f36), 0.2, 0.85, 0.3, 0, 2.62, -1.02, gold);        // criniere
+    [fr1, fr2, fr3, fr4].forEach(function(lp){
+      box(lp, c(0x8a5a2b), 0.44, 0.26, 0.34, 0, -0.86, -0.42, gold);  // bout de botte marron enorme
+      box(lp, c(0x3a2412), 0.46, 0.1, 0.72, 0, -1.0, -0.18, gold);    // semelle
+    });
+    box(cHead2, c(0xecc9a0), 0.56, 0.42, 0.3, 0, -0.18, -0.92, gold); // v46 museau plus gros
+    box(cHead2, c(0x8a5f36), 0.3, 0.07, 0.05, 0, -0.34, -1.08, gold); // bouche du chameau
     parts.tail = cTail; parts.kind = "frigo";
   } else if(sp.id==="vaca"){
     // --- La Vaca Saturno Saturnita : vache-planète Saturne à anneaux ---
@@ -4692,54 +4811,86 @@ function buildAnimalMesh(sp, gold, accent){
     var vTail = piv(g, 0.55, 2.2, 1.0);
     box(vTail, c(0xffffff), 0.12, 0.75, 0.12, 0, -0.35, 0.05, gold);
     box(vTail, c(0x333333), 0.2, 0.28, 0.2, 0, -0.8, 0.08, gold);
+    [v1, v2].forEach(function(lp){                                    // v46 orteils + anneaux de cheville
+      for(var vt=-1; vt<=1; vt++) box(lp, c(0xe8b88a), 0.12, 0.11, 0.18, vt*0.14, -0.86, -0.55, gold);
+      var ank = cyl(lp, 0x8a929c, 0.24, 0.24, 0.16, 0, -0.62, 0);
+    });
+    var hornL = cone(vHead, 0xf2e3c8, 0.13, 0.62, -0.5, 0.72, -0.05); hornL.rotation.z = 0.35;
+    var hornR = cone(vHead, 0xf2e3c8, 0.13, 0.62,  0.5, 0.72, -0.05); hornR.rotation.z = -0.35;
     parts.tail = vTail; parts.kind = "vaca";
   } else if(sp.id==="trippi"){
-    // --- v45 Trippi Troppi : chat-poisson (tete de chat orange,
-    // corps de poisson facette deux tons, moustaches, nageoires,
-    // queue de poisson, petites pattes en baskets) ---
-    var tp1 = leg(g, c(0xe8842c), -0.34, -0.3, 0.24, 0.62, 0.24, gold);
-    var tp2 = leg(g, c(0xe8842c),  0.34, -0.3, 0.24, 0.62, 0.24, gold);
+    // --- v46 Trippi Troppi REFAIT d'apres reference : creature-poisson
+    // VERTE bipede (pas un chat !) : grosse tete de poisson a la bouche
+    // pleine de dents, nageoire dorsale orange/rouge, ecailles, ventre
+    // jaune, bras/pattes muscles verts, queue de poisson. ---
+    var tp1 = leg(g, c(0x4d9b4d), -0.36, 0.05, 0.3, 0.72, 0.3, gold);
+    var tp2 = leg(g, c(0x4d9b4d),  0.36, 0.05, 0.3, 0.72, 0.3, gold);
     legs.push(tp1, tp2);
-    sneaker(tp1, 0xff5e7a, 0.5); sneaker(tp2, 0xff5e7a, 0.5);
-    var tpBody = cyl(g, 0x2fb6c9, 0.62, 0.45, 1.9, 0, 1.15, 0.25);
-    tpBody.rotation.x = Math.PI/2; tpBody.scale.set(0.9, 1, 0.95);
-    var tpBelly = cyl(g, 0xd9f4f8, 0.5, 0.36, 1.7, 0, 0.88, 0.2);
-    tpBelly.rotation.x = Math.PI/2; tpBelly.scale.set(0.85, 1, 0.8);
-    // ecailles facettees
-    for(var sc2=0; sc2<5; sc2++){
-      var scl = cone(g, 0x1f93a8, 0.2, 0.34, (sc2%2?0.4:-0.4), 1.42, -0.35 + sc2*0.34);
-      scl.rotation.x = 1.1; scl.scale.set(1, 1, 0.45);
+    [tp1, tp2].forEach(function(lp){
+      box(lp, c(0x3f8f3e), 0.44, 0.16, 0.66, 0, -0.68, -0.12, gold);  // pied palme
+      for(var tt2=-1; tt2<=1; tt2++) box(lp, c(0xffd93e), 0.1, 0.1, 0.18, tt2*0.15, -0.7, -0.48, gold); // griffes jaunes
+    });
+    // corps trapu vert + ventre jaune
+    var tpBody = cyl(g, 0x4da34d, 0.72, 0.85, 1.25, 0, 1.35, 0.12);
+    tpBody.scale.set(1, 1, 0.92);
+    var tpBelly = cyl(g, 0xf2d84e, 0.55, 0.66, 0.95, 0, 1.22, -0.34);
+    tpBelly.scale.set(0.92, 1, 0.72);
+    // ecailles facettees sur le dos et les cotes
+    for(var sc2=0; sc2<8; sc2++){
+      var scl = cone(g, sc2%2 ? 0x3f8f3e : 0x6fc46a, 0.2, 0.36, (sc2%2?0.62:-0.62), 1.05 + Math.floor(sc2/2)*0.34, 0.42);
+      scl.rotation.x = 1.15; scl.scale.set(1, 1, 0.45);
     }
-    // tete de chat articulee
-    var tpHead = piv(g, 0, 1.42, -0.95);
-    var tpSkull = cyl(tpHead, 0xf59a3c, 0.52, 0.58, 0.72, 0, 0.08, -0.1);
-    tpSkull.rotation.x = Math.PI/2;
-    box(tpHead, c(0xffe3c2), 0.62, 0.4, 0.3, 0, -0.18, -0.48, gold);      // museau clair
-    box(tpHead, c(0xff5e7a), 0.16, 0.11, 0.08, 0, -0.06, -0.64, gold);    // nez rose
-    var earTL = cone(tpHead, 0xf59a3c, 0.24, 0.5, -0.34, 0.62, -0.08); earTL.rotation.z = 0.22;
-    var earTR = cone(tpHead, 0xf59a3c, 0.24, 0.5,  0.34, 0.62, -0.08); earTR.rotation.z = -0.22;
-    cone(tpHead, 0xffb8c8, 0.13, 0.3, -0.34, 0.6, -0.2); cone(tpHead, 0xffb8c8, 0.13, 0.3, 0.34, 0.6, -0.2);
-    parts.eyeL = bigEye(tpHead, -0.55, 0.18, -0.32, -1);
-    parts.eyeR = bigEye(tpHead,  0.55, 0.18, -0.32,  1);
-    // moustaches
-    for(var wh=0; wh<3; wh++){
-      var wL = box(tpHead, c(0xffffff), 0.55, 0.035, 0.035, -0.55, -0.12 - wh*0.09, -0.55, gold); wL.rotation.z = 0.18 - wh*0.16;
-      var wR = box(tpHead, c(0xffffff), 0.55, 0.035, 0.035,  0.55, -0.12 - wh*0.09, -0.55, gold); wR.rotation.z = -0.18 + wh*0.16;
+    // nageoire dorsale orange/rouge (signature)
+    var dorsalF = piv(g, 0, 1.95, 0.32);
+    for(var df=0; df<4; df++){
+      var dfin = cone(dorsalF, df%2 ? 0xff5e3c : 0xff8a3c, 0.3, 0.85 - df*0.13, 0, 0.32, -0.42 + df*0.3);
+      dfin.scale.set(0.2, 1, 0.9); dfin.rotation.x = 0.35;
     }
-    // rayures de chat
-    box(tpHead, c(0xd86f1a), 0.12, 0.3, 0.06, -0.2, 0.42, -0.52, gold);
-    box(tpHead, c(0xd86f1a), 0.12, 0.34, 0.06, 0, 0.45, -0.54, gold);
-    box(tpHead, c(0xd86f1a), 0.12, 0.3, 0.06, 0.2, 0.42, -0.52, gold);
+    // bras muscules articules, mains griffues
+    function tpArm(side){
+      var arm = piv(g, side*0.78, 1.78, -0.05);
+      var up = cyl(arm, 0x4da34d, 0.26, 0.32, 0.72, side*0.14, -0.32, 0); up.rotation.z = side*0.35;
+      box(arm, c(0x3f8f3e), 0.36, 0.3, 0.36, side*0.3, -0.78, -0.05, gold); // main
+      for(var cl=-1; cl<=1; cl++){
+        var claw = cone(arm, 0xf7f2d8, 0.07, 0.26, side*0.3 + cl*0.13, -1.02, -0.12);
+        claw.rotation.x = Math.PI;
+      }
+      return arm;
+    }
+    parts.finL = tpArm(-1); parts.finR = tpArm(1);
+    // tete de poisson articulee : bouche enorme pleine de dents
+    var tpHead = piv(g, 0, 2.18, -0.28);
+    var tpSkull = cyl(tpHead, 0x5db45e, 0.62, 0.72, 0.85, 0, 0.1, -0.05);
+    tpSkull.rotation.x = Math.PI/2; tpSkull.scale.set(1.08, 1, 0.95);
+    box(tpHead, c(0x8fd45e), 0.9, 0.3, 0.5, 0, 0.48, -0.3, gold);     // front vert clair
+    // machoire basse + bouche rouge + dents pointues
+    var tpJaw = piv(tpHead, 0, -0.28, -0.15);
+    box(tpJaw, c(0x4da34d), 0.85, 0.24, 0.75, 0, -0.1, -0.3, gold);
+    box(tpHead, c(0xb81f2e), 0.78, 0.34, 0.55, 0, -0.22, -0.52, gold); // interieur de la bouche
+    for(var th=0; th<5; th++){
+      var toothU = cone(tpHead, 0xffffff, 0.08, 0.3, -0.34 + th*0.17, -0.34, -0.78);
+      toothU.rotation.x = Math.PI;
+      var toothL = cone(tpJaw, 0xffffff, 0.07, 0.24, -0.26 + th*0.13, 0.08, -0.62);
+    }
+    parts.jaw = tpJaw;
+    // yeux de poisson sur les cotes + ouies
+    parts.eyeL = bigEye(tpHead, -0.72, 0.34, -0.34, -1);
+    parts.eyeR = bigEye(tpHead,  0.72, 0.34, -0.34,  1);
+    for(var gi3=0; gi3<3; gi3++){
+      var gl = box(tpHead, c(0x2f7d34), 0.06, 0.5, 0.09, -0.74, 0.02, 0.12 + gi3*0.16, gold); gl.rotation.x = 0.3;
+      var gr = box(tpHead, c(0x2f7d34), 0.06, 0.5, 0.09,  0.74, 0.02, 0.12 + gi3*0.16, gold); gr.rotation.x = 0.3;
+    }
+    // nageoires laterales orange pres de la tete
+    [-1, 1].forEach(function(sd){
+      var sideFin = cone(tpHead, 0xff8a3c, 0.34, 0.8, sd*0.85, 0.05, 0.28);
+      sideFin.rotation.z = sd * 2.25; sideFin.scale.set(1, 1, 0.35);
+    });
     parts.head = tpHead;
-    // nageoires articulees + queue de poisson
-    var tpFinL = piv(g, -0.55, 1.15, 0.1);
-    var tpFinLm = cone(tpFinL, 0xff8ab0, 0.3, 0.8, -0.3, -0.18, 0); tpFinLm.rotation.z = 2.4; tpFinLm.scale.set(1,1,0.35);
-    var tpFinR = piv(g, 0.55, 1.15, 0.1);
-    var tpFinRm = cone(tpFinR, 0xff8ab0, 0.3, 0.8, 0.3, -0.18, 0); tpFinRm.rotation.z = -2.4; tpFinRm.scale.set(1,1,0.35);
-    parts.finL = tpFinL; parts.finR = tpFinR;
-    var tpTail = piv(g, 0, 1.25, 1.15);
-    var tpTailM = cone(tpTail, 0x2fb6c9, 0.4, 0.8, 0, 0, 0.3); tpTailM.rotation.x = Math.PI/2;
-    var tpCaudal = cone(tpTail, 0xff8ab0, 0.52, 0.95, 0, 0.1, 0.85); tpCaudal.scale.set(0.2, 1, 0.85);
+    // queue de poisson derriere
+    var tpTail = piv(g, 0, 1.15, 0.85);
+    var tpTailM = cone(tpTail, 0x4da34d, 0.42, 0.85, 0, 0, 0.32); tpTailM.rotation.x = Math.PI/2;
+    var tpCaudal = cone(tpTail, 0xff8a3c, 0.58, 1.0, 0, 0.12, 0.95); tpCaudal.scale.set(0.2, 1, 0.9);
+    var tpCaudal2 = cone(tpTail, 0xff5e3c, 0.42, 0.75, 0, -0.34, 0.9); tpCaudal2.scale.set(0.2, 1, 0.9); tpCaudal2.rotation.x = Math.PI - 0.3;
     parts.tail = tpTail; parts.kind = "trippi";
   } else if(sp.id==="bobrito"){
     // --- v45 Bobrito Bandito : castor gangster (chapeau, costume,
@@ -4749,7 +4900,7 @@ function buildAnimalMesh(sp, gold, accent){
     var bb2 = leg(g, c(0x2a2a33),  0.32, 0.1, 0.26, 0.66, 0.26, gold);
     legs.push(bb1, bb2);
     sneaker(bb1, 0x1c1c22, 0.54); sneaker(bb2, 0x1c1c22, 0.54);
-    var bbBody = cyl(g, 0x33333f, 0.58, 0.72, 1.15, 0, 1.28, 0);          // costume
+    var bbBody = cyl(g, 0x6e4a26, 0.58, 0.72, 1.15, 0, 1.28, 0);          // costume
     box(g, c(0xffffff), 0.52, 0.85, 0.1, 0, 1.32, -0.56, gold);           // chemise
     box(g, c(0xd8342a), 0.18, 0.72, 0.07, 0, 1.28, -0.63, gold);          // cravate rouge
     box(g, c(0xd8342a), 0.24, 0.2, 0.08, 0, 1.72, -0.6, gold);            // noeud
@@ -4768,16 +4919,16 @@ function buildAnimalMesh(sp, gold, accent){
     parts.earL = bbEarL; parts.earR = bbEarR;
     // chapeau de gangster incline
     var bbHat = piv(bbHead, 0, 0.66, 0); bbHat.rotation.z = 0.14;
-    cyl(bbHat, 0x1c1c22, 0.72, 0.76, 0.1, 0, 0, 0);
-    cyl(bbHat, 0x26262f, 0.44, 0.5, 0.42, 0, 0.24, 0);
-    cyl(bbHat, 0xd8342a, 0.51, 0.53, 0.13, 0, 0.08, 0);                   // ruban rouge
+    cyl(bbHat, 0x4a3220, 0.72, 0.76, 0.1, 0, 0, 0);
+    cyl(bbHat, 0x5d3d20, 0.44, 0.5, 0.42, 0, 0.24, 0);
+    cyl(bbHat, 0x2a1c10, 0.51, 0.53, 0.13, 0, 0.08, 0);                   // ruban rouge
     parts.hat = bbHat; parts.head = bbHead;
     // bras articules + prop jouet en bois (tambour rond, canon court)
     var bbArmL = piv(g, -0.66, 1.62, -0.1);
-    box(bbArmL, c(0x33333f), 0.24, 0.62, 0.24, -0.08, -0.28, 0, gold);
+    box(bbArmL, c(0x6e4a26), 0.24, 0.62, 0.24, -0.08, -0.28, 0, gold);
     box(bbArmL, c(0x8a5a2b), 0.22, 0.22, 0.22, -0.1, -0.64, -0.05, gold);
     var bbArmR = piv(g, 0.66, 1.62, -0.1);
-    box(bbArmR, c(0x33333f), 0.24, 0.62, 0.24, 0.08, -0.28, -0.08, gold);
+    box(bbArmR, c(0x6e4a26), 0.24, 0.62, 0.24, 0.08, -0.28, -0.08, gold);
     box(bbArmR, c(0x8a5a2b), 0.22, 0.22, 0.22, 0.1, -0.6, -0.22, gold);
     var prop = piv(bbArmR, 0.12, -0.62, -0.35);
     box(prop, c(0xa9743f), 0.18, 0.24, 0.85, 0, 0, -0.25, gold);          // corps en bois
@@ -4790,58 +4941,81 @@ function buildAnimalMesh(sp, gold, accent){
     var bbTailM = box(bbTail, c(0x5d3a17), 0.62, 0.14, 1.05, 0, -0.18, 0.5, gold);
     bbTailM.rotation.x = 0.32;
     box(bbTail, c(0x6e451f), 0.5, 0.06, 0.8, 0, -0.1, 0.48, gold);
+    box(g, c(0x5d3d20), 0.14, 0.9, 0.08, -0.34, 1.25, -0.52, gold);  // revers du trench
+    box(g, c(0x5d3d20), 0.14, 0.9, 0.08,  0.34, 1.25, -0.52, gold);
+    box(g, c(0x4a3220), 1.05, 0.16, 0.95, 0, 0.82, 0, gold);          // ceinture du trench
+    var pick = box(bbHead, c(0xf2e3c8), 0.05, 0.05, 0.42, 0.34, -0.24, -0.62, gold); pick.rotation.y = 0.5; // cure-dent de bandito
     parts.tail = bbTail; parts.kind = "bobrito";
   } else if(sp.id==="spijuniro"){
-    // --- v45 Spijuniro Golubiro : pigeon espion, yeux-objectifs
-    // d'appareil photo, ailes articulees, casquette, micro-casque ---
-    var sj1 = leg(g, c(0xff8a3c), -0.28, 0.15, 0.18, 0.55, 0.18, gold);
-    var sj2 = leg(g, c(0xff8a3c),  0.28, 0.15, 0.18, 0.55, 0.18, gold);
+    // --- v46 Spijuniro Golubiro REFAIT d'apres reference : pigeon
+    // espion DEBOUT en TRENCH ORANGE, lunettes de soleil noires,
+    // APPAREIL PHOTO sur la poitrine, tete grise, bec, pattes orange,
+    // ailes dans les poches. ---
+    var sj1 = leg(g, c(0xff8a3c), -0.28, 0.05, 0.17, 0.58, 0.17, gold);
+    var sj2 = leg(g, c(0xff8a3c),  0.28, 0.05, 0.17, 0.58, 0.17, gold);
     legs.push(sj1, sj2);
-    sneaker(sj1, 0x22222c, 0.43); sneaker(sj2, 0x22222c, 0.43);
-    var sjBody = cyl(g, 0x8fa3b8, 0.6, 0.48, 1.85, 0, 1.12, 0.15);
-    sjBody.rotation.x = Math.PI/2 - 0.18; sjBody.scale.set(0.92, 1, 1);
-    var sjBelly = cyl(g, 0xe6eef6, 0.48, 0.38, 1.55, 0, 0.86, 0.05);
-    sjBelly.rotation.x = Math.PI/2 - 0.18; sjBelly.scale.set(0.88, 1, 0.85);
-    var sjNeck = cyl(g, 0x2fb68a, 0.4, 0.46, 0.55, 0, 1.55, -0.72);       // cou irise vert
-    sjNeck.rotation.x = 0.5;
-    var sjChest = cyl(g, 0x7a4fd0, 0.42, 0.48, 0.4, 0, 1.32, -0.55);      // reflets violets
-    sjChest.rotation.x = 0.5;
-    // tete articulee + yeux-objectifs
-    var sjHead = piv(g, 0, 1.92, -0.95);
-    var sjSkull = cyl(sjHead, 0x7d93ab, 0.44, 0.5, 0.62, 0, 0.05, 0); sjSkull.rotation.x = Math.PI/2;
-    var beak = cone(sjHead, 0xff8a3c, 0.17, 0.5, 0, -0.05, -0.52); beak.rotation.x = -Math.PI/2;
-    function lensEye(x, side){
-      var e = piv(sjHead, x, 0.16, -0.3);
-      var ring = cyl(e, 0x1c1c22, 0.27, 0.27, 0.2, 0, 0, 0); ring.rotation.z = Math.PI/2;
-      var glass = cyl(e, 0x54d8ff, 0.19, 0.19, 0.06, side*0.12, 0, 0); glass.rotation.z = Math.PI/2;
-      var pupil = cyl(e, 0x0a1420, 0.1, 0.1, 0.05, side*0.16, 0, 0); pupil.rotation.z = Math.PI/2;
-      box(e, c(0xffffff), 0.05, 0.09, 0.09, side*0.17, 0.09, -0.07, gold); // reflet
-      return e;
+    [sj1, sj2].forEach(function(lp){
+      box(lp, c(0xff8a3c), 0.34, 0.1, 0.5, 0, -0.55, -0.12, gold);    // patte orange
+      for(var toe=-1; toe<=1; toe++) box(lp, c(0xe86f1e), 0.09, 0.08, 0.2, toe*0.12, -0.57, -0.42, gold);
+    });
+    // trench orange evase + col + ceinture + boutons
+    var coat = cyl(g, 0xe87a1e, 0.58, 0.82, 1.45, 0, 1.3, 0.02);
+    coat.scale.set(1, 1, 0.88);
+    var coatTop = cyl(g, 0xf28a2e, 0.5, 0.6, 0.5, 0, 2.05, 0);
+    box(g, c(0xc95f10), 0.16, 1.25, 0.08, 0, 1.32, -0.66, gold);      // patte de boutonnage
+    for(var bt2=0; bt2<3; bt2++) box(g, c(0x4a2c10), 0.11, 0.11, 0.06, 0.16, 1.75 - bt2*0.38, -0.66, gold);
+    var belt = cyl(g, 0x8a451a, 0.74, 0.78, 0.2, 0, 1.12, 0.02); belt.scale.set(1.02, 1, 0.9);
+    box(g, c(0xffd21f), 0.24, 0.16, 0.08, 0, 1.12, -0.7, gold);       // boucle
+    var collarS = cyl(g, 0xc95f10, 0.52, 0.42, 0.34, 0, 2.32, 0.02);  // col releve
+    // ailes grises dans les poches (sur les cotes du trench)
+    function sjWing(side){
+      var wing = piv(g, side*0.66, 1.95, 0.08);
+      var wm = cone(wing, 0x748aa3, 0.36, 1.15, side*0.14, -0.5, 0.08);
+      wm.rotation.z = side * 0.22; wm.scale.set(0.85, 1, 0.5);
+      box(wing, c(0x5d748e), 0.34, 0.3, 0.14, side*0.3, -1.02, -0.28, gold); // bout dans la poche
+      return wing;
     }
-    parts.eyeL = lensEye(-0.48, -1); parts.eyeR = lensEye(0.48, 1);
-    // casquette d'espion + micro
-    var sjCap = piv(sjHead, 0, 0.48, 0.02); sjCap.rotation.x = -0.12;
-    cyl(sjCap, 0x2a2a33, 0.46, 0.52, 0.24, 0, 0.08, 0);
-    box(sjCap, c(0x1c1c22), 0.62, 0.07, 0.45, 0, -0.02, -0.52, gold);     // visiere
-    box(sjCap, c(0xffd21f), 0.16, 0.16, 0.06, 0, 0.1, -0.5, gold);        // badge
-    var mic = box(sjHead, c(0x1c1c22), 0.07, 0.07, 0.55, -0.5, -0.28, -0.35, gold); mic.rotation.y = 0.4;
-    box(sjHead, c(0xff3b30), 0.13, 0.13, 0.13, -0.38, -0.3, -0.58, gold); // micro rouge
+    parts.wingL = sjWing(-1); parts.wingR = sjWing(1);
+    box(g, c(0xc95f10), 0.42, 0.34, 0.12, -0.72, 0.95, -0.42, gold);  // poches
+    box(g, c(0xc95f10), 0.42, 0.34, 0.12,  0.72, 0.95, -0.42, gold);
+    // APPAREIL PHOTO sur la poitrine + sangle
+    var strapL = box(g, c(0x4a3220), 0.1, 0.95, 0.06, -0.34, 1.95, -0.58, gold); strapL.rotation.z = 0.42;
+    var strapR = box(g, c(0x4a3220), 0.1, 0.95, 0.06,  0.34, 1.95, -0.58, gold); strapR.rotation.z = -0.42;
+    box(g, c(0x22222c), 0.72, 0.52, 0.34, 0, 1.58, -0.68, gold);      // boitier
+    box(g, c(0xc0c6cc), 0.72, 0.14, 0.36, 0, 1.88, -0.68, gold);      // dessus metal
+    var lens = cyl(g, 0x14181e, 0.24, 0.27, 0.24, 0, 1.56, -0.92); lens.rotation.x = Math.PI/2;
+    var lensGlass = cyl(g, 0x54d8ff, 0.16, 0.16, 0.08, 0, 1.56, -1.05); lensGlass.rotation.x = Math.PI/2;
+    box(g, c(0xffffff), 0.07, 0.07, 0.04, -0.06, 1.64, -1.1, gold);   // reflet
+    box(g, c(0xff3b30), 0.12, 0.12, 0.06, 0.26, 1.8, -0.88, gold);    // voyant rouge
+    box(g, c(0x8a929c), 0.16, 0.1, 0.12, -0.24, 1.98, -0.68, gold);   // declencheur
+    // tete de pigeon grise + cou irise + LUNETTES DE SOLEIL
+    var sjHead = piv(g, 0, 2.62, -0.12);
+    var neckI = cyl(sjHead, 0x2fb68a, 0.34, 0.42, 0.5, 0, -0.32, 0.02); // cou vert irise
+    var neckP = cyl(sjHead, 0x7a4fd0, 0.38, 0.44, 0.3, 0, -0.48, 0.02); // reflets violets
+    var sjSkull = cyl(sjHead, 0x7d93ab, 0.46, 0.52, 0.72, 0, 0.18, -0.05);
+    sjSkull.rotation.x = Math.PI/2 - 0.15;
+    var beak = cone(sjHead, 0x3a3f45, 0.17, 0.52, 0, 0.08, -0.62); beak.rotation.x = -Math.PI/2; beak.scale.set(0.9, 1, 0.7);
+    box(sjHead, c(0xf7f2e8), 0.26, 0.14, 0.2, 0, 0.28, -0.5, gold);   // cere blanche du bec
+    // lunettes de soleil noires enormes
+    box(sjHead, c(0x101014), 0.42, 0.34, 0.1, -0.27, 0.34, -0.52, gold);
+    box(sjHead, c(0x101014), 0.42, 0.34, 0.1,  0.27, 0.34, -0.52, gold);
+    box(sjHead, c(0x101014), 0.2, 0.09, 0.08, 0, 0.42, -0.54, gold);   // pont
+    box(sjHead, c(0x54d8ff), 0.16, 0.08, 0.04, -0.34, 0.42, -0.59, gold); // reflets
+    box(sjHead, c(0x54d8ff), 0.16, 0.08, 0.04,  0.2, 0.42, -0.59, gold);
+    var templeL = box(sjHead, c(0x101014), 0.08, 0.08, 0.6, -0.52, 0.42, -0.25, gold);
+    var templeR = box(sjHead, c(0x101014), 0.08, 0.08, 0.6,  0.52, 0.42, -0.25, gold);
+    parts.eyeL = templeL; parts.eyeR = templeR;
+    // fedora d'espion sombre
+    var sjCap = piv(sjHead, 0, 0.62, 0.02); sjCap.rotation.x = -0.1; sjCap.rotation.z = 0.08;
+    cyl(sjCap, 0x2a2a33, 0.68, 0.72, 0.09, 0, 0, 0);                  // bord du fedora
+    cyl(sjCap, 0x33333f, 0.42, 0.5, 0.36, 0, 0.2, 0);
+    cyl(sjCap, 0xe87a1e, 0.51, 0.53, 0.12, 0, 0.08, 0);               // ruban orange
     parts.hat = sjCap; parts.head = sjHead;
-    // ailes articulees facettees
-    var sjWingL = piv(g, -0.55, 1.45, 0.05);
-    var sjWingLm = cone(sjWingL, 0x748aa3, 0.42, 1.5, -0.62, -0.12, 0.12);
-    sjWingLm.rotation.z = 1.85; sjWingLm.scale.set(1, 1, 0.38);
-    box(sjWingL, c(0x5d748e), 0.85, 0.1, 0.55, -0.55, -0.05, 0.35, gold);
-    var sjWingR = piv(g, 0.55, 1.45, 0.05);
-    var sjWingRm = cone(sjWingR, 0x748aa3, 0.42, 1.5, 0.62, -0.12, 0.12);
-    sjWingRm.rotation.z = -1.85; sjWingRm.scale.set(1, 1, 0.38);
-    box(sjWingR, c(0x5d748e), 0.85, 0.1, 0.55, 0.55, -0.05, 0.35, gold);
-    parts.wingL = sjWingL; parts.wingR = sjWingR;
-    // queue en eventail
-    var sjTail = piv(g, 0, 1.05, 1.05);
+    // queue de pigeon en eventail derriere le trench
+    var sjTail = piv(g, 0, 0.85, 0.62);
     for(var tf=0; tf<5; tf++){
-      var feather = box(sjTail, c(tf%2 ? 0x5d748e : 0x748aa3), 0.2, 0.07, 0.85, (tf-2)*0.19, 0, 0.4, gold);
-      feather.rotation.y = (tf-2)*0.22; feather.rotation.x = 0.25;
+      var feather = box(sjTail, c(tf%2 ? 0x5d748e : 0x748aa3), 0.2, 0.07, 0.9, (tf-2)*0.19, -0.12, 0.42, gold);
+      feather.rotation.y = (tf-2)*0.2; feather.rotation.x = 0.5;
     }
     parts.tail = sjTail; parts.kind = "spijuniro";
   } else if(sp.id==="bombombini"){
@@ -4889,6 +5063,17 @@ function buildAnimalMesh(sp, gold, accent){
     // casque de pilote
     var helmet = cyl(bgHead, 0x2f6fd0, 0.47, 0.52, 0.34, 0, 0.34, 0.05);
     box(bgHead, c(0xffd21f), 0.14, 0.3, 0.5, 0, 0.52, 0.05, gold);        // crete du casque
+    // v46 : ailes de plumes blanches par-dessus les ailes delta + gilet blinde + moteurs
+    [-1, 1].forEach(function(sd){
+      for(var fw=0; fw<3; fw++){
+        var feather2 = cone(bgWings, fw%2 ? 0xe8eef4 : 0xffffff, 0.34, 1.5 - fw*0.28, sd*(0.75 + fw*0.42), 0.16, 0.42 + fw*0.16);
+        feather2.rotation.z = sd * (Math.PI/2 - 0.25); feather2.scale.set(1, 1, 0.3);
+      }
+      var eng = cyl(bgWings, 0x3a3f45, 0.26, 0.3, 0.85, sd*1.02, -0.28, 0.05); eng.rotation.x = Math.PI/2;
+      var engIn = cyl(bgWings, 0x14181e, 0.17, 0.17, 0.08, sd*1.02, -0.28, -0.4); engIn.rotation.x = Math.PI/2;
+    });
+    var vest = cyl(g, 0x4a4a55, 0.72, 0.78, 0.85, 0, 1.28, -0.15); vest.rotation.x = Math.PI/2; vest.scale.set(1, 1, 0.9); // gilet blinde
+    box(g, c(0x33333f), 0.5, 0.4, 0.12, 0, 1.05, -0.78, gold);        // plaque du gilet
     parts.neck = bgNeck; parts.head = bgHead; parts.kind = "bombombini";
   } else if(sp.id==="supreme"){
     // --- v23 Brainrot Suprême : la fusion des 12 ---
@@ -4969,6 +5154,9 @@ function buildAnimalMesh(sp, gold, accent){
     var sTail = piv(g, 0, 2.0, 1.05);
     box(sTail, c(0x4aa3e8), 0.28, 0.38, 0.55, 0, 0, 0.28, gold);
     box(sTail, c(0x3f8fd2), 0.13, 0.9, 0.5, 0, 0.14, 0.7, gold);
+    var sFin = cone(g, 0xff8a3c, 0.4, 0.95, 0, 3.15, 0.55); sFin.scale.set(0.22, 1, 0.9); sFin.rotation.x = 0.3; // nageoire de Trippi
+    box(g, c(0x22222c), 0.52, 0.4, 0.3, 0, 1.72, -0.95, gold);        // appareil photo de Spijuniro
+    var sLens = cyl(g, 0x54d8ff, 0.16, 0.16, 0.12, 0, 1.72, -1.14); sLens.rotation.x = Math.PI/2;
     parts.tail = sTail; parts.kind = "supreme";
   } else if(sp.id==="marius"){
     // --- v42 Marius : HUMAIN voxel, rareté ADMIN ---
@@ -5039,6 +5227,7 @@ function buildAnimalMesh(sp, gold, accent){
     box(mHead, c(0xffd21f), 0.1, 0.18, 0.1, -0.13, 1.24, 0.02, gold);
     box(mHead, c(0xffd21f), 0.1, 0.22, 0.1, 0, 1.26, 0.02, gold);
     box(mHead, c(0xffd21f), 0.1, 0.18, 0.1, 0.13, 1.24, 0.02, gold);
+    box(mHead, c(0xffffff), 0.3, 0.1, 0.04, 0, 0.1, -0.4, gold);     // dents du sourire
     parts.head = mHead; parts.kind = "marius";
   }
   // ===== v45 RESTYLE MINIATURE pour tous les modeles =====
@@ -5046,8 +5235,7 @@ function buildAnimalMesh(sp, gold, accent){
   // (le deux-tons dos/ventre est dans chaque modele),
   // sans toucher aux articulations existantes (legs/parts).
   (function(){
-    var shoeCols = { tung:0xd8342a, cappu:0x22222c, ballerina:0xff5e8a, chimpa:0xffd21f,
-      patapim:0x37d67a, boneca:0x2fb6c9, bobrito:0x1c1c22 };
+    var shoeCols = {};   // v46 : pieds nus / sandales / pointes comme les references
     if(shoeCols[sp.id] && sp.id !== "bobrito"){
       for(var sli=0; sli<legs.length; sli++) sneaker(legs[sli], shoeCols[sp.id], 0.66);
     }
@@ -9424,7 +9612,7 @@ function drawScoreCard(){
     x.lineWidth = 4; x.strokeStyle = tamedGold[SPECIES[i].id] ? "#ffd21f" : "rgba(255,255,255,0.75)"; x.stroke();
   }
   x.fillStyle = "#5a3d16"; x.font = "900 40px 'Trebuchet MS', sans-serif";
-  x.fillText("Qui ira plus loin ? 🐴 · Bêta v45.0", 540, 1245);
+  x.fillText("Qui ira plus loin ? 🐴 · Bêta v46.0", 540, 1245);
   x.font = "700 34px 'Trebuchet MS', sans-serif"; x.fillStyle = "rgba(90,61,22,0.8)";
   x.fillText(fmtHistDate(c.date), 540, 1300);
   return cv;
@@ -9541,7 +9729,7 @@ function capturePhotoCanvas(maxDim){
   var title = "🐴 RODEO BRAINROT · " + riderName + " · " + d + " m";   // v34
   var sub = modeInfo(runMode).icon + " " + modeInfo(runMode).label + " · 🌍 " +
             (curBiomeIdx === 12 ? "Brainrot City" : B.name) + " · ⭐ " + runScore() + " pts · 💵 " + coins +
-            " · 🪢 " + runMounts + " monture" + (runMounts > 1 ? "s" : "") + " · Bêta v45.0";
+            " · 🪢 " + runMounts + " monture" + (runMounts > 1 ? "s" : "") + " · Bêta v46.0";
   function fitFont(txt, base, weight){
     var size = base;
     x.font = weight + " " + size + "px 'Trebuchet MS', sans-serif";
@@ -10104,15 +10292,10 @@ function markZooVisited(){
 // incluse au code de sauvegarde et effacée par la réinitiali-
 // sation) ; fermable au ✕ ou au bouton, relisible depuis
 // À propos (réglages) sans réécrire la clé.
-var NEWS_VERSION = "v45", NEWS_SEEN_KEY = "rodeoBrainrotNewsSeen";
+var NEWS_VERSION = "v46", NEWS_SEEN_KEY = "rodeoBrainrotNewsSeen";
 var NEWS_DAY_ITEMS = [
-  ["🐙 Intro réparée", "l'animation sqwidy game studio du début démarre et se termine proprement, sans coupure."],
-  ["🎥 Caméra décalée", "la caméra est décalée à droite comme dans le vrai Rodeo Stampede, pour mieux voir la piste devant toi."],
-  ["✨ Nouveaux modèles", "les brainrot ont été refaits en style miniature, avec une nouvelle miniature dans les menus."],
-  ["🆕 4 nouveaux brainrot", "Trippi Troppi, Bobrito Bandito, Spijuniro Golubiro et Bombombini Gusini rejoignent la course, chacun avec son bébé compagnon."],
-  ["🎬 Animations partout", "les brainrot sauvages et ta monture bougent beaucoup plus : course, ailes, queues et têtes animées."],
-  ["🧠 IA sauvage", "les brainrot sauvages réagissent mieux : ils fuient, se regroupent et évitent les obstacles."],
-  ["🗺️ Piste qui se sépare", "parfois la map se sépare en deux chemins : choisis ton côté !"],
+  ["🎨 Modèles refaits un par un", "chaque brainrot a été comparé à ses images de référence et refait : Lirili éléphant-cactus à fleur, Giraffa pastèque à casque bulle, Trippi vrai poisson vert, Spijuniro en trench orange avec appareil photo…"],
+  ["💀 Plus d’option pour revivre", "quand tu meurs, c’est fini : tu vas directement à l’écran de fin, avec ton récap, ton record et tes pièces. Rejouer ou Accueil, à toi de choisir !"],
   ["💾 Sauvegarde intacte", "record, pièces, Marius, zoo 3D, navigation : tout est gardé comme avant."]
 ];
 function newsSeenVersion(){
@@ -10126,8 +10309,8 @@ function renderNewsDay(force){
   var box = $("newsDayBox"); if(!box) return;
   if(!force && newsSeenVersion() === NEWS_VERSION){ box.innerHTML = ""; box.style.display = "none"; return; }
   var html = '<div class="newsDay"><button type="button" class="ndClose" id="newsDayClose" aria-label="Fermer les nouveautés du jour">✕</button>' +
-    "<h3>🆕 V45 : 4 NOUVEAUX BRAINROT !</h3>" +
-    '<div class="ndSub">Salut <b>' + escHtml(riderName) + '</b> ! Intro réparée, caméra décalée, nouveaux modèles et 4 nouveaux brainrot à apprivoiser.</div>' +
+    "<h3>🆕 V46 : MODÈLES REFAITS + PLUS DE REVIVE !</h3>" +
+    '<div class="ndSub">Salut <b>' + escHtml(riderName) + '</b> ! Tous les modèles refaits d’après les références, et l’option pour revivre enlevée : mort = écran de fin direct.</div>' +
     '<ul class="ndList">';
   for(var i=0;i<NEWS_DAY_ITEMS.length;i++)
     html += '<li class="ndItem"><b>' + NEWS_DAY_ITEMS[i][0] + ' :</b> ' + NEWS_DAY_ITEMS[i][1] + '</li>';
@@ -11668,63 +11851,16 @@ document.addEventListener("visibilitychange", function(){
 
 // ---------- Game over / start ----------
 var DEATH_CAUSES = { crash:"💥 Crash", ground:"🕳️ Sol touché", eaten:"🦁 Mangé", cliff:"🕳️ Falaise", fire:"🔥 Feu", trap:"🪨 Piège" };
-var reviveCount = 0, reviveTimer = null, pendingDeath = null;
 function dieCause(cause, title, reason){
   if(mount && mount.sp.id === "marius" && state === "riding") return;   // v42 : invincible sur Marius
   gameOver(title, reason, cause);
 }
-function reviveCost(){ return 50 * Math.pow(2, reviveCount); }
-function offerRevive(title, reason, kind){
-  pendingDeath = { title:title, reason:reason, kind:kind };
-  var cost = reviveCost();
-  var el = $("reviveScreen"); if(!el) return false;
-  $("reviveCause").textContent = (DEATH_CAUSES[kind] || "💥") + " — " + reason;
-  var btn = $("reviveBtn");
-  btn.textContent = "💵 REVIVRE · " + cost + " brainrot dollars";
-  btn.disabled = (bank + coins) < cost;
-  el.classList.remove("hidden");
-  var left = 5;
-  $("reviveCount").textContent = left;
-  if(reviveTimer) clearInterval(reviveTimer);
-  reviveTimer = setInterval(function(){
-    left--; $("reviveCount").textContent = Math.max(0, left);
-    if(left <= 0) declineRevive();
-  }, 1000);
-  return true;
-}
-function clearRevive(){ if(reviveTimer){ clearInterval(reviveTimer); reviveTimer = null; } var el=$("reviveScreen"); if(el) el.classList.add("hidden"); }
-function declineRevive(){
-  if(!pendingDeath) return;
-  var d = pendingDeath; pendingDeath = null; clearRevive();
-  gameOver(d.title, d.reason, d.kind + "_final");
-}
-function doRevive(){
-  if(!pendingDeath) return;
-  var cost = reviveCost();
-  if(bank + coins < cost) return;
-  var fromBank = Math.min(bank, cost); bank -= fromBank; coins -= (cost - fromBank);
-  saveBank(); updateBankLine(); reviveCount++;
-  pendingDeath = null; clearRevive();
-  // repartir propre : centre de la piste, obstacles degages, colere a zero
-  player.x = 0; anger = 0; calmGrace = 2; mountGrace = 2; resumeGrace = 0.5;
-  for(var i=obstacles.length-1;i>=0;i--)
-    if(Math.abs(obstacles[i].z - player.z) < 14){ poolPut(obstacles[i].key, obstacles[i].mesh); obstacles.splice(i,1); }
-  if(!mount || PREDATORS[mount.sp.id]){
-    if(mount){ scene.remove(mount.mesh); var mi = animals.indexOf(mount); if(mi>=0) animals.splice(mi,1); mount = null; }
-    var nm = spawnAnimal(player.z - 1, "tung", false, true); nm.x = 0; nm.z = player.z;
-    state = "riding"; setMount(nm);
-  } else { state = "riding"; mount.x = 0; mount.z = player.z; }
-  mountSpeed = Math.max(11, mount.sp.speed * 0.85);
-  holding = false;
-  showToast("💵 REVIVU ! Continue, goil !", 1600, 2); sfxGolden(); buzz(50);
-}
 function gameOver(title, reason, kind){
   if(isTrainingRun()){ exitTraining(); return; }
+  // v46 : plus d’option pour revivre — mort = game over direct
   if(DEATH_CAUSES[kind] && !isZenRun() && !isSprintRun() && state !== "over"){
     camShake = Math.max(camShake, 0.7); riderSpin = 0.8; sfxCrash(); buzz(70);
-    if(offerRevive(title, reason, kind)) return;
   }
-  kind = String(kind || "").replace("_final", "");   // v23 : l'entraînement ne finit jamais en game over (ni record/banque/historique)
   if(state === "over") return;   // v8 : banque/missions créditées une seule fois
   recordGhostPoint(true);        // v15 : point final du fantôme (Classique uniquement, v16)
   hideIntroUi();   // v30 : sécurité, l'intro ne finit jamais en game over
@@ -12290,7 +12426,6 @@ function goMenu(){
   clearWorld();
   player.x = 0; player.z = 0; player.y = 0; player.vy = 0; player.vx = 0;
   distance = 0; coins = 0; holding = false; glide = null; bucking = null; mount = null;
-  reviveCount = 0; pendingDeath = null; clearRevive();
   resetScoreRun();   // v18
   anger = 0; timeScale = 1; camShake = 0; windBoostT = 0; activeEvent = null;
   endChase(false);   // v13
@@ -12414,8 +12549,6 @@ function startGame(){
 }
 $("playBtn").addEventListener("click", function(){ this.blur(); sfxClick(); startGame(); });
 $("retryBtn").addEventListener("click", function(){ this.blur(); sfxClick(); startGame(); });
-$("reviveBtn").addEventListener("click", function(){ this.blur(); doRevive(); });
-$("reviveNoBtn").addEventListener("click", function(){ this.blur(); declineRevive(); });
 $("menuBtn").addEventListener("click", function(){ this.blur(); sfxClick(); goMenu(); });
 $("hudMenuBtn").addEventListener("click", function(ev){
   ev.stopPropagation(); this.blur(); sfxClick();
@@ -12717,7 +12850,6 @@ function tick(){
   var targetTs = (state==="air") ? 0.42 : 1;   // v7 : ralenti généreux, on flotte comme le vrai jeu
   timeScale += (targetTs - timeScale) * Math.min(1, rawDt*7);
   var dt = rawDt * timeScale;
-  if(typeof pendingDeath !== "undefined" && pendingDeath) dt = 0;   // v40 : monde gele pendant l'offre de revive
 
   // ----- Transition de biome -----
   var bIdx = isTrainingRun() ? 0 : biomeIndexAt(distance);   // v23 : arène savane fixe
