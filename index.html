@@ -3617,12 +3617,17 @@ var BABY_BONUS = {
   frigo:     { type:"calm",    label:"😌 +0,5 s de calme à chaque attrapage", short:"😌 +0,5 s calme" },
   vaca:      { type:"golden",  label:"⭐ Brainrot dorés : +3 points de % de chance", short:"⭐ dorés +3 %" },
   supreme:   { type:"supreme", label:"🌌 +5 % de brainrot dollars ramassées ET +0,5 s de calme", short:"🌌 brainrot dollars + calme" },
-  marius:    { type:"calm",    label:"👑 +0,5 s de calme à chaque attrapage", short:"👑 +0,5 s calme" }
+  marius:    { type:"calm",    label:"👑 +0,5 s de calme à chaque attrapage", short:"👑 +0,5 s calme" },
+  trippi:    { type:"magnet",  label:"🧲 Rayon de ramassage des brainrot dollars +0,6", short:"🧲 brainrot dollars +0,6" },
+  bobrito:   { type:"coins",   label:"💵 +5 % de brainrot dollars ramassées (1 bonus toutes les 20)", short:"💵 +5 % brainrot dollars" },
+  spijuniro: { type:"perfect", label:"🎯 Capture parfaite : +5 💵 en plus", short:"🎯 parfait +5 💵" },
+  bombombini:{ type:"lasso",   label:"🪢 Cercle de lasso +5 % plus grand", short:"🪢 lasso +5 %" }
 };
 var BABY_SHORT = { tung:"Tung", tralala:"Tralalero", lirili:"Lirili", bomba:"Bombardiro",
   giraffa:"Giraffa", cappu:"Cappuccino", ballerina:"Ballerina", chimpa:"Chimpanzini",
-  patapim:"Patapim", boneca:"Boneca", frigo:"Frigo", vaca:"La Vaca", supreme:"Suprême", marius:"Marius" };
-var BABY_FLY = { bomba:true, vaca:true, supreme:true, marius:true };   // ceux-là volent/flottent
+  patapim:"Patapim", boneca:"Boneca", frigo:"Frigo", vaca:"La Vaca", supreme:"Suprême", marius:"Marius",
+  trippi:"Trippi", bobrito:"Bobrito", spijuniro:"Spijuniro", bombombini:"Bombombini" };
+var BABY_FLY = { bomba:true, vaca:true, supreme:true, marius:true, bombombini:true };   // ceux-là volent/flottent
 var sidekickId = null;
 try { sidekickId = localStorage.getItem("rodeoBrainrotSidekick") || null; } catch(e){}
 function saveSidekick(){ try{ localStorage.setItem("rodeoBrainrotSidekick", sidekickId || ""); }catch(e){} }
@@ -10099,10 +10104,15 @@ function markZooVisited(){
 // incluse au code de sauvegarde et effacée par la réinitiali-
 // sation) ; fermable au ✕ ou au bouton, relisible depuis
 // À propos (réglages) sans réécrire la clé.
-var NEWS_VERSION = "v44", NEWS_SEEN_KEY = "rodeoBrainrotNewsSeen";
+var NEWS_VERSION = "v45", NEWS_SEEN_KEY = "rodeoBrainrotNewsSeen";
 var NEWS_DAY_ITEMS = [
-  ["🗺️ Bug des barrières corrigé", "avant les grandes barrières de mètres (1 000 m, 1 500 m…), il y avait un côté invisible qui bloquait le joueur, avec un grand trou sombre rayé sous la map et une ligne pâle au bord. C'est réparé : les murs du canyon sont visibles et continus des deux côtés, partout."],
-  ["🐙 Intro inchangée", "l'animation du début reste exactement comme tu l'aimes, on n'y a pas touché."],
+  ["🐙 Intro réparée", "l'animation sqwidy game studio du début démarre et se termine proprement, sans coupure."],
+  ["🎥 Caméra décalée", "la caméra est décalée à droite comme dans le vrai Rodeo Stampede, pour mieux voir la piste devant toi."],
+  ["✨ Nouveaux modèles", "les brainrot ont été refaits en style miniature, avec une nouvelle miniature dans les menus."],
+  ["🆕 4 nouveaux brainrot", "Trippi Troppi, Bobrito Bandito, Spijuniro Golubiro et Bombombini Gusini rejoignent la course, chacun avec son bébé compagnon."],
+  ["🎬 Animations partout", "les brainrot sauvages et ta monture bougent beaucoup plus : course, ailes, queues et têtes animées."],
+  ["🧠 IA sauvage", "les brainrot sauvages réagissent mieux : ils fuient, se regroupent et évitent les obstacles."],
+  ["🗺️ Piste qui se sépare", "parfois la map se sépare en deux chemins : choisis ton côté !"],
   ["💾 Sauvegarde intacte", "record, pièces, Marius, zoo 3D, navigation : tout est gardé comme avant."]
 ];
 function newsSeenVersion(){
@@ -10116,8 +10126,8 @@ function renderNewsDay(force){
   var box = $("newsDayBox"); if(!box) return;
   if(!force && newsSeenVersion() === NEWS_VERSION){ box.innerHTML = ""; box.style.display = "none"; return; }
   var html = '<div class="newsDay"><button type="button" class="ndClose" id="newsDayClose" aria-label="Fermer les nouveautés du jour">✕</button>' +
-    "<h3>🆕 V44 : BUG DES BARRIÈRES CORRIGÉ !</h3>" +
-    '<div class="ndSub">Salut <b>' + escHtml(riderName) + '</b> ! Le terrain avant les grandes barrières de mètres est réparé : murs visibles des deux côtés, plus de trou buggé sous la map.</div>' +
+    "<h3>🆕 V45 : 4 NOUVEAUX BRAINROT !</h3>" +
+    '<div class="ndSub">Salut <b>' + escHtml(riderName) + '</b> ! Intro réparée, caméra décalée, nouveaux modèles et 4 nouveaux brainrot à apprivoiser.</div>' +
     '<ul class="ndList">';
   for(var i=0;i<NEWS_DAY_ITEMS.length;i++)
     html += '<li class="ndItem"><b>' + NEWS_DAY_ITEMS[i][0] + ' :</b> ' + NEWS_DAY_ITEMS[i][1] + '</li>';
