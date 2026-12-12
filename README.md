@@ -1,19 +1,15 @@
 # Rodeo Brainrot
 
-Jeu Rodeo Brainrot (Bêta v47.0) par sqwidy game studio. Jouable sur le web : https://sqwidy-goil.github.io/game-box-beta-/
+Jeu Rodeo Brainrot (Bêta v77.0) par sqwidy game studio. Jouable sur le web : https://sqwidy-goil.github.io/game-box-beta-/
 
-Nouveautés v47 : option pour revivre enlevée (mort = écran de fin
-direct), et chaque modèle de brainrot revérifié un par un d'après
-les images de référence sur Internet puis corrigé (Trippi Troppi
-vrai chat-crevette tie-dye, Brr Brr Patapim chapeau doré et Slim
-la grenouille bleue, La Vaca Saturno planète bleue à gros anneau
-doré, Bobrito Bandito trench orange-marron et lunettes de soleil,
-Bombombini Gusini grenades et grosse tête d'oie, Bombardiro
-hélices à bouts jaunes, verrière et bombe sous le ventre, Lirili
-Larila défenses et grosse fleur, Cappuccino Assassino cape et
-paille, Spijuniro Golubiro pois jaunes, chemise et cravate, Tung
-Tung grosse batte, Tralalero bleu plus clair, Ballerina rubans
-de pointes, Chimpanzini museau rose-rouge, Boneca Ambalabu tête
-jaune-vert et gros yeux, Frigo Camelo grosse tête de chameau,
-Giraffa Celeste). Visionneur de collection en vue avant 3/4.
-Sauvegarde intacte.
+La grande nuit (v48 → v77) : rendu refait (shaders, eau brillante
+avec reflets du soleil, écume et rivières de lave/glace, ciel,
+lumière et ombres), modèles de brainrot ultra détaillés avec
+textures (fourrure, écailles, bois, tissu, métal), savane saturée
+comme la miniature, map et biomes enrichis (transitions douces,
+ponts, chemins qui se séparent, points de repère), zoo 3D premium
+(visiteurs, cascades, îles flottantes, panneaux), interface claire
+et premium, sons et musique retravaillés, économie et missions
+équilibrées, ouverture du jeu plus rapide et fluidité adaptée au
+téléphone. Sauvegarde intacte, code Marius, pièce B, intro vidéo,
+pas de revivre, pas de fantômes, HUD Menu / pièces / Pause.
