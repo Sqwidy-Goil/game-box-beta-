@@ -1,15 +1,16 @@
 # Rodeo Brainrot
 
-Jeu Rodeo Brainrot (Bêta v77.0) par sqwidy game studio. Jouable sur le web : https://sqwidy-goil.github.io/game-box-beta-/
+Jeu Rodeo Brainrot (Bêta v78.0) par sqwidy game studio. Jouable sur le web : https://sqwidy-goil.github.io/game-box-beta-/
 
-La grande nuit (v48 → v77) : rendu refait (shaders, eau brillante
-avec reflets du soleil, écume et rivières de lave/glace, ciel,
-lumière et ombres), modèles de brainrot ultra détaillés avec
-textures (fourrure, écailles, bois, tissu, métal), savane saturée
-comme la miniature, map et biomes enrichis (transitions douces,
-ponts, chemins qui se séparent, points de repère), zoo 3D premium
-(visiteurs, cascades, îles flottantes, panneaux), interface claire
-et premium, sons et musique retravaillés, économie et missions
-équilibrées, ouverture du jeu plus rapide et fluidité adaptée au
-téléphone. Sauvegarde intacte, code Marius, pièce B, intro vidéo,
-pas de revivre, pas de fantômes, HUD Menu / pièces / Pause.
+v78 LOW-POLY PROPRE, d'après les captures Rodeo Stampede de goil :
+sol pâle fissuré généré par biome, bordures terracotta en marches
+plates, beaucoup plus d'arbres, brainrot en couleurs plates
+facettées (flat shading, fini l'ultra-détaillé), moins de brainrot,
+piste plus large qui se rétrécit parfois, plus d'obstacles
+rochers/arbres, espèces par zone progressive, caméra troisième
+personne à droite plus haute (cavalier bas-gauche), rebond/
+squash à l'atterrissage sur un brainrot, intro vidéo sqwidy sans
+son avec barre de chargement en bas, tutoriel de départ grisé
+« Maintiens appuyé », arc-en-ciel retiré, fluidité améliorée.
+Sauvegarde intacte, code Marius, pièce B, zoo 3D, navigation,
+musique, pas de revivre, pas de fantômes, HUD minimal.

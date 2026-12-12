@@ -2,7 +2,7 @@
 // The old v0.3 game registered a service worker that keeps serving the
 // cached old version. This worker replaces it: on activate it clears
 // every cache, unregisters itself and reloads open pages so visitors
-// get the current game (Beta v77) straight from the network.
+// get the current game (Beta v78) straight from the network.
 self.addEventListener('install', function () {
   self.skipWaiting();
 });
