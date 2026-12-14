@@ -1,32 +1,16 @@
-# Brainrot Run — prototype 3D
+# Rodeo Brainrot
 
-Petit runner 3D original, conçu pour Safari sur iPhone et pour les navigateurs de bureau.
+Jeu Rodeo Brainrot (Bêta v78.0) par sqwidy game studio. Jouable sur le web : https://sqwidy-goil.github.io/game-box-beta-/
 
-## Jouer
-
-- **Sur iPhone/iPad :** maintiens le doigt sur le jeu et glisse à gauche/droite pour diriger. Relâche pour bondir, puis retouche l'écran pour attraper une autre créature.
-- **Sur ordinateur :** clique/maintiens et déplace la souris pour diriger. Relâche pour bondir, puis reclique pour attraper. Les flèches ou A/D permettent aussi de diriger ; Espace permet de bondir/attraper.
-- Évite les arbres, rochers, cristaux et barrières.
-- Change de Brainrot avant que la jauge de colère de ta monture soit pleine.
-
-## Mise en ligne sur GitHub Pages
-
-1. Crée un dépôt GitHub.
-2. Ajoute **tous** les fichiers de ce dossier à la racine du dépôt (`index.html`, `style.css`, `main.js`, `models.js`).
-3. Dans **Settings → Pages**, choisis la branche principale et le dossier `/ (root)`.
-4. Ouvre l'adresse GitHub Pages fournie.
-
-Le prototype charge Three.js depuis jsDelivr : une connexion Internet est nécessaire au premier chargement et pendant le jeu.
-
-## Fichiers
-
-- `index.html` : structure et HUD minimal.
-- `style.css` : présentation responsive mobile.
-- `main.js` : boucle de jeu, caméra, déplacements, collisions, commandes tactiles/clavier.
-- `models.js` : modèles 3D procéduraux des quatre Brainrots et des obstacles.
-
-Les personnages et décors sont assemblés en géométrie 3D dans le code. Aucune image de personnage ni aucun modèle du jeu Rodeo Stampede n'est réutilisé.
-
-## Limites de cette première version
-
-C'est un prototype jouable : il n'inclut pas encore de zoo, boutique, progression sauvegardée, sons, menus avancés ou IPA natif. Un IPA demanderait un projet iOS natif et une compilation/signature séparées ; GitHub Pages est la voie directe pour tester cette version sur iPhone.
+v78 LOW-POLY PROPRE, d'après les captures Rodeo Stampede de goil :
+sol pâle fissuré généré par biome, bordures terracotta en marches
+plates, beaucoup plus d'arbres, brainrot en couleurs plates
+facettées (flat shading, fini l'ultra-détaillé), moins de brainrot,
+piste plus large qui se rétrécit parfois, plus d'obstacles
+rochers/arbres, espèces par zone progressive, caméra troisième
+personne à droite plus haute (cavalier bas-gauche), rebond/
+squash à l'atterrissage sur un brainrot, intro vidéo sqwidy sans
+son avec barre de chargement en bas, tutoriel de départ grisé
+« Maintiens appuyé », arc-en-ciel retiré, fluidité améliorée.
+Sauvegarde intacte, code Marius, pièce B, zoo 3D, navigation,
+musique, pas de revivre, pas de fantômes, HUD minimal.
