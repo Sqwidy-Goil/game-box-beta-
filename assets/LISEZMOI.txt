@@ -1,0 +1,42 @@
+LISEZMOI — Pack d'assets V2 (savane, vrais animaux, zéro brainrot)
+
+OU DEZIPPER
+1. Ouvre ton dossier du jeu : C:\Users\berna\OneDrive\safari game box
+2. Dézippe ce fichier ZIP dedans. Tu dois obtenir un dossier "assets" rempli
+   (si Windows demande de fusionner/remplacer le dossier assets vide, dis oui).
+3. Vérifie que tu vois : assets/animaux-animes, assets/animaux-realistes-statiques,
+   assets/decor, assets/textures, assets/ciel, assets/CREDITS.md
+
+CE QU'IL Y A DEDANS (tout en CC0, publiable sur ton GitHub public)
+- animaux-animes/ : zèbre, lion, éléphant, autruche, hippopotame, rhinocéros
+  ANIMÉS (clips idle / walk / attack / dead) mais style low-poly.
+- animaux-realistes-statiques/ : buffle, zèbre, autruche, lion, girafe, éléphant
+  RÉALISTES mais STATIQUES (pas d'animation). Il faudra les rigger ou les
+  animer par code (rebond, balancement) pour les chevaucher.
+- decor/ : acacia de savane, baobab, herbe réaliste (herbe/herbe.gltf + ses textures),
+  enclos savane pour le zoo.
+- textures/ : 3 sols PBR 1K (sol sec savane, terre rouge craquelée, sable),
+  chacun avec diffuse.jpg, normal.jpg, roughness.jpg.
+- ciel/ : ciel-savane-1k.hdr, ciel/lumière HDRI 1K.
+- CREDITS.md : la source et la licence de chaque fichier. Garde-le dans le jeu.
+
+QUOI DIRE A GEMMA (copie-colle)
+"Les assets sont maintenant dans le dossier assets/. Inspecte-les, lis
+assets/CREDITS.md, et branche-les dans le jeu : textures PBR 1K pour le sol,
+HDRI pour le ciel et la lumière, acacia/baobab/herbe/enclos pour le décor.
+Attention : les animaux réalistes sont STATIQUES (aucune animation), les
+animaux animés sont low-poly. Dis-moi clairement quelle option tu prends
+pour les montures : animer les réalistes par code, ou utiliser les animés
+low-poly en attendant. Vérifie les échelles (les modèles Mint font environ
+2 m de haut tels quels, il faut les redimensionner). Teste que tout se charge
+sans erreur et que ça reste fluide sur iPhone. Ne publie rien sur GitHub
+tant que je ne dis pas publie."
+
+CE QUI MANQUE ENCORE (honnête)
+- Aucun animal réaliste + animé en CC0/CC BY publiable n'a été trouvé.
+  C'est le vrai point dur de la V2.
+- Pas de buffle ni de girafe animés (même en low-poly) dans ce pack.
+- Pas de rochers/tronc obstacle réalistes légers : les rochers Poly Haven
+  faisaient 4 a 5 Mo pièce, trop lourds pour iPhone. A ajouter plus tard
+  en version décimée si besoin.
+- intro.mp4 n'est pas dedans : c'est ta vidéo, à mettre toi-même dans assets/.
