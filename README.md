@@ -1,11 +1,32 @@
-# Rodeo Stampede V2
+# Brainrot Run — prototype 3D
 
-Nouvelle version par sqwidy game studio : vrais animaux, zéro brainrot.
-Savane réaliste (textures PBR Poly Haven CC0), acacias, montures animées
-(zèbre, autruche, lion, éléphant, hippopotame, rhinocéros).
-Contrôles : maintenir = tenir, relâcher = sauter, glisser = diriger,
-en l'air appuyer = lasso. Colère en points. Jouable :
-https://sqwidy-goil.github.io/game-box-beta-/
+Petit runner 3D original, conçu pour Safari sur iPhone et pour les navigateurs de bureau.
 
-L'ancienne bêta v78 est sauvegardée dans la branche beta-v78-sauvegarde.
-Assets CC0, voir CREDITS.md.
+## Jouer
+
+- **Sur iPhone/iPad :** maintiens le doigt sur le jeu et glisse à gauche/droite pour diriger. Relâche pour bondir, puis retouche l'écran pour attraper une autre créature.
+- **Sur ordinateur :** clique/maintiens et déplace la souris pour diriger. Relâche pour bondir, puis reclique pour attraper. Les flèches ou A/D permettent aussi de diriger ; Espace permet de bondir/attraper.
+- Évite les arbres, rochers, cristaux et barrières.
+- Change de Brainrot avant que la jauge de colère de ta monture soit pleine.
+
+## Mise en ligne sur GitHub Pages
+
+1. Crée un dépôt GitHub.
+2. Ajoute **tous** les fichiers de ce dossier à la racine du dépôt (`index.html`, `style.css`, `main.js`, `models.js`).
+3. Dans **Settings → Pages**, choisis la branche principale et le dossier `/ (root)`.
+4. Ouvre l'adresse GitHub Pages fournie.
+
+Le prototype charge Three.js depuis jsDelivr : une connexion Internet est nécessaire au premier chargement et pendant le jeu.
+
+## Fichiers
+
+- `index.html` : structure et HUD minimal.
+- `style.css` : présentation responsive mobile.
+- `main.js` : boucle de jeu, caméra, déplacements, collisions, commandes tactiles/clavier.
+- `models.js` : modèles 3D procéduraux des quatre Brainrots et des obstacles.
+
+Les personnages et décors sont assemblés en géométrie 3D dans le code. Aucune image de personnage ni aucun modèle du jeu Rodeo Stampede n'est réutilisé.
+
+## Limites de cette première version
+
+C'est un prototype jouable : il n'inclut pas encore de zoo, boutique, progression sauvegardée, sons, menus avancés ou IPA natif. Un IPA demanderait un projet iOS natif et une compilation/signature séparées ; GitHub Pages est la voie directe pour tester cette version sur iPhone.
