@@ -1,16 +1,11 @@
-# Rodeo Brainrot
+# Rodeo Stampede V2
 
-Jeu Rodeo Brainrot (Bêta v78.0) par sqwidy game studio. Jouable sur le web : https://sqwidy-goil.github.io/game-box-beta-/
+Nouvelle version par sqwidy game studio : vrais animaux, zéro brainrot.
+Savane réaliste (textures PBR Poly Haven CC0), acacias, montures animées
+(zèbre, autruche, lion, éléphant, hippopotame, rhinocéros).
+Contrôles : maintenir = tenir, relâcher = sauter, glisser = diriger,
+en l'air appuyer = lasso. Colère en points. Jouable :
+https://sqwidy-goil.github.io/game-box-beta-/
 
-v78 LOW-POLY PROPRE, d'après les captures Rodeo Stampede de goil :
-sol pâle fissuré généré par biome, bordures terracotta en marches
-plates, beaucoup plus d'arbres, brainrot en couleurs plates
-facettées (flat shading, fini l'ultra-détaillé), moins de brainrot,
-piste plus large qui se rétrécit parfois, plus d'obstacles
-rochers/arbres, espèces par zone progressive, caméra troisième
-personne à droite plus haute (cavalier bas-gauche), rebond/
-squash à l'atterrissage sur un brainrot, intro vidéo sqwidy sans
-son avec barre de chargement en bas, tutoriel de départ grisé
-« Maintiens appuyé », arc-en-ciel retiré, fluidité améliorée.
-Sauvegarde intacte, code Marius, pièce B, zoo 3D, navigation,
-musique, pas de revivre, pas de fantômes, HUD minimal.
+L'ancienne bêta v78 est sauvegardée dans la branche beta-v78-sauvegarde.
+Assets CC0, voir CREDITS.md.
