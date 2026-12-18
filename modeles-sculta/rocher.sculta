@@ -1,0 +1,4 @@
+# Rocher de savane organique (Sculta)
+_base = icosphere(1.0, subdiv=2) | scale(1.35, 1.0, 0.78) | subsurf(levels=1)
+_bosses = [icosphere(0.42, subdiv=1) | move(0.75, 0.35, 0.25), icosphere(0.34, subdiv=1) | move(-0.8, -0.3, 0.18), icosphere(0.28, subdiv=1) | move(0.1, -0.75, 0.3)]
+rocher = union([_base] + _bosses) | mat("pierre", color=(0.52, 0.46, 0.4), roughness=0.95) | smooth(angle=40)

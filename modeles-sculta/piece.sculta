@@ -1,0 +1,5 @@
+# Piece doree B barre (Sculta)
+_disque = cyl(0.5, 0.09, segs=48, axis=z)
+_bord = torus(0.42, 0.045, segs=48, rings=12) | move(0,0,0.045)
+_lettre = text3d("B", height=0.55, depth=0.05) | move(-0.18,-0.27,0.045)
+piece = union([_disque,_bord,_lettre]) | mat("or", color=(0.98,0.78,0.25), metallic=0.85, roughness=0.28) | smooth(angle=40)
