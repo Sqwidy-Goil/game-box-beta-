@@ -1,115 +1,76 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Rodeo V2 — Assets intégrés — sqwidy game studio</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#87b5d6;font-family:system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}#c{width:100%;height:100%;display:block}.hud{position:fixed;top:calc(10px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;color:#fff;font-weight:800;text-shadow:0 2px 4px #0008;pointer-events:none;font-size:20px}#dots{position:fixed;top:calc(46px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-size:22px;letter-spacing:4px;color:#ffd23f;text-shadow:0 2px 3px #0009;pointer-events:none}#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0006;color:#fff;text-align:center;padding:20px}#msg h1{font-size:42px;margin:0 0 8px}#msg p{font-size:19px;margin:4px 0}#msg button{margin-top:18px;font-size:24px;font-weight:800;padding:14px 42px;border:0;border-radius:999px;background:#ffb703;color:#3a2400}#load{position:fixed;left:10%;right:10%;bottom:40px;height:10px;background:#fff5;border-radius:99px;overflow:hidden}#bar{height:100%;width:0;background:#7b2cbf;transition:width .2s}.hb{pointer-events:auto;font-size:18px;border:0;border-radius:12px;padding:6px 10px;background:#0007;color:#fff}#coll{margin-top:12px;font-size:16px;line-height:1.5}</style></head>
-<body><canvas id="c"></canvas><div class="hud"><span id="dist">0 m</span><span><button id="btnMenu" class="hb">☰</button> <button id="btnPause" class="hb">⏸</button> <button id="btnMusic" class="hb">🔇</button></span><span id="coins">🪙 0</span></div><div id="dots"></div>
-<div id="msg"><h1>🤠 Rodeo V2 — assets intégrés</h1><p>sqwidy game studio</p><p id="sub">Chargement des animaux…</p><button id="play" disabled>JOUER</button><div id="coll"></div></div><div id="load"><div id="bar"></div></div>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import*as SkeletonUtils from'three/addons/utils/SkeletonUtils.js';
-const $=id=>document.getElementById(id);
-async function fetchText(p){const r=await fetch(p);if(!r.ok)throw new Error(p+' HTTP '+r.status);return r.text()}
-async function b64url(p,mime){const t=await fetchText(p);const bin=atob(t.replace(/\s/g,''));const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:mime}))}
-const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x87b5d6);scene.fog=new THREE.Fog(0xcfe3ee,60,190);
-const camera=new THREE.PerspectiveCamera(58,1,.1,400);
-function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
-const sun=new THREE.DirectionalLight(0xffe3b3,2.6);sun.position.set(18,30,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-15;scene.add(sun,sun.target);scene.add(new THREE.HemisphereLight(0xbfe3ff,0xc9a06a,1.1));
-let ground,groundMat;
-const SPECIES=[['zebre-anime',1.55,11],['autruche-animee',1.9,13],['lion-anime',1.45,12],['elephant-anime',2.3,9],['hippopotame-anime',1.8,10],['rhinoceros-anime',2.0,10]];
-const models={},mixers=[];let acacia=null,loaded=0;const total=SPECIES.length+3;
-function prog(){$('bar').style.width=(++loaded/total*100)+'%'}
-const loader=new GLTFLoader();
-async function loadGLB(name,path){const u=await b64url(path,'model/gltf-binary');const g=await loader.loadAsync(u);prog();return g}
-function prep(g,targetH){const s=g.scene;s.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});const box=new THREE.Box3().setFromObject(s);const size=box.getSize(new THREE.Vector3());const k=targetH/Math.max(size.y,.001);s.scale.setScalar(k);s.userData.h=targetH;s.userData.len=size.z*k;return s}
-function cloneAnimal(name){const src=models[name];const c=SkeletonUtils.clone(src.scene);const h=SPECIES.find(s=>s[0]===name)[1];prep({scene:c},h);const mix=new THREE.AnimationMixer(c);const clip=src.animations.find(a=>/walk|run/i.test(a.name))||src.animations[0];if(clip)mix.clipAction(clip).play();mixers.push(mix);c.userData.mix=mix;return c}
-// cowboy simple
-function cowboy(){const g=new THREE.Group();const m=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
-const body=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.45,4,10),m(0x2266cc));body.position.y=.55;
-const head=new THREE.Mesh(new THREE.SphereGeometry(.24,16,12),m(0xf2c49b));head.position.y=1.12;
-const hat=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.06,20),m(0x8a5a2b));hat.position.y=1.3;
-const top=new THREE.Mesh(new THREE.CylinderGeometry(.24,.26,.22,16),m(0x8a5a2b));top.position.y=1.42;
-const legL=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.4,4,8),m(0x334));legL.position.set(-.3,.05,.1);legL.rotation.z=.7;
-const legR=legL.clone();legR.position.x=.3;legR.rotation.z=-.7;
-g.add(body,head,hat,top,legL,legR);g.traverse(o=>o.castShadow=true);return g}
-const rider=cowboy();scene.add(rider);
-// lasso
-const lassoMat=new THREE.LineBasicMaterial({color:0xffffff});let lassoLine=null,lassoT=0;
-const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let state='menu',dist=0,coins=0,speed=0,anger=0,angerMax=8,holding=false,air=false,vy=0,px=0,targetX=0,bounce=0,score=+store.get('rodeoV2best',0)||0;
-let mount=null,mountName=null;const animals=[],trees=[],walls=[];
-function spawnAnimal(z){const sp=SPECIES[Math.min(SPECIES.length-1,Math.floor(Math.random()*Math.min(SPECIES.length,2+dist/350)))];const a=cloneAnimal(sp[0]);a.position.set((Math.random()*2-1)*6.5,0,z);a.rotation.y=Math.PI;a.userData={name:sp[0],h:sp[1],sp:sp[2]+Math.random()*2};scene.add(a);animals.push(a);return a}
-function spawnTree(z){if(!acacia)return;const t=acacia.clone(true);const side=Math.random()<.5?-1:1;t.position.set(side*(11+Math.random()*9),0,z);t.rotation.y=Math.random()*6.28;const s=.8+Math.random()*.7;t.scale.multiplyScalar(s);scene.add(t);trees.push(t)}
-function setMount(a){if(mount&&mount!==a)mount.scale.y=mount.scale.x;mount=a;mountName=a.userData.name;anger=0;angerMax=6+Math.random()*5;air=false;vy=0;bounce=1}
-function start(){dist=0;coins=0;px=0;targetX=0;speed=13;holding=false;air=false;vy=0;paused=false;$('btnPause').textContent='⏸';animals.forEach(a=>{scene.remove(a);if(a.userData.mix){const i=mixers.indexOf(a.userData.mix);if(i>=0)mixers.splice(i,1)}});animals.length=0;trees.forEach(t=>scene.remove(t));trees.length=0;
-const first=spawnAnimal(0);first.position.x=0;setMount(first);addColl(first.userData.name);for(let i=1;i<7;i++)spawnAnimal(-25-i*22-Math.random()*10);for(let i=0;i<14;i++)spawnTree(-i*16-Math.random()*8);
-state='run';$('msg').style.display='none';$('load').style.display='none'}
-function gameOver(){if(state!=='run')return;state='over';holding=false;dragX=null;$('dots').textContent='';score=Math.max(score,Math.floor(dist));store.set('rodeoV2best',score);
-$('msg').style.display='flex';$('msg').querySelector('h1').textContent='💥 Éjecté !';$('sub').textContent=Math.floor(dist)+' m — record : '+score+' m';$('play').textContent='REJOUER';$('play').disabled=false}
-
-let paused=false,musicOn=false,audio=null;
-async function toggleMusic(){try{if(!audio){const parts=await Promise.all([0,1,2,3,4,5,6,7].map(i=>fetchText('assets/music.b64.'+i)));const bin=atob(parts.join('').replace(/\s/g,''));const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);audio=new Audio(URL.createObjectURL(new Blob([a],{type:'audio/mpeg'})));audio.loop=true}
-musicOn=!musicOn;$('btnMusic').textContent=musicOn?'🔊':'🔇';if(musicOn)await audio.play();else audio.pause()}catch(e){musicOn=false;$('btnMusic').textContent='🔇'}}
-$('btnMusic').onclick=e=>{e.stopPropagation();toggleMusic()};
-$('btnPause').onclick=e=>{e.stopPropagation();if(state==='run'){paused=!paused;$('btnPause').textContent=paused?'▶':'⏸'}};
-$('btnMenu').onclick=e=>{e.stopPropagation();if(state==='run'||state==='over'){state='menu';paused=false;holding=false;dragX=null;$('dots').textContent='';$('msg').style.display='flex';$('msg').querySelector('h1').textContent='🤠 Rodeo V2 — assets intégrés';$('sub').textContent='Assets V2 intégrés : vrais animaux animés, acacias et textures savane.';$('play').textContent='JOUER';$('play').disabled=false;showColl()}};
-function showColl(){const c=store.get('rodeoV2coll',[]);const names={'zebre-anime':'🦓 Zèbre','autruche-animee':'🪶 Autruche','lion-anime':'🦁 Lion','elephant-anime':'🐘 Éléphant','hippopotame-anime':'🦛 Hippopotame','rhinoceros-anime':'🦏 Rhinocéros'};$('coll').innerHTML='<b>Collection :</b> '+(c.length?c.map(x=>names[x]||x).join(' · '):'attrape des animaux au lasso !')}
-function addColl(n){const c=store.get('rodeoV2coll',[]);if(!c.includes(n)){c.push(n);store.set('rodeoV2coll',c)}}
-$('play').onclick=()=>{if(state!=='load')start()};
-// contrôles Rodeo Stampede : maintenir = tenir, relâcher = sauter, glisser = diriger, en l'air appuyer = lasso
-let dragX=null;
-for(const id of['btnMenu','btnPause','btnMusic','play'])$(id).addEventListener('pointerdown',e=>e.stopPropagation());
-addEventListener('pointerdown',e=>{if(state!=='run'||paused)return;holding=true;dragX=e.clientX;
-if(air){ // lasso : animal le plus proche devant
- let best=null,bd=1e9;for(const a of animals){if(a===mount)continue;const dz=mount.position.z-a.position.z;if(dz>2&&dz<34){const d=Math.abs(a.position.x-px)+dz*.25;if(d<bd){bd=d;best=a}}}
- if(best){lassoT=.45;const pts=[new THREE.Vector3(px,rider.position.y+1.2,mount.position.z),best.position.clone().add(new THREE.Vector3(0,best.userData.h,0))];
-  if(lassoLine)scene.remove(lassoLine);lassoLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lassoMat);scene.add(lassoLine);
-  px=best.position.x;targetX=px;setMount(best);addColl(best.userData.name);coins+=5;}}});
-addEventListener('pointermove',e=>{if(dragX===null||state!=='run'||paused)return;targetX=THREE.MathUtils.clamp(targetX+(e.clientX-dragX)*.045,-7.5,7.5);dragX=e.clientX});
-addEventListener('pointerup',()=>{dragX=null;if(state!=='run'||!holding)return;holding=false;
-if(!air){air=true;vy=8.5;anger=0}});
-addEventListener('pointercancel',()=>{dragX=null;holding=false});
-addEventListener('contextmenu',e=>e.preventDefault());
-const clock=new THREE.Clock();
-function tick(){requestAnimationFrame(tick);const dt=Math.min(clock.getDelta(),.05);const t=clock.elapsedTime;
-if(!paused)mixers.forEach(m=>m.update(dt*(state==='run'?1.4:.6)));
-if(state==='run'&&mount&&!paused){
- speed=Math.min(24,13+dist*.006);dist+=speed*dt;px+=(targetX-px)*Math.min(1,dt*7);
- if(!air){anger+=dt*(holding?.55:1.15);if(anger>=angerMax){air=true;vy=9;holding=false;anger=0}}
- const mz=mount.position.z;
- if(air){vy-=22*dt;rider.position.y+=vy*dt;mount.position.z-=speed*dt*.75;rider.position.z-=speed*dt*.92;rider.position.x+=(px-rider.position.x)*Math.min(1,dt*6);
- }else{mount.position.z-=speed*dt;rider.position.y=mount.userData.h*.82+Math.abs(Math.sin(t*9))*.07;
- mount.position.x+=(px-mount.position.x)*Math.min(1,dt*8);
- rider.position.x=mount.position.x;rider.position.z=mount.position.z;}
- const sq=bounce>0?1-Math.sin(Math.min(1,1-bounce)*Math.PI)*.18:1;mount.scale.y=mount.scale.x*sq;if(bounce>0)bounce-=dt*3.2;
- for(const a of animals){if(a===mount)continue;a.position.z-=a.userData.sp*dt;
-   if(a.position.z>mount.position.z+18){a.position.z=mount.position.z-150-Math.random()*60;a.position.x=(Math.random()*2-1)*6.5}}
- for(const tr of trees){if(tr.position.z>mount.position.z+20){tr.position.z=mount.position.z-190-Math.random()*40;const side=Math.random()<.5?-1:1;tr.position.x=side*(11+Math.random()*9)}}
- for(const w of walls)w.position.z=mount.position.z-90;
- if(ground){ground.position.z=mount.position.z-90;groundMat.map.offset.y=(dist*.055)%1;groundMat.normalMap.offset.y=(dist*.055)%1}
- sun.position.set(mount.position.x+18,30,mount.position.z+8);sun.target.position.copy(mount.position);
- camera.position.set(mount.position.x*.72+2.4,6.4,mount.position.z+11.5);camera.lookAt(mount.position.x*.9,1.4,mount.position.z-14);
- if(lassoT>0){lassoT-=dt;if(lassoT<=0&&lassoLine){scene.remove(lassoLine);lassoLine=null}}
- $('dist').textContent=Math.floor(dist)+' m';$('coins').textContent='🪙 '+coins;
- const dots=8,lit=Math.max(0,Math.min(dots,Math.round(anger/angerMax*dots)));$('dots').textContent='●'.repeat(lit)+'○'.repeat(dots-lit);
- // chute au sol sans monture : si en l'air trop longtemps sans lasso
- if(air&&rider.position.y<=.15)gameOver();
-}else if(mount){camera.position.set(3.2,4.5,mount.position.z+10);camera.lookAt(0,1.5,mount.position.z-8)}
-renderer.render(scene,camera)}
-(async()=>{try{
- for(const[sp]of SPECIES){models[sp]=await loadGLB(sp,'assets/'+sp+'.glb.b64')}
- const parts=await Promise.all(['aa','ab','ac','ad','ae'].map(i=>fetchText('assets/acacia.glb.b64.'+i)));const bin=atob(parts.join('').replace(/\s/g,''));const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);const ac=await loader.loadAsync(URL.createObjectURL(new Blob([arr],{type:'model/gltf-binary'})));prog();acacia=prep(ac,7);
- const du=await b64url('assets/sol-diffuse.jpg.b64','image/jpeg');prog();
- const nu=await b64url('assets/sol-normal.jpg.b64','image/jpeg');prog();
- const tl=new THREE.TextureLoader();const dif=await tl.loadAsync(du),nor=await tl.loadAsync(nu);
- [dif,nor].forEach(x=>{x.wrapS=x.wrapT=THREE.RepeatWrapping;x.repeat.set(6,40)});dif.colorSpace=THREE.SRGBColorSpace;
- groundMat=new THREE.MeshStandardMaterial({map:dif,normalMap:nor,roughness:1});
- ground=new THREE.Mesh(new THREE.PlaneGeometry(90,260),groundMat);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
- // bordures
- const wallMat=new THREE.MeshStandardMaterial({color:0xb56545,roughness:1});
- for(const sx of[-10.5,10.5]){const w=new THREE.Mesh(new THREE.BoxGeometry(3,1.6,260),wallMat);w.position.set(sx,.8,-90);w.receiveShadow=true;w.castShadow=true;scene.add(w);walls.push(w)}
- const demo=spawnAnimal(0);demo.position.x=0;mount=demo;rider.position.set(0,demo.userData.h*.82,0);
- for(let i=0;i<8;i++)spawnTree(-15-i*18);
- state='menu';$('sub').textContent='Maintiens appuyé pour tenir, relâche pour sauter, glisse pour diriger, en l\'air appuie pour le lasso !';$('play').disabled=false;$('load').style.display='none';showColl();
-}catch(e){$('sub').textContent='Erreur de chargement : '+e.message}
-tick()})();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Rodéo Réaliste — Savane</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦓</text></svg>">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#1a120b; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; touch-action:none; user-select:none; -webkit-user-select:none; }
+  #game { position:fixed; inset:0; }
+  canvas { display:block; }
+  #vignette { position:fixed; inset:0; pointer-events:none; z-index:3; background:radial-gradient(ellipse at 50% 42%, transparent 58%, rgba(26,12,4,.38) 100%); }
+  #hud { position:fixed; inset:0; pointer-events:none; z-index:5; display:none; }
+  .hudbtn { pointer-events:auto; position:absolute; top:calc(12px + env(safe-area-inset-top)); width:42px; height:42px; border-radius:13px; border:1.5px solid rgba(255,240,210,.55); background:rgba(43,26,12,.42); color:#ffe9c4; font-size:20px; font-weight:800; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px); cursor:pointer; }
+  #btnMenu { left:14px; } #btnPause { right:14px; }
+  #coins { position:absolute; top:calc(14px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:7px; background:rgba(43,26,12,.55); border:2px solid rgba(255,220,140,.8); color:#ffe9a8; font-weight:900; font-size:20px; padding:6px 16px 6px 10px; border-radius:999px; backdrop-filter:blur(4px); }
+  #coins .coinIcon { width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 32%, #ffe98a, #f2c53d 55%, #b8860b); border:2px solid #8a5f00; color:#7a5200; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  #angerDots { position:absolute; left:50%; transform:translateX(-50%); display:none; gap:5px; }
+  #angerDots span { width:13px; height:13px; border-radius:50%; background:rgba(255,255,255,.28); border:2px solid rgba(255,255,255,.75); transition:background .15s, transform .15s; }
+  #angerDots span.on { background:#ffb02e; }
+  #angerDots span.hot { background:#ff3b26; transform:scale(1.3); }
+  .panel { position:fixed; inset:0; z-index:8; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; background:linear-gradient(180deg, rgba(20,10,4,.34), transparent 34%, transparent 58%, rgba(20,10,4,.62)); }
+  .hidden { display:none !important; }
+  h1 { font-size:min(16vw,80px); line-height:.95; font-weight:950; letter-spacing:.5px; color:#fff6e0; text-shadow:0 2px 0 rgba(150,84,30,.85), 0 10px 28px rgba(60,30,6,.5); text-transform:uppercase; }
+  h1 .sub { display:block; font-size:min(6.4vw,30px); letter-spacing:4px;white-space:nowrap; color:#ffd98a; text-shadow:0 2px 0 #8a4d12, 0 6px 18px rgba(0,0,0,.6); }
+  .tagline { margin-top:14px; color:#ffe9c4; font-weight:700; font-size:min(4.6vw,19px); text-shadow:0 2px 8px rgba(0,0,0,.75); max-width:520px; }
+  .bigbtn { pointer-events:auto; margin-top:30px; max-width:86vw; border:none; cursor:pointer; color:#fff8e6; font-size:min(7vw,30px); font-weight:950; letter-spacing:1px; padding:16px 58px; border-radius:999px; background:linear-gradient(180deg,#ffb02e,#e06a14); box-shadow:0 7px 0 #8a3d08, 0 16px 34px rgba(0,0,0,.5); text-transform:uppercase; font-family:inherit; }
+  .bigbtn:active { transform:translateY(5px); box-shadow:0 2px 0 #8a3d08; }
+  .howto { margin-top:24px; color:#fff3d6; font-weight:650; font-size:min(4.2vw,16px); line-height:1.7; text-shadow:0 1px 6px rgba(0,0,0,.65); background:rgba(43,26,12,.34); padding:10px 18px; border-radius:18px; backdrop-filter:blur(5px); }
+  .howto b { color:#ffd98a; }
+  #overStats { margin-top:16px; color:#ffe9c4; font-weight:800; font-size:min(4.7vw,21px); line-height:1.65; text-shadow:0 2px 10px rgba(0,0,0,.8); }
+  #fps { position:fixed; left:10px; bottom:10px; z-index:9; color:#fff; font:700 13px monospace; text-shadow:0 1px 4px #000; display:none; }
+  #loading { position:fixed; inset:0; z-index:20; background:#1a120b; color:#ffd98a; display:flex; flex-direction:column; gap:14px; align-items:center; justify-content:center; font-weight:800; font-size:19px; }
+  .spin { width:52px; height:52px; border-radius:50%; border:6px solid rgba(255,217,138,.25); border-top-color:#ffb02e; animation:sp 0.9s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./lib/three.module.js",
+  "three/addons/": "./lib/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="game"></div>
+<div id="vignette"></div>
+<div id="hud">
+  <button class="hudbtn" id="btnMenu" aria-label="Menu">☰</button>
+  <div id="coins"><span class="coinIcon">B</span><span id="coinCount">0</span></div>
+  <button class="hudbtn" id="btnPause" aria-label="Pause">❚❚</button>
+  <div id="angerDots"></div>
+</div>
+<div class="panel" id="menu" style="justify-content:flex-start;padding-top:calc(46px + env(safe-area-inset-top));">
+  <h1>Rodéo<span class="sub">Réaliste · Savane</span></h1>
+  <div style="flex:1"></div><div class="tagline">Monte les animaux sauvages, tiens bon, et saute de dos en dos avant qu'ils s'énervent !</div>
+  <div id="menuBest" style="margin-top:8px;color:#ffd98a;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.7)"></div>
+  <button class="bigbtn" id="btnPlay">Jouer</button>
+  <div class="howto"><b>Tiens</b> ton doigt pour rester monté · <b>glisse</b> pour diriger<br><b>Relâche</b> pour sauter · <b>re-tiens</b> quand le lasso est sur un animal</div>
+</div>
+<div class="panel hidden" id="gameover">
+  <h1>Éjecté !</h1>
+  <div id="overStats"></div>
+  <button class="bigbtn" id="btnRetry">Rejouer</button>
+  <button class="bigbtn" id="btnMenu2" style="background:linear-gradient(180deg,#8a6a44,#5d4226);box-shadow:0 7px 0 #38260f,0 16px 34px rgba(0,0,0,.5);font-size:min(5.4vw,22px);padding:12px 42px;">Menu</button>
+</div>
+<div class="panel hidden" id="pausePanel">
+  <h1>Pause</h1>
+  <button class="bigbtn" id="btnResume">Reprendre</button>
+  <button class="bigbtn" id="btnPauseMenu" style="background:linear-gradient(180deg,#8a6a44,#5d4226);box-shadow:0 7px 0 #38260f,0 16px 34px rgba(0,0,0,.5);font-size:min(5.4vw,22px);padding:12px 42px;">Menu</button>
+</div>
+<div id="fps"></div>
+<div id="loading"><div class="spin"></div><div>La savane se réveille…</div></div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
