@@ -10,7 +10,13 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TEX, rnd, setSeed } from './textures.js';
 
-const M = (opts) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.92, metalness: 0.0 }, opts));
+const _mCache = new Map();
+const M = (opts) => {
+  const key = JSON.stringify(opts);
+  if (!_mCache.has(key))
+    _mCache.set(key, new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.92, metalness: 0.0 }, opts)));
+  return _mCache.get(key);
+};
 // Pelage principal : léger sheen de fourrure (MeshPhysicalMaterial).
 const P = (opts) => new THREE.MeshPhysicalMaterial(Object.assign({
   roughness: 0.9, metalness: 0.0,
@@ -56,7 +62,7 @@ const r3 = (n) => Math.round(n * 1000) / 1000;
 function ellipsoid(rx, ry, rz, mat, opts = {}) {
   const axis = opts.uv || (rz >= ry && rz >= rx ? 'z' : ry >= rx ? 'y' : 'x');
   const maxR = Math.max(rx, ry, rz);
-  const seg = opts.seg || (maxR > 0.55 ? 36 : maxR > 0.27 ? 28 : maxR > 0.13 ? 22 : maxR > 0.06 ? 16 : 12);
+  const seg = opts.seg || (maxR > 0.55 ? 28 : maxR > 0.27 ? 22 : maxR > 0.13 ? 16 : maxR > 0.06 ? 12 : 9);
   const key = ['e', r3(rx), r3(ry), r3(rz), seg, axis, opts.taperBack || 0, opts.taperFront || 0,
     opts.flatBottom || 0, opts.ridge || 0, opts.sag || 0, opts.noise ?? 0.012].join('|');
   const geo = cachedGeo(key, () => {
@@ -67,7 +73,8 @@ function ellipsoid(rx, ry, rz, mat, opts = {}) {
     const seedOff = (Math.abs(Math.sin(rx * 127.1 + ry * 311.7 + rz * 74.7)) * 40);
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i);
-      const s = 1 + noise * Math.sin(v.x * 5.1 + seedOff) * Math.sin(v.y * 4.3 + seedOff * 1.7) * Math.sin(v.z * 4.7 + seedOff * 0.6);
+      const s = 1 + noise * Math.sin(v.x * 5.1 + seedOff) * Math.sin(v.y * 4.3 + seedOff * 1.7) * Math.sin(v.z * 4.7 + seedOff * 0.6)
+        + noise * 0.55 * Math.sin(v.z * 2.2 + seedOff * 0.9 + v.y * 1.6);
       let x = v.x * rx * s, y = v.y * ry * s, z = v.z * rz * s;
       if (v.z > 0 && opts.taperBack) { const t = v.z; x *= 1 - opts.taperBack * t * t; y *= 1 - opts.taperBack * 0.7 * t * t; }
       if (v.z < 0 && opts.taperFront) { const t = -v.z; x *= 1 - opts.taperFront * t * t; y *= 1 - opts.taperFront * 0.7 * t * t; }
@@ -199,9 +206,9 @@ function eye(parent, { at, r, iris = 'irisBrown', lidMat, browMat, side = 1, yaw
   irisMesh.position.z = -r * 0.8; irisMesh.rotation.y = Math.PI;
   const cornea = ellipsoid(r * 1.04, r, r * 1.04, corneaMat, { seg: 22, noise: 0, shadow: false });
   cornea.position.z = -r * 0.1;
-  const glint = ellipsoid(r * 0.2, r * 0.2, r * 0.1, glintMat, { seg: 10, noise: 0, shadow: false });
+  const glint = ellipsoid(r * 0.13, r * 0.13, r * 0.05, glintMat, { seg: 8, noise: 0, shadow: false });
   glint.position.set(r * 0.34, r * 0.4, -r * 0.98);
-  const glint2 = ellipsoid(r * 0.09, r * 0.09, r * 0.05, glintMat, { seg: 8, noise: 0, shadow: false });
+  const glint2 = ellipsoid(r * 0.055, r * 0.055, r * 0.03, glintMat, { seg: 8, noise: 0, shadow: false });
   glint2.position.set(-r * 0.3, -r * 0.28, -r * 0.95);
   g.add(ball, irisMesh, cornea, glint, glint2);
   // Paupieres : calottes spheriques qui couvrent le haut et le bas du globe.
@@ -216,6 +223,12 @@ function eye(parent, { at, r, iris = 'irisBrown', lidMat, browMat, side = 1, yaw
   lower.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0),
     new THREE.Vector3(0, -0.94, -0.25).normalize());
   g.add(upper, lower);
+  // Bord de paupiere pigmenté + coin interne (caroncule) : lisible de pres.
+  const lidRim = new THREE.Mesh(cachedGeo(`lidrim|${r3(r)}`,
+    () => new THREE.TorusGeometry(r * 0.92, r * 0.1, 7, 24)), M({ color: '#2e2118', roughness: 0.55 }));
+  lidRim.position.z = -r * 0.52; lidRim.scale.set(1, 0.94, 0.6); g.add(lidRim);
+  add(g, r * 0.2, r * 0.26, r * 0.16, M({ color: '#6e4a3a', roughness: 0.5 }),
+    [-side * r * 0.82, -r * 0.18, -r * 0.55], null, { seg: 10, noise: 0 });
   if (brow && browMat) {
     // Arcade : bourrelet osseux au-dessus de l'oeil, legerement oblique.
     add(g, r * 1.35, r * 0.42, r * 0.85, browMat, [0, r * 1.12, -r * 0.35], [0.25, 0, side * -0.14], { seg: 16 });
@@ -250,6 +263,9 @@ function ear(parent, { at, side = 1, rx, ry, mat, innerMat, rot = [0, 0, 0], tuf
   rim.position.z = -rx * 0.16;
   rim.castShadow = true; rim.receiveShadow = true;
   g.add(rim);
+  for (let i = 0; i < 2; i++) // plis du pavillon
+    add(g, rx * (0.5 - i * 0.16), ry * 0.5, rx * 0.07, innerMat,
+      [0, ry * (0.08 - i * 0.16), -rx * (0.34 + i * 0.05)], [0.18, 0, 0], { seg: 10, noise: 0.02 });
   if (tuftMat) {
     for (let i = 0; i < 3; i++) {
       add(g, rx * 0.2, ry * 0.42, rx * 0.14, tuftMat,
@@ -314,7 +330,7 @@ function whiskers(parent, { at, side, len, n = 4, spread = 0.05 }) {
 // Pivot a la hanche/epaule. Avant : epaule + avant-bras + genou (carpe) +
 // canon + boulet + paturon + sabot. Arriere : cuisse + grasset + jarret +
 // canon + boulet + paturon + sabot. Le tendon court derriere le canon.
-function leg({ len, upperR, lowerR, mat, matLower, hoofMat, hoof = 'single', front = true, featherMat = null }) {
+function leg({ len, upperR, lowerR, mat, matLower, hoofMat, hoof = 'single', front = true, featherMat = null, nailCount = 0, foldMat = null }) {
   matLower = matLower || mat;
   const hip = new THREE.Group();
   const upperLen = len * 0.52, lowerLen = len * 0.48;
@@ -336,8 +352,18 @@ function leg({ len, upperR, lowerR, mat, matLower, hoofMat, hoof = 'single', fro
     knee.position.set(0, -upperLen * 0.98, upperR * 0.78);
   }
   hip.add(knee);
-  // Articulation (genou/jarret) bien marquee
-  add(knee, lowerR * 1.45, lowerR * 1.5, lowerR * 1.6, matLower, [0, 0, 0], null, { seg: 18 });
+  // Articulation (genou/jarret) bien marquee + rotule devant / pointe derriere
+  add(knee, lowerR * 1.45, lowerR * 1.5, lowerR * 1.6, matLower, [0, 0, 0], null, { seg: 16 });
+  if (front) add(knee, lowerR * 0.95, lowerR * 1.05, lowerR * 0.6, matLower,
+    [0, -lowerR * 0.25, -lowerR * 1.35], [0.3, 0, 0], { seg: 12 });
+  else add(knee, lowerR * 0.8, lowerR * 1.25, lowerR * 0.75, matLower,
+    [0, lowerR * 0.55, lowerR * 1.25], [-0.5, 0, 0], { seg: 12 });
+  if (foldMat) { // plis de peau au-dessus de l'articulation (elephant/rhino)
+    const fold = new THREE.Mesh(cachedGeo(`legfold|${r3(lowerR)}`,
+      () => new THREE.TorusGeometry(lowerR * 1.5, lowerR * 0.3, 8, 20)), foldMat);
+    fold.rotation.x = Math.PI / 2 - 0.18; fold.position.y = lowerR * 1.5;
+    fold.castShadow = true; fold.receiveShadow = true; knee.add(fold);
+  }
   // Canon fin et sec + tendon derriere
   const cannonLen = lowerLen * 0.78;
   add(knee, lowerR, cannonLen * 0.56, lowerR * 1.18, matLower,
@@ -365,7 +391,17 @@ function leg({ len, upperR, lowerR, mat, matLower, hoofMat, hoof = 'single', fro
       [0, footY + pasternLen * 0.34, -lowerR * 0.72], [0.16, 0, 0], 20);
     h.scale.z = 1.28;
     add(ankle, lowerR * 1.12, pasternLen * 0.2, lowerR * 1.2, matLower,
-      [0, footY + pasternLen * 0.74, -lowerR * 0.6], [0.3, 0, 0], { seg: 16 });
+      [0, footY + pasternLen * 0.74, -lowerR * 0.6], [0.3, 0, 0], { seg: 14 });
+    // Anneaux de croissance de la paroi du sabot + pince usee
+    for (let i = 0; i < 2; i++) {
+      const ring = new THREE.Mesh(cachedGeo(`hoofring|${r3(lowerR)}`,
+        () => new THREE.TorusGeometry(lowerR * 1.16, lowerR * 0.09, 6, 20)), hoofMat);
+      ring.rotation.x = Math.PI / 2 - 0.16; ring.scale.set(1, 1.28, 1);
+      ring.position.set(0, footY + pasternLen * (0.24 + i * 0.3), -lowerR * 0.72);
+      ring.receiveShadow = true; ankle.add(ring);
+    }
+    add(ankle, lowerR * 0.5, pasternLen * 0.3, lowerR * 0.4, matLower,
+      [0, footY + pasternLen * 0.72, lowerR * 0.72], [0.6, 0, 0], { seg: 10, noise: 0.05 }); // fanon
   } else if (hoof === 'cloven') {
     // Sabot fendu (buffle, girafe) : deux onglons ecartes + ergots derriere.
     for (const s of [-1, 1]) {
@@ -376,7 +412,10 @@ function leg({ len, upperR, lowerR, mat, matLower, hoofMat, hoof = 'single', fro
         [s * lowerR * 0.62, footY + pasternLen * 0.52, lowerR * 0.95], [2.5, 0, 0], 10);
     }
     add(ankle, lowerR * 1.2, pasternLen * 0.22, lowerR * 1.15, matLower,
-      [0, footY + pasternLen * 0.78, -lowerR * 0.55], [0.3, 0, 0], { seg: 16 });
+      [0, footY + pasternLen * 0.78, -lowerR * 0.55], [0.3, 0, 0], { seg: 14 });
+    // Sillon interdigital sombre entre les deux onglons
+    add(ankle, lowerR * 0.16, pasternLen * 0.4, lowerR * 1.3, hoofMat,
+      [0, footY + pasternLen * 0.36, -lowerR * 0.85], [0.22, 0, 0], { seg: 8, noise: 0, shadow: false });
   } else if (hoof === 'paw') {
     // Patte de lion : coussinet + 4 doigts + griffes a peine sorties.
     add(ankle, lowerR * 1.35, pasternLen * 0.5, lowerR * 1.9, matLower,
@@ -388,13 +427,17 @@ function leg({ len, upperR, lowerR, mat, matLower, hoofMat, hoof = 'single', fro
         { seg: 12, flatBottom: 0.45 });
       cone(ankle, lowerR * 0.13, lowerR * 0.55, hoofMat,
         [x, footY + pasternLen * 0.2, -lowerR * 3.05], [-1.85, 0, 0], 8);
+      if (i < 3) add(ankle, lowerR * 0.07, pasternLen * 0.26, lowerR * 0.6,
+        M({ color: '#5d4526', roughness: 1 }),
+        [x + lowerR * 0.36, footY + pasternLen * 0.34, -lowerR * 2.5], [0.25, 0, 0],
+        { seg: 8, noise: 0, shadow: false });
     }
   } else if (hoof === 'foot') {
     // Pied colonne (elephant, rhino) : coussinet + ongles en arc devant.
     const f = cyl(ankle, lowerR * 1.22, lowerR * 1.38, pasternLen * 0.95, matLower,
       [0, footY + pasternLen * 0.46, -lowerR * 0.35], [0.06, 0, 0], 22);
     f.scale.z = 1.16;
-    const nails = lowerR > 0.2 ? 4 : 3;
+    const nails = nailCount || (lowerR > 0.2 ? 4 : 3);
     for (let i = 0; i < nails; i++) {
       const a = (i / (nails - 1) - 0.5) * 1.7;
       add(ankle, lowerR * 0.34, pasternLen * 0.3, lowerR * 0.2, hoofMat,
@@ -424,6 +467,9 @@ function leg({ len, upperR, lowerR, mat, matLower, hoofMat, hoof = 'single', fro
       ankle.add(toe);
       cone(ankle, lowerR * 0.15, lowerR * 0.8, hoofMat,
         [x * 1.3, footY + pasternLen * 0.14, -lowerR * 3.4], [-1.8, 0, 0], 8);
+      if (i < 3) add(ankle, lowerR * 0.34, pasternLen * 0.1, lowerR * 0.85, matLower,
+        [x + lowerR * 0.42, footY + pasternLen * 0.16, -lowerR * 2.55], [0.08, 0, 0],
+        { seg: 8, flatBottom: 0.5 });
     }
   }
   if (featherMat) {
@@ -465,9 +511,12 @@ function maneLine(parent, from, to, n, size, mats, tilt = -0.62) {
   for (let i = 0; i < n; i++) {
     const t = i / (n - 1);
     const bell = 0.62 + Math.sin(Math.min(1, t * 1.12) * Math.PI) * 0.55;
-    add(parent, size * 0.16, size * bell, size * 0.44, mats[i % mats.length],
-      [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t, from[2] + (to[2] - from[2]) * t],
-      [tilt + (rnd() - 0.5) * 0.14, 0, (rnd() - 0.5) * 0.12], { seg: 10, noise: 0.05 });
+    for (const xo of [0, size * 0.09]) // double rangee decalee = epaisseur reelle
+      add(parent, size * 0.11, size * bell * (xo ? 0.86 : 1), size * 0.4, mats[(i + (xo ? 1 : 0)) % mats.length],
+        [from[0] + (to[0] - from[0]) * t + (xo ? (i % 2 ? xo : -xo) : 0),
+         from[1] + (to[1] - from[1]) * t - (xo ? size * 0.06 : 0),
+         from[2] + (to[2] - from[2]) * t + (xo ? size * 0.1 : 0)],
+        [tilt + (rnd() - 0.5) * 0.16, 0, (rnd() - 0.5) * 0.16], { seg: 8, noise: 0.06 });
   }
 }
 
@@ -510,7 +559,23 @@ function quadrupedBody(g, mat, o) {
     [backTilt - 0.12, 0, 0], { ridge: 0.34, noise: 0.012 });
   add(g, rx * 0.7, ry * 0.46, rz * 0.85, mat, [0, y + ry * 0.8, (chestZ + rumpZ) / 2 + rz * 0.08],
     [backTilt, 0, 0], { ridge: 0.4, noise: 0.012 });
+  // Muscles longs du dos de chaque cote de la colonne (sillon dorsal)
+  for (const s of [-1, 1])
+    add(g, rx * 0.34, ry * 0.34, rz * 0.8, mat,
+      [s * rx * 0.36, y + ry * 0.86, (chestZ + rumpZ) / 2 + rz * 0.06],
+      [backTilt, 0, s * 0.1], { ridge: 0.3, noise: 0.012 });
   for (const s of [-1, 1]) {
+    // Omoplate oblique plaquee sur la cage thoracique
+    add(g, rx * 0.2, ry * 0.72, rz * 0.34, mat, [s * rx * 0.92, y + ry * 0.18, chestZ + rz * 0.06],
+      [0.42, 0, s * 0.12], { noise: 0.014 });
+    // Pointe de hanche
+    add(g, rx * 0.2, ry * 0.26, rz * 0.2, mat, [s * rx * 0.88, y + ry * 0.62, rumpZ - rz * 0.28],
+      [0.2, 0, s * 0.2], { seg: 14, noise: 0.014 });
+    // Arcs de cotes a peine visibles sous la peau
+    for (let i = 0; i < 3; i++)
+      add(g, rx * 0.12, ry * 0.66, rz * 0.09, mat,
+        [s * rx * 0.97, y - ry * 0.08, chestZ + rz * (0.34 + i * 0.3)],
+        [0.34, 0, s * 0.08], { seg: 10, noise: 0.01 });
     // Epaule / triceps
     add(g, rx * 0.52, ry * 0.78, rz * 0.4, mat, [s * rx * 0.78, y - ry * 0.12, chestZ + rz * 0.02],
       [0.22, 0, s * 0.1], { noise: 0.016 });
@@ -534,7 +599,7 @@ const BUILDERS = {
     const coatLeg = coatMat('zebra', 0.85, { sheenColor: '#fff4e0', bumpScale: 0.4 });
     const dark = M({ color: '#2a2420', roughness: 0.9 });
     const white = M({ color: '#e9e2d2', roughness: 0.95 });
-    const muzzleMat = P({ color: '#4a3d31', roughness: 0.62, sheen: 0.25, sheenColor: '#cbb59a' });
+    const muzzleMat = P({ color: '#33291f', roughness: 0.55, sheen: 0.25, sheenColor: '#cbb59a' });
     const wetDark = M({ color: '#17120e', roughness: 0.38 });
     // Corps compact, cou epais, garrot marque
     const chest = quadrupedBody(g, coat, {
@@ -546,7 +611,9 @@ const BUILDERS = {
     g.add(neck);
     add(g, 0.24, 0.34, 0.4, coat, [0, 1.58, -0.72], [0.65, 0, 0], { ridge: 0.25 });
     add(g, 0.17, 0.3, 0.26, coatNeck, [0, 1.72, -1.06], [0.7, 0, 0]); // gorge
-    maneLine(g, [0, 1.78, -0.5], [0, 2.34, -1.14], 16, 0.3, [dark, white], -0.66);
+    maneLine(g, [0, 1.78, -0.5], [0, 2.34, -1.14], 26, 0.3, [dark, white], -0.66);
+    // Raie dorsale sombre le long de la colonne jusqu'a la queue
+    add(g, 0.045, 0.07, 0.92, dark, [0, 1.83, 0.18], [0.03, 0, 0], { seg: 12, noise: 0.02 });
     // Tete longue : front, chanfrein droit, museau sombre, machoire forte
     const head = new THREE.Group(); head.position.set(0, 2.1, -1.32); head.rotation.x = 0.12;
     add(head, 0.165, 0.21, 0.3, coatHead, [0, 0.02, 0.02], null, { taperFront: 0.3, ridge: 0.18 });
@@ -579,10 +646,12 @@ const BUILDERS = {
         mat: coatLeg, hoofMat: dark, hoof: 'single', front,
       });
       L.hip.position.set(x, 1.18, z); L.phase = ph; g.add(L.hip); legs.push(L);
+      // Chataigne (callosite) face interne, signature des equides
+      add(L.hip, 0.02, 0.045, 0.03, dark, [-Math.sign(x) * 0.085, -0.52, 0.05], null, { seg: 8, noise: 0 });
     }
-    const tail = tailStrands(0.82, 0.034, coatLeg, dark, 1.2, 8);
+    const tail = tailStrands(0.82, 0.034, coatLeg, dark, 1.2, 10);
     tail.position.set(0, 1.66, 1.04); g.add(tail);
-    return { group: g, head, legs, tail, ears, chest, rideY: 1.86, bodyY: 1.32, radius: 0.95, shadowRx: 0.85, shadowRz: 1.5 };
+    return { group: g, head, legs, tail, ears, chest, rideY: 2.01, bodyY: 1.32, radius: 0.95, shadowRx: 0.85, shadowRz: 1.5 };
   },
 
   giraffe() {
@@ -605,7 +674,7 @@ const BUILDERS = {
       0.29, 0.15, coatNeck, { segs: 32, radial: 20, bulge: 0.07, sx: 0.8 });
     g.add(neck);
     add(g, 0.2, 0.42, 0.34, coatNeck, [0, 2.86, -0.82], [0.62, 0, 0], { ridge: 0.25 });
-    maneLine(g, [0, 2.92, -0.44], [0, 4.36, -1.22], 17, 0.2, [dark], -0.52);
+    maneLine(g, [0, 2.92, -0.44], [0, 4.36, -1.22], 30, 0.2, [dark], -0.52);
     const head = new THREE.Group(); head.position.set(0, 4.24, -1.5); head.rotation.x = 0.1;
     add(head, 0.155, 0.2, 0.27, coatHead, [0, 0.02, 0.02], null, { taperFront: 0.28, ridge: 0.16 });
     add(head, 0.11, 0.14, 0.31, coatHead, [0, -0.08, -0.27], [0.34, 0, 0], { taperFront: 0.42, ridge: 0.28 });
@@ -616,6 +685,7 @@ const BUILDERS = {
     add(head, 0.08, 0.065, 0.14, muzzleMat, [0, -0.3, -0.38], [0.34, 0, 0]);
     nostrils(head, { at: [0, -0.22, -0.6], spread: 0.052, r: 0.03, mat: M({ color: '#3a2a1a', roughness: 0.5 }), wingMat: muzzleMat, tilt: 0.5 });
     mouth(head, { at: [0, -0.31, -0.51], width: 0.08, mat: M({ color: '#4a3420', roughness: 0.6 }), lipMat: muzzleMat });
+    add(head, 0.055, 0.045, 0.09, muzzleMat, [0, -0.27, -0.58], [0.7, 0, 0], { seg: 12 }); // levre superieure prehensile
     const ears = [];
     for (const s of [-1, 1]) {
       eye(head, { at: [s * 0.135, 0.07, -0.13], r: 0.044, side: s, yaw: 0.9, lidMat: coatHead, browMat: coatHead, lashes: 7 });
@@ -643,7 +713,7 @@ const BUILDERS = {
     }
     const tail = tailStrands(1.08, 0.032, coatLeg, dark, 1.3, 8);
     tail.position.set(0, 2.54, 1.06); g.add(tail);
-    return { group: g, head, legs, tail, ears, chest, rideY: 2.92, bodyY: 2.3, radius: 1.0, shadowRx: 0.9, shadowRz: 1.55 };
+    return { group: g, head, legs, tail, ears, chest, rideY: 3.05, bodyY: 2.3, radius: 1.0, shadowRx: 0.9, shadowRz: 1.55 };
   },
 
   elephant() {
@@ -695,6 +765,9 @@ const BUILDERS = {
       const tusk = taperedTube([[s * 0.34, -0.54, -0.48], [s * 0.45, -0.96, -0.78], [s * 0.51, -1.24, -1.18], [s * 0.53, -1.32, -1.54]],
         0.088, 0.016, ivory, { segs: 28, radial: 14, taperPow: 0.75, cap: true });
       head.add(tusk);
+      // Glande temporale : tache sombre derriere l'oeil
+      add(head, 0.05, 0.11, 0.09, M({ color: '#554c40', roughness: 0.65 }),
+        [s * 0.66, 0.02, -0.2], [0, s * 0.4, 0], { seg: 12, noise: 0.03 });
       eye(head, {
         at: [s * 0.6, 0.2, -0.42], r: 0.055, iris: 'irisDark', side: s, yaw: 1.0,
         lidMat: skinHead, browMat: skinHead, lashes: 6,
@@ -722,6 +795,16 @@ const BUILDERS = {
       const earMesh = new THREE.Mesh(geo, earMat);
       earMesh.castShadow = true; earMesh.receiveShadow = true;
       earG.add(earMesh);
+      // Veines en eventail sur la face interne de l'oreille
+      const veinMat = M({ color: '#8a7460', roughness: 0.8 });
+      for (let i = 0; i < 5; i++) {
+        const a = -0.9 + i * 0.45;
+        const vein = taperedTube([[s * 0.06, 0.05, -0.03],
+          [s * (0.4 + Math.cos(a) * 0.16), 0.05 + Math.sin(a) * 0.42, 0.05],
+          [s * (0.68 + Math.cos(a) * 0.13), 0.02 + Math.sin(a) * 0.68, 0.2]],
+          0.016, 0.007, veinMat, { segs: 12, radial: 6, cap: true });
+        earG.add(vein);
+      }
       earG.rotation.set(0.06, s * 0.52, s * 0.14);
       head.add(earG); ears.push(earG);
     }
@@ -731,12 +814,13 @@ const BUILDERS = {
       [-0.6, 0.92, Math.PI * 0.9, false], [0.6, 0.92, Math.PI * 1.9, false]]) {
       const L = leg({
         len: 1.72, upperR: 0.31, lowerR: 0.24, mat: skinLeg, hoofMat: ivory, hoof: 'foot', front,
+        nailCount: front ? 4 : 3, foldMat: skinLeg,
       });
       L.hip.position.set(x, 1.72, z); L.phase = ph; g.add(L.hip); legs.push(L);
     }
     const tail = tailStrands(1.3, 0.046, skinLeg, M({ color: '#3d3833', roughness: 1 }), 1.15, 6);
     tail.position.set(0, 2.9, 1.56); g.add(tail);
-    return { group: g, head, legs, tail, ears, trunk, chest, rideY: 3.42, bodyY: 2.25, radius: 1.55, shadowRx: 1.5, shadowRz: 2.3 };
+    return { group: g, head, legs, tail, ears, trunk, chest, rideY: 3.63, bodyY: 2.25, radius: 1.55, shadowRx: 1.5, shadowRz: 2.3 };
   },
 
   lion() {
@@ -752,17 +836,18 @@ const BUILDERS = {
       y: 1.14, rx: 0.4, ry: 0.44, rz: 0.92, chestZ: -0.56, rumpZ: 0.64, ridge: 0.12, sag: 0.09,
     });
     add(g, 0.38, 0.42, 0.4, fur, [0, 1.22, -0.78], null, { noise: 0.015 }); // cou/poitrail
+    add(g, 0.3, 0.3, 0.78, pale, [0, 0.82, 0.02], null, { sag: 0.1, noise: 0.015 }); // ventre pale
     const head = new THREE.Group(); head.position.set(0, 1.44, -1.1);
     // Criniere : coque volumineuse + meche directionnelles en couronne,
     // plus sombre et longue sur les bords, degagee devant la face.
     add(head, 0.52, 0.58, 0.42, maneDark, [0, -0.02, 0.2], null, { noise: 0.05 });
     add(head, 0.44, 0.5, 0.36, maneMat, [0, 0.04, 0.1], null, { noise: 0.05 });
-    for (let layer = 0; layer < 2; layer++) {
-      const n = 24 - layer * 5, R = 0.56 - layer * 0.11;
+    for (let layer = 0; layer < 3; layer++) {
+      const n = 28 - layer * 6, R = 0.57 - layer * 0.1;
       for (let i = 0; i < n; i++) {
         const a = i / n * Math.PI * 2 + layer * 0.26 + (rnd() - 0.5) * 0.1;
         const down = Math.sin(a) < -0.25 ? 1.35 : 1; // meche plus longues sous la gorge
-        add(head, 0.105, 0.34 * down - layer * 0.05, 0.085, layer ? maneMat : maneDark,
+        add(head, 0.085, 0.36 * down - layer * 0.05, 0.07, layer ? maneMat : maneDark,
           [Math.cos(a) * R, Math.sin(a) * R * 1.08, 0.16 + layer * 0.04],
           [0.18, 0, a + Math.PI / 2 + (rnd() - 0.5) * 0.24], { seg: 12, noise: 0.07 });
       }
@@ -777,6 +862,10 @@ const BUILDERS = {
     add(head, 0.088, 0.052, 0.05, P({ color: '#7a4438', roughness: 0.45, sheen: 0.2 }), [0, -0.045, -0.54], null, { seg: 16 });
     nostrils(head, { at: [0, -0.065, -0.57], spread: 0.042, r: 0.021, mat: M({ color: '#33201a', roughness: 0.5 }), wingMat: null, tilt: 0.6 });
     mouth(head, { at: [0, -0.24, -0.5], width: 0.11, mat: M({ color: '#4a3226', roughness: 0.7 }), curve: 0.55 });
+    for (let i = 0; i < 3; i++) // rides du chanfrein
+      add(head, 0.11 - i * 0.015, 0.016, 0.03, furHead, [0, 0.02 + i * 0.055, -0.47 + i * 0.03],
+        [0.4, 0, 0], { seg: 10, noise: 0 });
+    add(head, 0.07, 0.12, 0.06, maneDark, [0, -0.4, -0.34], [0.3, 0, 0], { seg: 10, noise: 0.06 }); // barbiche
     const ears = [];
     for (const s of [-1, 1]) {
       eye(head, {
@@ -801,7 +890,7 @@ const BUILDERS = {
     }
     const tail = tailStrands(0.92, 0.038, furLeg, maneDark, 1.25, 8);
     tail.position.set(0, 1.4, 1.02); g.add(tail);
-    return { group: g, head, legs, tail, ears, chest, rideY: 1.66, bodyY: 1.14, radius: 0.92, shadowRx: 0.82, shadowRz: 1.45 };
+    return { group: g, head, legs, tail, ears, chest, rideY: 1.79, bodyY: 1.14, radius: 0.92, shadowRx: 0.82, shadowRz: 1.45 };
   },
 
   buffalo() {
@@ -820,6 +909,9 @@ const BUILDERS = {
     add(g, 0.46, 0.52, 0.52, fur, [0, 1.72, -0.56], [0.14, 0, 0], { ridge: 0.24, noise: 0.02 }); // bosse
     add(g, 0.3, 0.44, 0.4, fur, [0, 1.34, -0.92], [0.4, 0, 0], { noise: 0.02 }); // encolure courte
     add(g, 0.19, 0.44, 0.34, fur, [0, 1.0, -0.82], [0.24, 0, 0], { noise: 0.04, sag: 0.2 }); // fanon
+    for (let i = 0; i < 3; i++) // plis verticaux du fanon
+      add(g, 0.035, 0.34 - i * 0.05, 0.07, fur, [(i - 1) * 0.1, 0.96, -0.98 + Math.abs(i - 1) * 0.05],
+        [0.24, 0, (i - 1) * 0.16], { seg: 10, noise: 0.05 });
     const head = new THREE.Group(); head.position.set(0, 1.48, -1.2); head.rotation.x = 0.14;
     add(head, 0.335, 0.38, 0.42, furHead, [0, 0, 0], null, { taperFront: 0.25, noise: 0.02 });
     add(head, 0.255, 0.34, 0.37, furHead, [0, -0.19, -0.35], [0.32, 0, 0], { taperFront: 0.36, ridge: 0.22 });
@@ -875,7 +967,7 @@ const BUILDERS = {
     }
     const tail = tailStrands(0.98, 0.04, furLeg, furLeg, 1.25, 8);
     tail.position.set(0, 1.76, 1.08); g.add(tail);
-    return { group: g, head, legs, tail, ears, chest, rideY: 2.08, bodyY: 1.42, radius: 1.05, grip: 'horns', shadowRx: 0.98, shadowRz: 1.6 };
+    return { group: g, head, legs, tail, ears, chest, rideY: 2.22, bodyY: 1.42, radius: 1.05, grip: 'horns', shadowRx: 0.98, shadowRz: 1.6 };
   },
 
   rhino() {
@@ -906,6 +998,10 @@ const BUILDERS = {
       crease.position.set(0, y, z + 0.085); crease.scale.set(0.93, 1.05, 1);
       crease.receiveShadow = true; g.add(crease);
     }
+    // Grand pli de peau derriere la tete
+    const neckFold = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.09, 10, 36), skin);
+    neckFold.position.set(0, 1.78, -1.08); neckFold.scale.set(0.92, 1.08, 1);
+    neckFold.castShadow = true; neckFold.receiveShadow = true; g.add(neckFold);
     const head = new THREE.Group(); head.position.set(0, 1.64, -1.52); head.rotation.x = 0.16;
     add(head, 0.42, 0.5, 0.62, skinHead, [0, 0, 0], [0.3, 0, 0], { taperFront: 0.34, noise: 0.02 });
     add(head, 0.3, 0.34, 0.46, skinHead, [0, -0.36, -0.54], [0.4, 0, 0], { taperFront: 0.42, ridge: 0.2 });
@@ -915,6 +1011,8 @@ const BUILDERS = {
     }
     nostrils(head, { at: [0, -0.54, -0.9], spread: 0.13, r: 0.052, mat: M({ color: '#2c2a26', roughness: 0.55 }), wingMat: skinHead, tilt: 0.55 });
     mouth(head, { at: [0, -0.74, -0.82], width: 0.14, mat: M({ color: '#3a3833', roughness: 0.7 }), curve: 0.2 });
+    // Levre superieure pointue prehensile (rhino noir)
+    cone(head, 0.075, 0.22, M({ color: '#6b675e', roughness: 0.75 }), [0, -0.7, -0.94], [-2.25, 0, 0], 12);
     // Deux cornes de keratine, la grande courbée en arriere, anneaux visibles
     const horn1 = taperedTube([[0, -0.1, -0.74], [0, 0.4, -0.84], [0, 0.86, -0.72], [0, 1.16, -0.48]],
       0.145, 0.015, hornMat, { segs: 32, radial: 18, taperPow: 0.72, ring: 52, ringAmp: 0.03, cap: true, vRepeat: 2 });
@@ -940,12 +1038,13 @@ const BUILDERS = {
       [-0.46, 0.8, Math.PI * 0.9, false], [0.46, 0.8, Math.PI * 1.9, false]]) {
       const L = leg({
         len: 1.32, upperR: 0.27, lowerR: 0.195, mat: skinLeg, hoofMat: hornMat, hoof: 'foot', front,
+        nailCount: 3, foldMat: skinLeg,
       });
       L.hip.position.set(x, 1.32, z); L.phase = ph; g.add(L.hip); legs.push(L);
     }
     const tail = tailStrands(0.88, 0.04, skinLeg, M({ color: '#3d3a34', roughness: 1 }), 1.05, 6);
     tail.position.set(0, 2.08, 1.34); g.add(tail);
-    return { group: g, head, legs, tail, ears, chest, rideY: 2.5, bodyY: 1.62, radius: 1.3, grip: 'horns', shadowRx: 1.22, shadowRz: 1.95 };
+    return { group: g, head, legs, tail, ears, chest, rideY: 2.78, bodyY: 1.62, radius: 1.3, grip: 'horns', shadowRx: 1.22, shadowRz: 1.95 };
   },
 
   ostrich() {
@@ -961,7 +1060,7 @@ const BUILDERS = {
     add(g, 0.38, 0.42, 0.44, feather, [0, 1.56, -0.34], [-0.1, 0, 0], { noise: 0.03 });
     add(g, 0.36, 0.34, 0.58, feather, [0, 1.38, 0.18], null, { sag: 0.12, noise: 0.03 });
     // Couches de plumes directionnelles sur le dos et les flancs
-    for (let i = 0; i < 34; i++) {
+    for (let i = 0; i < 52; i++) {
       const a = (rnd() - 0.5) * 2.4; // surtout dos et flancs
       const zz = -0.42 + rnd() * 1.05;
       const taper = 1 - Math.abs(zz - 0.1) * 0.32;
@@ -974,8 +1073,8 @@ const BUILDERS = {
     for (const s of [-1, 1]) {
       const wing = new THREE.Group(); wing.position.set(s * 0.38, 1.82, -0.08);
       add(wing, 0.13, 0.3, 0.42, feather, [s * 0.05, -0.08, 0.08], [0.35, 0, s * 0.18], { noise: 0.04 });
-      for (let i = 0; i < 8; i++) {
-        add(wing, 0.045, 0.32 - i * 0.014, 0.1, i > 4 ? white : feather,
+      for (let i = 0; i < 10; i++) {
+        add(wing, 0.042, 0.38 - i * 0.016, 0.1, i > 4 ? white : feather,
           [s * 0.09, -0.2 - i * 0.032, -0.24 + i * 0.095],
           [0.92, 0, s * (0.3 - i * 0.02)], { seg: 10, noise: 0.04 });
       }
@@ -993,12 +1092,19 @@ const BUILDERS = {
       0.14, 0.088, skinPink, { segs: 28, radial: 16, ring: 90, ringAmp: 0.03, vRepeat: 2 });
     g.add(neck);
     add(g, 0.2, 0.3, 0.26, feather, [0, 1.92, -0.42], [0.5, 0, 0], { noise: 0.04 });
+    for (let i = 0; i < 12; i++) { // col de duvet blanc a la base du cou
+      const a = i / 12 * Math.PI * 2;
+      add(g, 0.035, 0.11, 0.035, white,
+        [Math.cos(a) * 0.15, 2.02 + Math.sin(a) * 0.03, -0.48 + Math.sin(a) * 0.13],
+        [Math.sin(a) * 0.6, 0, Math.cos(a) * -0.6], { seg: 8, noise: 0.05 });
+    }
     const head = new THREE.Group(); head.position.set(0, 3.18, -0.82); head.rotation.x = 0.08;
     add(head, 0.128, 0.145, 0.2, skinPink, [0, 0, 0], null, { taperFront: 0.3 });
     add(head, 0.1, 0.09, 0.13, skinPink, [0, -0.09, -0.08], null, {}); // gorge
     // Bec plat et large, pointe claire
     const beakMat = P({ color: '#d8c9a8', roughness: 0.5, sheen: 0.2 });
     add(head, 0.088, 0.037, 0.2, beakMat, [0, -0.012, -0.25], [0.1, 0, 0], { seg: 16, taperFront: 0.58 });
+    add(head, 0.045, 0.028, 0.07, M({ color: '#a8906c', roughness: 0.45 }), [0, -0.03, -0.43], [0.35, 0, 0], { seg: 10 }); // pointe du bec
     add(head, 0.078, 0.027, 0.17, M({ color: '#c4b28e', roughness: 0.58 }), [0, -0.068, -0.22], [0.14, 0, 0], { seg: 14, taperFront: 0.58 });
     nostrils(head, { at: [0, 0.018, -0.31], spread: 0.034, r: 0.015, mat: M({ color: '#6e5a44', roughness: 0.6 }), wingMat: beakMat, tilt: 0.9 });
     const ears = [];
@@ -1024,7 +1130,7 @@ const BUILDERS = {
       });
       L.hip.position.set(x, 1.42, 0.05); L.phase = ph; g.add(L.hip); legs.push(L);
     }
-    return { group: g, head, legs, tail: null, ears, wings, chest, rideY: 2.2, bodyY: 1.62, radius: 0.72, biped: true, shadowRx: 0.72, shadowRz: 1.05 };
+    return { group: g, head, legs, tail: null, ears, wings, chest, rideY: 2.33, bodyY: 1.62, radius: 0.72, biped: true, shadowRx: 0.72, shadowRz: 1.05 };
   },
 
   crocodile() {
@@ -1051,6 +1157,9 @@ const BUILDERS = {
         const spike = cone(g, size * 0.62, size * 1.55, scales,
           [s * 0.16 * (1 - t * 0.45), y, z], [0.38, 0, s * 0.14], 6);
         spike.scale.x = 0.55;
+        const outer = cone(g, size * 0.45, size * 1.0, scales, // rangee externe plus basse
+          [s * 0.34 * (1 - t * 0.4), y - 0.13, z + 0.05], [0.38, 0, s * 0.34], 6);
+        outer.scale.x = 0.55;
       }
       if (i % 2 === 0) {
         const mid = cone(g, size * 0.5, size * 1.25, scales, [0, y + 0.015, z + 0.08], [0.38, 0, 0], 6);
@@ -1077,7 +1186,7 @@ const BUILDERS = {
       // Bourrelet oculaire + oeil dore a pupille verticale (iris peint)
       add(head, 0.14, 0.12, 0.17, scalesHead, [s * 0.24, 0.25, -0.1], null, { seg: 16, noise: 0.02 });
       eye(head, {
-        at: [s * 0.24, 0.31, -0.13], r: 0.052, iris: 'irisAmber', side: s, yaw: 0.72,
+        at: [s * 0.24, 0.31, -0.13], r: 0.052, iris: 'irisCroc', side: s, yaw: 0.72,
         lidMat: scalesHead, browMat: scalesHead, lashes: 0,
       });
     }
@@ -1086,6 +1195,7 @@ const BUILDERS = {
       { taperFront: 0.36, flatBottom: 0.45, ridge: 0.14, noise: 0.012 });
     add(head, 0.2, 0.1, 0.24, scalesHead, [0, 0.13, -1.08], null, { seg: 16, noise: 0.015 });
     nostrils(head, { at: [0, 0.2, -1.16], spread: 0.085, r: 0.036, mat: M({ color: '#22291a', roughness: 0.55 }), wingMat: scalesHead, tilt: 1.15 });
+    add(head, 0.3, 0.14, 0.2, bellyMat, [0, -0.3, 0.22], [0.3, 0, 0], { seg: 14 }); // pli de gorge
     const jaw = new THREE.Group(); jaw.position.set(0, -0.15, -0.08);
     add(jaw, 0.3, 0.11, 0.68, bellyMat, [0, -0.03, -0.54], null, { taperFront: 0.42, flatBottom: 0.5 });
     add(jaw, 0.24, 0.09, 0.4, scalesHead, [0, -0.09, -0.3], null, { taperFront: 0.3 });
@@ -1112,19 +1222,58 @@ const BUILDERS = {
       L.hip.rotation.z = Math.sign(x) * 0.48; // pattes ecartées, posture reptilienne
       L.phase = ph; g.add(L.hip); legs.push(L);
     }
-    return { group: g, head, legs, tail, ears: [], jaw, chest, rideY: 1.12, bodyY: 0.62, radius: 1.25, low: true, shadowRx: 0.95, shadowRz: 2.2 };
+    return { group: g, head, legs, tail, ears: [], jaw, chest, rideY: 1.20, bodyY: 0.62, radius: 1.25, low: true, shadowRx: 0.95, shadowRz: 2.2 };
   },
 };
 
+// rarity/zone (distance d'apparition en m)/zooValue (pieces)/visitors :
+// metadonnees zoo. enclosureScale = taille relative d'enclos conseillee.
+// variants = teintes multiplicatives appliquees seulement si demandees
+// (createAnimal(sp, seed, { variant: 1 })) : zero cout en troupeau normal.
 export const SPECIES = {
-  zebra:     { name: 'Zèbre',     speed: 13.5, anger: 9,  turn: 1.5,  coins: 3 },
-  giraffe:   { name: 'Girafe',    speed: 12.5, anger: 10, turn: 1.0,  coins: 5 },
-  elephant:  { name: 'Éléphant',  speed: 10.5, anger: 7,  turn: 0.75, coins: 8, smash: true },
-  lion:      { name: 'Lion',      speed: 15,   anger: 6,  turn: 1.6,  coins: 9 },
-  buffalo:   { name: 'Buffle',    speed: 11.5, anger: 13, turn: 0.95, coins: 4 },
-  rhino:     { name: 'Rhinocéros',speed: 12,   anger: 8,  turn: 0.8,  coins: 8, smash: true },
-  ostrich:   { name: 'Autruche',  speed: 16.5, anger: 8,  turn: 1.35, coins: 6 },
-  crocodile: { name: 'Crocodile', speed: 11,   anger: 7,  turn: 1.1,  coins: 7 },
+  zebra:     { name: 'Zèbre',     speed: 13.5, anger: 9,  turn: 1.5,  coins: 3,
+    rarity: 'commun', zone: 0, zooValue: 120, visitors: 6, enclosureScale: 1,
+    variants: [{ name: 'Classique', tint: '#ffffff' }, { name: 'Doré', tint: '#f0d9ac' }, { name: 'Sombre', tint: '#b8a894' }] },
+  giraffe:   { name: 'Girafe',    speed: 12.5, anger: 10, turn: 1.0,  coins: 5,
+    rarity: 'rare', zone: 1000, zooValue: 420, visitors: 16, enclosureScale: 1.6,
+    variants: [{ name: 'Classique', tint: '#ffffff' }, { name: 'Claire', tint: '#f6e3bc' }, { name: 'Foncée', tint: '#c9a075' }] },
+  elephant:  { name: 'Éléphant',  speed: 10.5, anger: 7,  turn: 0.75, coins: 8, smash: true,
+    rarity: 'rare', zone: 0, zooValue: 650, visitors: 24, enclosureScale: 2.2,
+    variants: [{ name: 'Classique', tint: '#ffffff' }, { name: 'Boue rouge', tint: '#d8a98c' }, { name: 'Gris clair', tint: '#e2ded2' }] },
+  lion:      { name: 'Lion',      speed: 15,   anger: 6,  turn: 1.6,  coins: 9,
+    rarity: 'épique', zone: 1000, zooValue: 800, visitors: 30, enclosureScale: 1.4,
+    variants: [{ name: 'Classique', tint: '#ffffff' }, { name: 'Crinière noire', tint: '#c8a888' }, { name: 'Blanc', tint: '#f4ecd8' }] },
+  buffalo:   { name: 'Buffle',    speed: 11.5, anger: 13, turn: 0.95, coins: 4,
+    rarity: 'commun', zone: 0, zooValue: 160, visitors: 8, enclosureScale: 1.2,
+    variants: [{ name: 'Classique', tint: '#ffffff' }, { name: 'Roux', tint: '#e0b490' }, { name: 'Noir', tint: '#9a8d80' }] },
+  rhino:     { name: 'Rhinocéros',speed: 12,   anger: 8,  turn: 0.8,  coins: 8, smash: true,
+    rarity: 'épique', zone: 2000, zooValue: 950, visitors: 34, enclosureScale: 1.9,
+    variants: [{ name: 'Classique', tint: '#ffffff' }, { name: 'Boue claire', tint: '#ddd2ba' }] },
+  ostrich:   { name: 'Autruche',  speed: 16.5, anger: 8,  turn: 1.35, coins: 6,
+    rarity: 'commun', zone: 0, zooValue: 200, visitors: 10, enclosureScale: 1.1,
+    variants: [{ name: 'Classique', tint: '#ffffff' }, { name: 'Grise', tint: '#cfd4da' }] },
+  crocodile: { name: 'Crocodile', speed: 11,   anger: 7,  turn: 1.1,  coins: 7,
+    rarity: 'légendaire', zone: 2000, zooValue: 560, visitors: 20, enclosureScale: 1.7,
+    variants: [{ name: 'Classique', tint: '#ffffff' }, { name: 'Albino', tint: '#efe3c2' }, { name: 'Sombre', tint: '#a8b096' }] },
+};
+
+// Ancrage cavalier par espece, en coordonnees locales de l'animal
+// (avant = -Z, sol y=0). saddleY = surface du dos a l'endroit de l'assise,
+// riderY = origine conseillee du cavalier (= rideY historique, inchange),
+// saddleZ/saddleX = decalage longitudinal/lateral de l'assise,
+// legSpread = demi-ecart des jambes pour passer le ventre sans le traverser,
+// backHalfWidth = demi-largeur du dos, scale = echelle conseillee du cavalier,
+// grip/gripPoint = ou les mains se posent, clearance = hauteur de groupe
+// minimale au galop pour que sabots/tronc ne traversent pas le sol.
+export const RIDE_ANCHORS = {
+  zebra:     { saddleY: 1.88, riderY: 2.01, saddleZ: 0.1, saddleX: 0, legSpread: 0.45, backHalfWidth: 0.42, scale: 1.0,  grip: 'back',  gripPoint: [0, 1.98, -0.92], clearance: 0.07 },
+  giraffe:   { saddleY: 2.94, riderY: 3.05, saddleZ: 0.22,  saddleX: 0, legSpread: 0.48, backHalfWidth: 0.45, scale: 1.02, grip: 'back',  gripPoint: [0, 3.15, -0.82], clearance: 0.08 },
+  elephant:  { saddleY: 3.5, riderY: 3.63, saddleZ: 0.12,  saddleX: 0, legSpread: 1.00, backHalfWidth: 0.95, scale: 1.18, grip: 'back',  gripPoint: [0, 3.30, -1.25], clearance: 0.13 },
+  lion:      { saddleY: 1.68, riderY: 1.79, saddleZ: 0.2,  saddleX: 0, legSpread: 0.43, backHalfWidth: 0.40, scale: 0.98, grip: 'mane',  gripPoint: [0, 1.58, -0.82], clearance: 0.07 },
+  buffalo:   { saddleY: 2.11, riderY: 2.22, saddleZ: 0.2,  saddleX: 0, legSpread: 0.56, backHalfWidth: 0.52, scale: 1.05, grip: 'horns', gripPoint: [0, 1.92, -1.38], clearance: 0.08 },
+  rhino:     { saddleY: 2.64, riderY: 2.78, saddleZ: 0.12,  saddleX: 0, legSpread: 0.76, backHalfWidth: 0.72, scale: 1.10, grip: 'horns', gripPoint: [0, 2.05, -2.05], clearance: 0.10 },
+  ostrich:   { saddleY: 2.19, riderY: 2.33, saddleZ: 0.2,  saddleX: 0, legSpread: 0.47, backHalfWidth: 0.44, scale: 0.95, grip: 'back',  gripPoint: [0, 2.35, -0.58], clearance: 0.07 },
+  crocodile: { saddleY: 1.07, riderY: 1.2, saddleZ: 0.05,  saddleX: 0, legSpread: 0.56, backHalfWidth: 0.52, scale: 0.92, grip: 'back',  gripPoint: [0, 0.98, -0.85], clearance: 0.06 },
 };
 
 // Fusionne les petites pieces statiques d'un meme parent et d'un meme
@@ -1141,7 +1290,7 @@ function mergeStatic(node, keep) {
     if (!child.isMesh || keep.has(child)) continue;
     const geo = child.geometry;
     if (!geo.boundingSphere) geo.computeBoundingSphere();
-    if (geo.boundingSphere.radius > 0.5) continue;
+    if (geo.boundingSphere.radius > 0.62) continue;
     if (!byMat.has(child.material)) byMat.set(child.material, []);
     byMat.get(child.material).push(child);
   }
@@ -1162,9 +1311,24 @@ function mergeStatic(node, keep) {
   }
 }
 
-export function createAnimal(species, seed = 1) {
+export function createAnimal(species, seed = 1, opts = {}) {
   setSeed(seed * 7919 + species.length * 131);
   const built = BUILDERS[species]();
+  // Variante couleur zoo : clone les materiaux de CET animal seulement.
+  const variant = SPECIES[species].variants?.[opts.variant || 0];
+  if (variant && variant.tint !== '#ffffff') {
+    const tint = new THREE.Color(variant.tint), clones = new Map();
+    built.group.traverse(o => {
+      if (!o.isMesh || o.material === glintMat || o.material === corneaMat) return;
+      if (!clones.has(o.material)) {
+        const c = o.material.clone();
+        if (c.color) c.color.multiply(tint);
+        clones.set(o.material, c);
+      }
+      o.material = clones.get(o.material);
+    });
+    built.variant = variant.name;
+  }
   mergeStatic(built.group, new Set([built.chest]));
   // Ombre de contact douce, dans le groupe : elle suit l'animal mais
   // animateAnimal la garde collee au sol malgre les rebonds du corps.
@@ -1174,6 +1338,11 @@ export function createAnimal(species, seed = 1) {
   built.contactShadow = shadow;
   built.species = species;
   built.info = SPECIES[species];
+  built.anchor = RIDE_ANCHORS[species]; // ancrage cavalier (voir RIDE_ANCHORS)
+  built.saddle = built.anchor;         // alias explicite pour l'agent physique
+  built.zoo = { rarity: built.info.rarity, zone: built.info.zone,
+    zooValue: built.info.zooValue, visitors: built.info.visitors,
+    enclosureScale: built.info.enclosureScale, name: built.info.name };
   built.phase = rnd() * 10;
   return built;
 }
@@ -1189,9 +1358,11 @@ function baseRot(obj) {
 // tete qui contre-balance, oreilles/queue/criniere en retard, respiration.
 // anger01 : 0 calme -> 1 furieux (secousses, cabrage, tete basse, oreilles couchees).
 export function animateAnimal(a, t, speed01, anger01 = 0, ridden = false) {
-  const f = (a.biped ? 7.2 : 5.6) * (0.55 + speed01 * 0.75);
+  const f = (a.biped ? 7.2 : a.species === 'elephant' || a.species === 'rhino' ? 4.4 : 5.6)
+    * (0.55 + speed01 * 0.75);
   const ph = t * f + a.phase;
   const amp = 0.35 + speed01 * 0.65;
+  const heavy = a.species === 'elephant' || a.species === 'rhino' || a.species === 'buffalo';
   for (const L of a.legs) {
     const p = ph + L.phase;
     if (a.biped) {
@@ -1204,19 +1375,19 @@ export function animateAnimal(a, t, speed01, anger01 = 0, ridden = false) {
       L.knee.rotation.x = Math.max(0, Math.sin(p - 0.9)) * 0.55 * amp + 0.22;
       if (L.ankle) L.ankle.rotation.x = Math.sin(p - 1.4) * 0.3 * amp;
     } else {
-      L.hip.rotation.x = Math.sin(p) * 0.54 * amp;
-      L.knee.rotation.x = Math.max(0, Math.sin(p - 0.9)) * 0.9 * amp + 0.05;
+      L.hip.rotation.x = Math.sin(p) * (heavy ? 0.4 : 0.54) * amp;
+      L.knee.rotation.x = Math.max(0, Math.sin(p - 0.9)) * (heavy ? 0.62 : 0.95) * amp + 0.05;
       // Boulet : flechit sous la charge, se tend a la poussee
       if (L.ankle) L.ankle.rotation.x = Math.sin(p - 1.7) * 0.34 * amp - 0.06;
     }
   }
   // Rebond du corps avec phase de suspension au galop
   const bob = a.low ? Math.abs(Math.sin(ph * 0.5)) * 0.03
-    : Math.pow(Math.abs(Math.sin(ph * (a.biped ? 1 : 0.5))), 1.35) * 0.1 * amp;
-  a.group.position.y = 0.045 + bob; // sabots jamais sous le sol
+    : Math.pow(Math.abs(Math.sin(ph * (a.biped ? 1 : 0.5))), 1.35) * (heavy ? 0.055 : 0.1) * amp;
+  a.group.position.y = (a.anchor?.clearance ?? 0.05) + bob; // sabots jamais sous le sol
   a.group.rotation.z = Math.sin(ph * 0.5) * (a.low ? 0.05 : 0.022) * amp
     + (anger01 > 0.75 ? Math.sin(t * 26) * 0.03 * anger01 : 0);
-  a.group.rotation.x = Math.sin(ph * 0.5 + 1.2) * 0.03 * amp - anger01 * anger01 * 0.14;
+  a.group.rotation.x = Math.sin(ph * 0.5 + 1.2) * (heavy || a.low ? 0.016 : 0.03) * amp - anger01 * anger01 * 0.14;
   // Ombre de contact : reste au sol, s'attenue et grandit quand le corps monte
   if (a.contactShadow) {
     const cs = a.contactShadow, [bx, bz] = cs.userData.baseScale;
@@ -1265,4 +1436,70 @@ export function animateAnimal(a, t, speed01, anger01 = 0, ridden = false) {
     a.jaw.rotation.x = b.x + 0.04 + Math.max(0, Math.sin(t * 1.7 + a.phase)) * 0.1 + anger01 * 0.42;
   }
   return ph;
+}
+
+// Animation d'enclos zoo : mode 'idle' (poids qui balance, oreilles, queue,
+// respiration), 'graze' (tete qui descend brouter puis releve, machoire),
+// 'rest' (calme, tete basse, respiration lente). Pattes au sol, aucun NaN,
+// reutilise les poses de repos capturees par baseRot.
+export function animateAnimalIdle(a, t, mode = 'idle') {
+  const ph = a.phase || 0;
+  a.group.position.y = 0.02;
+  a.group.rotation.z = Math.sin(t * 0.45 + ph) * 0.012; // transfert de poids
+  a.group.rotation.x = Math.sin(t * 0.32 + ph * 1.7) * 0.006;
+  if (a.chest) {
+    if (!a.chest.userData.baseScale) a.chest.userData.baseScale = a.chest.scale.clone();
+    const bs = a.chest.userData.baseScale;
+    const br = 1 + Math.sin(t * (mode === 'rest' ? 0.9 : 1.5) + ph) * 0.02;
+    a.chest.scale.set(bs.x * br, bs.y * (2 - br), bs.z);
+  }
+  for (let i = 0; i < a.legs.length; i++) { // micro-ajustements, sabots poses
+    const L = a.legs[i];
+    L.hip.rotation.x = Math.sin(t * 0.45 + ph + i * 1.9) * 0.022;
+    L.knee.rotation.x = 0.04 + Math.max(0, Math.sin(t * 0.45 + ph + i * 1.9 - 0.7)) * 0.03;
+    if (L.ankle) L.ankle.rotation.x = -0.03;
+  }
+  if (a.head) {
+    const b = baseRot(a.head);
+    // Cycle de broutage : descente lente, arrachage, relevage, mastication.
+    const cyc = (t * 0.14 + ph * 0.13) % 1;
+    const graze = mode === 'graze'
+      ? (cyc < 0.3 ? cyc / 0.3 : cyc < 0.62 ? 1 : cyc < 0.85 ? 1 - (cyc - 0.62) / 0.23 : 0)
+      : mode === 'rest' ? 0.35 : 0;
+    const dip = a.biped ? 0.85 : a.low ? 0.12 : 0.62;
+    a.head.rotation.x = b.x + graze * dip + Math.sin(t * 1.3 + ph) * 0.02
+      + (graze > 0.9 ? Math.sin(t * 6.5 + ph) * 0.045 : 0); // arrachage d'herbe
+    a.head.rotation.y = b.y + Math.sin(t * 0.4 + ph) * (mode === 'idle' ? 0.16 : 0.07)
+      + (graze > 0.5 ? Math.sin(t * 2.2 + ph) * 0.08 : 0);   // mastication laterale
+    a.head.rotation.z = b.z + Math.sin(t * 0.55 + ph * 2) * 0.025;
+  }
+  if (a.jaw) { const b = baseRot(a.jaw); a.jaw.rotation.x = b.x + 0.03 + Math.max(0, Math.sin(t * 2.4 + ph)) * 0.06; }
+  if (a.tail) {
+    const b = baseRot(a.tail);
+    const swat = Math.pow(Math.max(0, Math.sin(t * 0.9 + ph * 3)), 6); // coup de queue anti-mouches
+    a.tail.rotation.y = b.y + Math.sin(t * 1.6 + ph) * 0.22 + swat * Math.sin(t * 13) * 0.5;
+    a.tail.rotation.x = b.x + Math.sin(t * 1.1 + ph) * 0.05;
+  }
+  if (a.ears) for (let i = 0; i < a.ears.length; i++) {
+    const e = a.ears[i], b = baseRot(e);
+    const flick = Math.pow(Math.max(0, Math.sin(t * 0.7 + ph + i * 2.6)), 10);
+    const flap = a.species === 'elephant' ? 0.16 : 0.05;
+    e.rotation.x = b.x + Math.sin(t * (a.species === 'elephant' ? 0.8 : 1.4) + ph + i * 2) * flap - flick * 0.4;
+    e.rotation.z = b.z + Math.sin(t * 0.9 + ph + i * 3) * 0.04;
+  }
+  if (a.wings) for (let i = 0; i < a.wings.length; i++) {
+    const b = baseRot(a.wings[i]);
+    a.wings[i].rotation.z = b.z + (i === 0 ? -1 : 1) * (0.04 + Math.sin(t * 0.8 + ph) * 0.05);
+  }
+  if (a.trunk) {
+    const b = baseRot(a.trunk);
+    a.trunk.rotation.x = b.x + Math.sin(t * 0.6 + ph) * 0.1 - (mode === 'graze' ? 0.22 : 0);
+    a.trunk.rotation.z = b.z + Math.sin(t * 0.85 + ph) * 0.14;
+  }
+  if (a.contactShadow) {
+    const [bx, bz] = a.contactShadow.userData.baseScale;
+    a.contactShadow.position.y = 0.0;
+    a.contactShadow.scale.set(bx, bz, 1);
+  }
+  return mode;
 }

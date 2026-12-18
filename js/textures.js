@@ -48,7 +48,7 @@ function furStrokes(ctx, w, h, colors, n = 5200, len = 14, spread = 0.34, alpha 
     const bend = (rnd() - 0.5) * l * 0.35;
     ctx.strokeStyle = colors[(rnd() * colors.length) | 0];
     ctx.globalAlpha = alpha * (0.45 + rnd() * 0.9);
-    ctx.lineWidth = 0.7 + rnd() * 1.3;
+    ctx.lineWidth = 0.45 + rnd() * 0.95;
     const mx = x + Math.cos(a) * l * 0.55 - Math.sin(a) * bend;
     const my = y + Math.sin(a) * l * 0.55 + Math.cos(a) * bend;
     const ex = x + Math.cos(a) * l, ey = y + Math.sin(a) * l;
@@ -100,8 +100,9 @@ function wrinkledSkin(base, dark, light, foldStrength = 1) {
   ctx.fillStyle = base; ctx.fillRect(0, 0, W, H);
   bctx.fillStyle = '#8a8a8a'; bctx.fillRect(0, 0, 512, 512);
   blotches(ctx, W, H, [dark, light], 340, 24, 150, 0.13);
+  blotches(ctx, W, H, ['#a68d64', '#8a7350', '#bfa87c'], 150, 30, 170, 0.10); // poussiere/boue seche
   // Craquelures : petits segments anguleux qui se rejoignent en reseau.
-  for (let i = 0; i < 1500; i++) {
+  for (let i = 0; i < 2100; i++) {
     let x = rnd() * W, y = rnd() * H;
     let a = rnd() * Math.PI * 2;
     const steps = 2 + ((rnd() * 4) | 0);
@@ -153,7 +154,7 @@ function wrinkledSkin(base, dark, light, foldStrength = 1) {
   return { color: texFrom(colorC), bump: texFrom(bumpC, { srgb: false }) };
 }
 // Iris peint : fibres radiales, anneau limbique sombre, pupille.
-function irisTex(inner, mid, outer) {
+function irisTex(inner, mid, outer, slit = false) {
   return canvasTex(256, 256, (ctx, w, h) => {
     const cx = w / 2, cy = h / 2, R = w / 2;
     ctx.fillStyle = '#120b06'; ctx.fillRect(0, 0, w, h);
@@ -171,8 +172,13 @@ function irisTex(inner, mid, outer) {
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    ctx.strokeStyle = inner; ctx.globalAlpha = 0.55; ctx.lineWidth = R * 0.045;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.52, 0, 7); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.fillStyle = '#050403';
-    ctx.beginPath(); ctx.arc(cx, cy, R * 0.34, 0, 7); ctx.fill();
+    ctx.beginPath();
+    if (slit) ctx.ellipse(cx, cy, R * 0.11, R * 0.42, 0, 0, 7);
+    else ctx.arc(cx, cy, R * 0.34, 0, 7);
+    ctx.fill();
     ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineWidth = R * 0.07;
     ctx.beginPath(); ctx.arc(cx, cy, R * 0.965, 0, 7); ctx.stroke();
   }, false);
@@ -186,6 +192,7 @@ export function buildTextures() {
     blotches(ctx, w, h, ['#b3874c', '#d9b277', '#a87c42'], 200, 40, 170, 0.14);
     furStrokes(ctx, w, h, ['#a87c42', '#dbb478', '#8f6836', '#e8c88f', '#77552c'], 15000, 17, 0.3, 0.34);
     furStrokes(ctx, w, h, ['#e8c88f', '#f2dcab'], 2600, 22, 0.24, 0.2);
+    blotches(ctx, w, h, ['#a87c42', '#8f6836'], 260, 8, 26, 0.07); // rosettes fantomes
   });
   TEX.lionFurBump = furBump(512, 512, 13);
   TEX.lionFurRough = roughMap(512, 512, 0.9, 40);
@@ -196,6 +203,7 @@ export function buildTextures() {
     // Poil plus grossier et emmele que le lion, meche par paquets.
     furStrokes(ctx, w, h, ['#443324', '#715a42', '#33261a', '#86684e'], 17000, 24, 0.46, 0.4);
     furStrokes(ctx, w, h, ['#2c2016', '#8f7254'], 3600, 34, 0.4, 0.26);
+    blotches(ctx, w, h, ['#7d6444', '#5d4a30'], 130, 26, 120, 0.13); // boue seche sur les flancs
   });
   TEX.buffaloFurBump = furBump(512, 512, 18, 8000);
   TEX.buffaloFurRough = roughMap(512, 512, 0.95, 30);
@@ -223,15 +231,15 @@ export function buildTextures() {
     const profile = (u, chevron) => {
       const side = Math.pow(Math.abs(Math.sin(u * Math.PI * 2)), 1.4); // 1 sur les flancs
       const belly = Math.pow(Math.abs(u - 0.5) * 2, 6);                 // 1 au ventre
-      return side * 26 * chevron - belly * 20;
+      return side * 40 * chevron - belly * 26;
     };
     let y = -30;
     while (y < h + 40) {
       const t = y / h; // 0 = tete, 1 = croupe
-      const width = 13 + Math.sin(Math.min(1, t * 1.15) * Math.PI * 0.72) * 34 + rnd() * 10;
-      const gap = 20 + rnd() * 22 - t * 5;
+      const width = 24 + Math.sin(Math.min(1, t * 1.15) * Math.PI * 0.72) * 52 + rnd() * 14;
+      const gap = 34 + rnd() * 30 - t * 8;
       const chevron = 0.55 + t * 1.5; // chevrons marques sur la croupe
-      const wob = 3 + rnd() * 7, ph = rnd() * 6.28;
+      const wob = 1.5 + rnd() * 4, ph = rnd() * 6.28;
       const darkStripe = rnd() > 0.14;
       ctx.fillStyle = darkStripe ? '#201b17' : '#453526';
       ctx.beginPath();
@@ -261,7 +269,7 @@ export function buildTextures() {
       }
       // Rayure d'ombre brune entre deux noires (zebre des plaines)
       if (t > 0.35 && rnd() > 0.4) {
-        ctx.globalAlpha = 0.4; ctx.fillStyle = '#8a6a48';
+        ctx.globalAlpha = 0.34; ctx.fillStyle = '#8a6a48';
         const sy = y + width + gap * 0.52;
         ctx.beginPath();
         for (let x = -6; x <= w + 6; x += 24) {
@@ -295,14 +303,14 @@ export function buildTextures() {
     blotches(ctx, w, h, ['#dec794', '#f4e7c4'], 160, 40, 170, 0.15);
     furStrokes(ctx, w, h, ['#dcc794', '#f2e5c2'], 6000, 11, 0.26, 0.3);
     const cells = [];
-    const cols = 9, rows = 11;
+    const cols = 7, rows = 9;
     for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
       cells.push([(i + 0.5 + (rnd() - 0.5) * 0.72) / cols * w,
                   (j + 0.5 + (rnd() - 0.5) * 0.72) / rows * h]);
     }
     for (const [cx, cy] of cells) {
       const edge = Math.min(cy / h, 1 - cy / h) * 2; // 0 aux extremites
-      const r = (30 + rnd() * 30) * (0.62 + edge * 0.55);
+      const r = (44 + rnd() * 40) * (0.6 + edge * 0.58);
       const n = 7 + ((rnd() * 4) | 0);
       const tone = ['#b06a30', '#9c5c28', '#bd7838', '#8a5224', '#a8642e'][(rnd() * 5) | 0];
       const pts = [];
@@ -346,9 +354,9 @@ export function buildTextures() {
   const crocDraw = (ctx, w, h, bumpOnly) => {
     ctx.fillStyle = bumpOnly ? '#6a6a6a' : '#46543a'; ctx.fillRect(0, 0, w, h);
     if (!bumpOnly) blotches(ctx, w, h, ['#3a482c', '#57683f', '#6b7a4a'], 200, 36, 150, 0.18);
-    const rows = 15, rh = h / rows;
+    const rows = 19, rh = h / rows;
     for (let j = 0; j < rows; j++) {
-      const cols = 13, cw = w / cols;
+      const cols = 16, cw = w / cols;
       for (let i = -1; i < cols + 1; i++) {
         const px = i * cw + (j % 2) * cw * 0.5, py = j * rh;
         const u = ((px + cw / 2) / w % 1 + 1) % 1;
@@ -360,7 +368,7 @@ export function buildTextures() {
           ctx.fillStyle = g;
         } else {
           const tones = dorsal > 0.55
-            ? ['#4c5c38', '#3f4f30', '#57683f']
+            ? ['#4c5c38', '#3d4c2e', '#57683f', '#5d6136']
             : ['#5f7047', '#6d7f52', '#54663e', '#7a8a5c'];
           ctx.fillStyle = tones[(rnd() * tones.length) | 0];
         }
@@ -406,6 +414,17 @@ export function buildTextures() {
   const featherDraw = (ctx, w, h, bumpOnly) => {
     ctx.fillStyle = bumpOnly ? '#707070' : '#35312d'; ctx.fillRect(0, 0, w, h);
     if (!bumpOnly) blotches(ctx, w, h, ['#2a2724', '#443f39', '#3d4148'], 160, 30, 130, 0.2);
+    // Rangees de plumes imbriquees (bord clair + rachis central)
+    for (let row = 0; row < 9; row++) for (let col = -1; col < 7; col++) {
+      const fx = col * w / 6 + (row % 2) * w / 12, fy = row * h / 8;
+      ctx.globalAlpha = bumpOnly ? 0.5 : 0.34;
+      ctx.strokeStyle = bumpOnly ? '#b8b8b8' : '#7a7268'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.ellipse(fx + w / 12, fy, w / 11, h / 9.5, 0, 0.15, Math.PI - 0.15); ctx.stroke();
+      ctx.globalAlpha = bumpOnly ? 0.4 : 0.28;
+      ctx.strokeStyle = bumpOnly ? '#909090' : '#5d564e'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(fx + w / 12, fy - h / 14); ctx.lineTo(fx + w / 12, fy + h / 10); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
     for (let i = 0; i < 900; i++) {
       const x = rnd() * w, y = rnd() * h, l = 34 + rnd() * 62;
       const sway = (rnd() - 0.5) * 22;
@@ -447,6 +466,12 @@ export function buildTextures() {
       ctx.beginPath(); ctx.arc(rnd() * w, rnd() * h, 0.8 + rnd() * 1.8, 0, 7); ctx.fill();
     }
     ctx.globalAlpha = 1;
+    for (let row = 0; row < 14; row++) for (let col = -1; col < 9; col++) {
+      const fx = col * w / 8 + (row % 2) * w / 16, fy = row * h / 13;
+      ctx.globalAlpha = 0.2; ctx.strokeStyle = '#8f6f5c'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(fx + w / 16, fy, w / 15, h / 17, 0, 0.2, Math.PI - 0.2); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
   });
   TEX.ostrichSkinBump = TEX.ostrichSkin; // les anneaux suffisent en relief
   TEX.ostrichSkinRough = roughMap(256, 256, 0.78, 40);
@@ -466,6 +491,11 @@ export function buildTextures() {
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    for (let i = 0; i < 90; i++) {
+      const x = rnd() * w; ctx.strokeStyle = '#6b5a44'; ctx.globalAlpha = 0.25 + rnd() * 0.3; ctx.lineWidth = 1 + rnd() * 1.6;
+      ctx.beginPath(); ctx.moveTo(x, rnd() * h * 0.4); ctx.lineTo(x + (rnd() - 0.5) * 14, h * (0.55 + rnd() * 0.45)); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
   });
   TEX.hornBump = furBump(256, 256, 22, 3600);
   TEX.hornRough = roughMap(256, 256, 0.55, 60);
@@ -474,6 +504,7 @@ export function buildTextures() {
   TEX.irisAmber = irisTex('#d9a441', '#a8721f', '#5e3c10');   // lion, croco
   TEX.irisBrown = irisTex('#7a5230', '#4a2e18', '#241408');   // zebre, girafe, buffle
   TEX.irisDark = irisTex('#4a3826', '#2c1e12', '#120b06');    // elephant, rhino, autruche
+  TEX.irisCroc = irisTex('#e3c15c', '#a87f26', '#4e3a10', true); // croco : pupille verticale
 
   // Ombre de contact douce (disque a degrade radial, alpha)
   TEX.contactShadow = canvasTex(256, 256, (ctx, w, h) => {

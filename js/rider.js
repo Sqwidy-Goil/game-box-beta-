@@ -1,6 +1,36 @@
 // Cavalier cowboy detaille + poses animees (montee, saut, chute, equilibre).
 import * as THREE from 'three';
 
+
+// === ANCRAGE PUR DEBUT (teste par Node, sans THREE ni DOM) ===
+// Hauteurs relevees sur la geometrie reelle de chaque espece dans
+// animals.js (sommet du dos/garrot/bosse), PAS sur rideY qui etait trop
+// bas de 0,11 a 0,29 m selon l'espece : le bassin du cavalier (origine
+// du root, fond du bassin a -0,13 m) s'enfoncait donc dans l'animal.
+// seatY = hauteur du root pour que le fond du bassin touche le dos.
+// seatZ = position longitudinale derriere le garrot/bosse/criniere.
+// neckY/neckZ = point d'enroulement du lasso. legSpread = ecartement
+// des cuisses pour enjamber la largeur reelle du corps.
+export const RIDER_ANCHORS = {
+  zebra:     { seatY: 2.01, seatZ: 0.1, backTopY: 1.88, neckY: 1.95, neckZ: -0.78, legSpread: 0.62, lean: 0.00, lassoScale: 0.95, grip: 'back' },
+  giraffe:   { seatY: 3.05, seatZ: 0.22, backTopY: 2.94, neckY: 3.05, neckZ: -0.72, legSpread: 0.66, lean: 0.06, lassoScale: 1.00, grip: 'back' },
+  elephant:  { seatY: 3.63, seatZ: 0.12, backTopY: 3.5, neckY: 3.30, neckZ: -1.35, legSpread: 0.98, lean: -0.04, lassoScale: 1.55, grip: 'back' },
+  lion:      { seatY: 1.79, seatZ: 0.2, backTopY: 1.68, neckY: 1.70, neckZ: -0.82, legSpread: 0.60, lean: 0.02, lassoScale: 1.05, grip: 'mane' },
+  buffalo:   { seatY: 2.22, seatZ: 0.2, backTopY: 2.11, neckY: 2.05, neckZ: -0.95, legSpread: 0.80, lean: 0.08, lassoScale: 1.15, grip: 'horns' },
+  rhino:     { seatY: 2.78, seatZ: 0.12, backTopY: 2.64, neckY: 2.35, neckZ: -1.25, legSpread: 0.88, lean: 0.00, lassoScale: 1.30, grip: 'horns' },
+  ostrich:   { seatY: 2.33, seatZ: 0.2, backTopY: 2.19, neckY: 2.25, neckZ: -0.52, legSpread: 0.74, lean: 0.10, lassoScale: 0.80, grip: 'back' },
+  crocodile: { seatY: 1.2, seatZ: 0.05, backTopY: 1.07, neckY: 1.02, neckZ: -0.95, legSpread: 0.84, lean: 0.04, lassoScale: 1.05, grip: 'back' },
+};
+export const RIDER_PELVIS_DROP = 0.13; // fond du bassin sous l'origine du root
+export function anchorForSpecies(species, fallbackRideY) {
+  const a = RIDER_ANCHORS[species];
+  if (a) return a;
+  const y = Number.isFinite(fallbackRideY) ? fallbackRideY + 0.14 : 1.95;
+  return { seatY: y, seatZ: 0.1, backTopY: y - 0.11, neckY: y, neckZ: -0.8,
+    legSpread: 0.65, lean: 0, lassoScale: 1, grip: 'back' };
+}
+// === ANCRAGE PUR FIN ===
+
 const M = (o) => new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.9 }, o));
 function ell(rx, ry, rz, mat, at, rot) {
   const m = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 20), mat);
@@ -105,16 +135,20 @@ export function createRider() {
 // Poses : ride (tient, balance), jump (bras en l'air), fall (culbute), land (accroupi), idle.
 export function poseRider(r, mode, t, opts = {}) {
   const anger = opts.anger || 0, balance = opts.balance || 0, grip = opts.grip || 'back';
-  const bounce = Math.sin(t * 11) * 0.03;
-  r.hips.position.y = 0; r.hips.rotation.set(0, 0, 0);
+  const legSpread = opts.legSpread ?? 0.62;
+  const lean = opts.lean || 0;
+  // Rebond toujours >= 0 : le bassin suit le dos (position monde geree
+  // par game.js via l'ancre) et ne s'enfonce jamais dedans.
+  const bounce = (Math.sin((opts.bouncePhase ?? t * 11)) * 0.5 + 0.5) * 0.028;
+  r.hips.position.y = opts.seatLift || 0; r.hips.rotation.set(0, 0, 0);
   if (mode === 'ride') {
-    r.hips.position.y = bounce * (0.6 + anger);
-    r.torso.rotation.x = -0.34 - anger * 0.22 + Math.sin(t * 11 + 0.7) * 0.05;
+    r.hips.position.y = (opts.seatLift || 0) + bounce * (0.6 + anger);
+    r.torso.rotation.x = -0.34 - lean - anger * 0.22 + Math.sin(t * 11 + 0.7) * 0.05;
     r.torso.rotation.z = balance * 0.55 + Math.sin(t * 5.5) * 0.06 * (1 + anger * 2);
     r.torso.rotation.y = balance * 0.3;
     r.head.rotation.x = 0.3; r.head.rotation.z = -balance * 0.4;
     for (const L of r.legs) {
-      L.hip.rotation.set(-1.15 + Math.sin(t * 11 + L.side) * 0.07, 0, L.side * 0.62);
+      L.hip.rotation.set(-1.15 + Math.sin(t * 11 + L.side) * 0.07, 0, L.side * legSpread);
       L.knee.rotation.x = 1.5 + Math.sin(t * 11 - L.side) * 0.1;
     }
     // Main gauche tient (cornes/criniere/dos), bras droit en equilibre quand ca secoue
@@ -127,12 +161,13 @@ export function poseRider(r, mode, t, opts = {}) {
     r.scarfTail.rotation.x = 0.3 + Math.sin(t * 13) * 0.35;
   } else if (mode === 'jump') {
     const k = opts.k ?? 0.5;
-    r.torso.rotation.x = -0.18 + Math.sin(k * Math.PI) * -0.25;
+    const tuck = opts.tuck ?? Math.sin(k * Math.PI); // 0 montee, 1 descente
+    r.torso.rotation.x = -0.18 - tuck * 0.28;
     r.torso.rotation.z = balance * 0.4;
     r.head.rotation.x = 0.15;
     for (const L of r.legs) {
-      L.hip.rotation.set(-0.55 - Math.sin(k * Math.PI) * 0.75, 0, L.side * 0.42);
-      L.knee.rotation.x = 0.7 + Math.sin(k * Math.PI) * 1.1;
+      L.hip.rotation.set(-0.55 - tuck * 0.8, 0, L.side * (0.34 + legSpread * 0.35));
+      L.knee.rotation.x = 0.7 + tuck * 1.15;
     }
     r.arms[0].sh.rotation.set(-2.5 + Math.sin(t * 14) * 0.3, 0, -0.7);
     r.arms[0].el.rotation.x = -0.5;
@@ -152,9 +187,13 @@ export function poseRider(r, mode, t, opts = {}) {
     r.arms[0].el.rotation.x = -0.8; r.arms[1].el.rotation.x = -1.0;
   } else if (mode === 'land') {
     const k = opts.k ?? 1;
-    r.hips.position.y = -0.34 * k;
-    r.torso.rotation.x = -0.55 * k;
-    for (const L of r.legs) { L.hip.rotation.set(-1.5 * k, 0, L.side * 0.3); L.knee.rotation.x = 2.0 * k; }
+    const drop = opts.onAnimal ? 0.11 : 0.34;
+    r.hips.position.y = (opts.seatLift || 0) - drop * k;
+    r.torso.rotation.x = -(opts.onAnimal ? 0.42 : 0.55) * k - lean;
+    for (const L of r.legs) {
+      L.hip.rotation.set(-1.5 * k, 0, L.side * (opts.onAnimal ? legSpread : 0.3));
+      L.knee.rotation.x = 2.0 * k;
+    }
     r.arms[0].sh.rotation.set(-0.7, 0, -0.9); r.arms[1].sh.rotation.set(-0.7, 0, 0.9);
     r.arms[0].el.rotation.x = -0.4; r.arms[1].el.rotation.x = -0.4;
   } else { // idle / menu
